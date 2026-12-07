@@ -1850,7 +1850,7 @@ int main() {
     var graded = 0, answered = 0, ok = 0, revealedGraded = 0;
     p.items.forEach(function (it, i) {
       var n = i + 1, q = $('#uq-' + n, host), sel = s.ans[n] || [], key = keyList(it), gradable = it.a != null;
-      var show = s.finished || (!exam && s.shown[n]);
+      var show = !!(s.finished || (!exam && s.shown[n]));
       if (gradable) graded++;
       if (sel.length || show) answered++;
       var good = gradable && sel.length === key.length && key.every(function (k) { return sel.indexOf(k) > -1; });
