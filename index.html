@@ -1,0 +1,1965 @@
+<title>Belajar Progdas C++</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+
+<header class="top">
+  <div class="top-in gutter">
+    <button class="icon-btn menu" id="menuBtn" type="button" aria-label="Buka daftar bab" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="#beranda"><span class="brand-mark">C++</span><span class="brand-t">Belajar Progdas</span><span class="brand-s">dari soal UTS dan UAS</span></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="shell gutter">
+<nav class="side" id="side" aria-label="Daftar bab">
+  <input type="search" id="navSearch" placeholder="Cari bab" aria-label="Cari bab">
+  <div id="navList"></div>
+</nav>
+
+<main id="main">
+
+<!-- ============ BERANDA ============ -->
+<section class="chapter" id="beranda" data-title="Beranda" data-group="">
+  <p class="eyebrow">Pemrograman Dasar</p>
+  <h1>Belajar Progdas C++</h1>
+  <p class="lead">Materi Pemrograman Dasar yang disusun dari soal UTS dan UAS 2020/2021 sampai 2025/2026. Setiap bab berisi penjelasan singkat, contoh kode beserta keluarannya, dan kuis dari soal yang pernah keluar.</p>
+  <p class="meta"><span id="statBab">0</span> bab · <span id="statEx">0</span> contoh kode · <span id="statQ">0</span> soal kuis</p>
+
+  <h2>Cara memakai</h2>
+  <ol>
+    <li>Pilih bab di daftar kiri (tombol menu di ponsel). Urutannya dari dasar sampai pemrograman berorientasi objek.</li>
+    <li>Pada kotak kode, panel hijau di bawahnya adalah keluaran program. Panel biru adalah masukan yang diketik pengguna.</li>
+    <li>Kerjakan kuis di akhir bab, lalu uji diri di <a href="#bab-latihan">Latihan Ujian</a> yang mengacak soal dari semua bab.</li>
+    <li>Untuk soal ujian utuh, buka <a href="#bab-uas">UAS Lengkap</a>: empat paket dari 2020/2021 sampai 2025/2026 dengan kunci dan pembahasan.</li>
+  </ol>
+
+  <h2>Daftar bab</h2>
+  <div class="grid" id="homeGrid"></div>
+
+  <div class="callout">
+    <p><b>Menjalankan kode.</b> Contoh kode tidak dijalankan di halaman ini. Salin ke editor Anda, kompilasi dengan <code>g++ -o prog prog.cpp</code>, lalu jalankan <code>./prog</code>. Keluaran yang tampil sudah dicoba dengan g++ 13.</p>
+    <p><b>Kunci jawaban.</b> Sebagian soal ujian tidak disertai kunci. Jawaban kuis ditentukan dari aturan C++, dan soal berupa kode sudah dijalankan. Bila dosen Anda memakai kunci yang berbeda, ikuti kunci dosen.</p>
+  </div>
+</section>
+
+<!-- ============ DASAR ============ -->
+<section class="chapter" id="bab-pengantar" data-title="Proses Pengembangan Program" data-group="Dasar">
+  <h1>Proses Pengembangan Program</h1>
+  <p class="src">Keluar di: <span class="c">UTS 21/22 no. 1</span><span class="c">UTS 20/21 no. 3–4</span></p>
+  <p>Membuat program komputer melalui dua langkah besar: <b>pemecahan masalah</b>, lalu <b>implementasi</b>.</p>
+  <table>
+    <tr><th>Langkah</th><th>Kegiatan</th><th>Luaran</th></tr>
+    <tr><td>Pemecahan masalah</td><td>Memahami masalah dan merancang solusi</td><td>Algoritma, ditulis sebagai flowchart atau pseudocode</td></tr>
+    <tr><td>Implementasi</td><td>Menulis kode, compile, link, menjalankan</td><td>Program yang dapat dijalankan (executable)</td></tr>
+  </table>
+  <ol class="pipe">
+    <li>Kode sumber (.cpp)</li><li>Compiler</li><li>Object file (.o)</li><li>Linker + pustaka</li><li>Executable</li><li>Dijalankan</li>
+  </ol>
+
+  <h2>Compile dan link</h2>
+  <ul>
+    <li><b>Compile</b>: compiler menerjemahkan kode sumber menjadi object file. Di tahap ini compiler memeriksa tata bahasa, jadi <b>syntax error ditemukan saat compile oleh compiler</b>.</li>
+    <li><b>Link</b>: linker menggabungkan object file dengan pustaka (misalnya pustaka <code>iostream</code>) menjadi satu file executable. Kegagalan khasnya berupa pesan <code>undefined reference</code>.</li>
+  </ul>
+
+  <h2>Tiga jenis kesalahan</h2>
+  <table>
+    <tr><th>Jenis</th><th>Muncul saat</th><th>Contoh</th></tr>
+    <tr><td>Syntax error</td><td>Compile</td><td><code>cin &gt;&gt; z</code> tanpa titik koma</td></tr>
+    <tr><td>Logic error</td><td>Program jalan, hasil salah</td><td><code>if (x &gt;&gt; y)</code> padahal maksudnya <code>x &gt; y</code></td></tr>
+    <tr><td>Runtime error</td><td>Program berjalan lalu berhenti</td><td>Pembagian bilangan bulat dengan nol</td></tr>
+  </table>
+
+  <h2>C dan C++</h2>
+  <table>
+    <tr><th>Aspek</th><th>C</th><th>C++</th></tr>
+    <tr><td>Paradigma</td><td>Prosedural</td><td>Prosedural dan berorientasi objek (class, inheritance, polymorphism)</td></tr>
+    <tr><td>Masukan/keluaran</td><td><code>stdio.h</code>: <code>printf</code>, <code>scanf</code></td><td><code>iostream</code>: <code>cout</code>, <code>cin</code></td></tr>
+    <tr><td>Fitur tambahan</td><td>–</td><td>Reference, overloading fungsi dan operator, namespace, <code>new</code>/<code>delete</code>, tipe <code>string</code></td></tr>
+  </table>
+  <p>Perbedaan utamanya: C++ mendukung pemrograman berorientasi objek, C tidak.</p>
+
+  <h2>Kuis</h2>
+  <div class="quiz" data-quiz="pengantar"></div>
+</section>
+
+<section class="chapter" id="bab-flowchart" data-title="IPO dan Flowchart" data-group="Dasar">
+  <h1>IPO dan Flowchart</h1>
+  <p class="src">Keluar di: <span class="c">UTS 21/22 no. 1</span><span class="c">UTS 20/21 no. 1–2</span></p>
+  <p>Sebelum menulis kode, rancang dulu apa masukannya, bagaimana diproses, dan apa keluarannya. Rancangan itu dituliskan sebagai <b>diagram IPO</b> (Input, Process, Output) lalu digambar sebagai <b>flowchart</b>.</p>
+
+  <div class="sym">
+    <div><b>Terminator</b>Mulai dan Selesai</div>
+    <div><b>Jajar genjang</b>Input atau output</div>
+    <div><b>Persegi panjang</b>Proses atau perhitungan</div>
+    <div><b>Belah ketupat</b>Keputusan (ya/tidak)</div>
+  </div>
+
+  <h2>Contoh 1: tagihan air (UTS 21/22)</h2>
+  <p>Tagihan = biaya dasar Rp10.000 + biaya pemakaian. Pemakaian adalah selisih meter saat ini dan meter sebelumnya. Jika ada tunggakan lebih dari nol, ditambah denda keterlambatan Rp20.000.</p>
+  <table>
+    <tr><th>Jenis pelanggan</th><th class="r">0–10 m³</th><th class="r">11–20 m³</th><th class="r">21 m³ ke atas</th></tr>
+    <tr><td>Very Low Households</td><td class="r">Rp1.050</td><td class="r">Rp1.050</td><td class="r">Rp1.575</td></tr>
+    <tr><td>Low Level Households</td><td class="r">Rp3.350</td><td class="r">Rp4.700</td><td class="r">Rp5.500</td></tr>
+    <tr><td>Middle Level Households</td><td class="r">Rp4.900</td><td class="r">Rp6.000</td><td class="r">Rp7.450</td></tr>
+    <tr><td>Above Middle-Class Households</td><td class="r">Rp6.825</td><td class="r">Rp8.150</td><td class="r">Rp9.800</td></tr>
+  </table>
+  <table>
+    <tr><th>Input</th><th>Process</th><th>Output</th></tr>
+    <tr>
+      <td>Jenis pelanggan, meter sebelumnya, meter saat ini, tunggakan</td>
+      <td>pakai = kini − lalu<br>biaya pemakaian dihitung per blok tarif<br>total = 10.000 + biaya pemakaian<br>jika tunggakan &gt; 0, total = total + 20.000</td>
+      <td>Total tagihan</td>
+    </tr>
+  </table>
+  <div class="callout"><p><b>Asumsi.</b> Tarif dihitung bertingkat: 10 m³ pertama memakai tarif blok 1, 10 m³ berikutnya tarif blok 2, sisanya tarif blok 3. Soal tidak menyebut cara ini secara tegas, jadi tuliskan asumsi Anda di lembar jawaban. T1, T2, T3 pada diagram adalah tarif ketiga blok untuk jenis pelanggan yang dipilih.</p></div>
+  <figure class="fc" data-flow="air"></figure>
+  <script type="text/x-cpp" data-title="tagihan_air.cpp">
+#include <iostream>
+using namespace std;
+
+int main() {
+    // tarif[jenis][blok]: blok 0 = 0-10 m3, 1 = 11-20 m3, 2 = 21 m3 ke atas
+    const int tarif[4][3] = {
+        {1050, 1050, 1575},   // 1 Very Low Households
+        {3350, 4700, 5500},   // 2 Low Level Households
+        {4900, 6000, 7450},   // 3 Middle Level Households
+        {6825, 8150, 9800}    // 4 Above Middle-Class Households
+    };
+    int jenis, lalu, kini, tunggakan;
+    cin >> jenis >> lalu >> kini >> tunggakan;
+
+    int pakai = kini - lalu;
+    const int *t = tarif[jenis - 1];
+    int biaya;
+    if (pakai <= 10) {
+        biaya = pakai * t[0];
+    } else if (pakai <= 20) {
+        biaya = 10 * t[0] + (pakai - 10) * t[1];
+    } else {
+        biaya = 10 * t[0] + 10 * t[1] + (pakai - 20) * t[2];
+    }
+    int total = 10000 + biaya;
+    if (tunggakan > 0) total += 20000;
+
+    cout << "Pemakaian: " << pakai << " m3" << endl;
+    cout << "Total tagihan: Rp" << total << endl;
+    return 0;
+}
+  </script>
+  <script type="text/x-in">
+2 100 125 15000
+  </script>
+  <script type="text/x-out">
+Pemakaian: 25 m3
+Total tagihan: Rp138000
+  </script>
+  <p>Hitungan manual untuk contoh di atas: 10×3.350 + 10×4.700 + 5×5.500 = 108.000, ditambah biaya dasar 10.000 dan denda 20.000, hasilnya 138.000.</p>
+
+  <h2>Contoh 2: lingkaran atau persegi empat (UTS 20/21)</h2>
+  <p>Program menghitung luas dan keliling lingkaran (masukan <i>r</i>) atau persegi empat (masukan <i>p</i> dan <i>l</i>).</p>
+  <figure class="fc" data-flow="bangun"></figure>
+  <script type="text/x-cpp" data-title="bangun.cpp">
+#include <iostream>
+using namespace std;
+
+int main() {
+    const double PI = 3.14159;
+    int pilihan;
+    double luas, keliling;
+    cout << "Pilihan (1 = lingkaran, 2 = persegi empat): ";
+    cin >> pilihan;
+    if (pilihan == 1) {
+        double r;
+        cin >> r;
+        luas = PI * r * r;
+        keliling = 2 * PI * r;
+    } else {
+        double p, l;
+        cin >> p >> l;
+        luas = p * l;
+        keliling = 2 * (p + l);
+    }
+    cout << "Luas = " << luas << endl;
+    cout << "Keliling = " << keliling << endl;
+    return 0;
+}
+  </script>
+  <script type="text/x-in">
+1
+7
+  </script>
+  <script type="text/x-out">
+Pilihan (1 = lingkaran, 2 = persegi empat): Luas = 153.938
+Keliling = 43.9823
+  </script>
+  <script type="text/x-in">
+2
+4 3
+  </script>
+  <script type="text/x-out">
+Pilihan (1 = lingkaran, 2 = persegi empat): Luas = 12
+Keliling = 14
+  </script>
+
+  <h2>Kuis</h2>
+  <div class="quiz" data-quiz="flowchart"></div>
+</section>
+
+<section class="chapter" id="bab-dasar" data-title="Dasar C++" data-group="Dasar">
+  <h1>Dasar C++</h1>
+  <p class="src">Keluar di: <span class="c">UAS 25/26 no. 3, 17, 41, 43, 50</span><span class="c">UAS 24/25 no. 6, 15, 18, 41</span></p>
+  <script type="text/x-cpp" data-title="halo.cpp">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int umur = 20;
+    cout << "Halo, Progdas!" << endl;
+    cout << "Umur: " << umur << endl;
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+Halo, Progdas!
+Umur: 20
+  </script>
+  <ul>
+    <li><code>#include</code> memasukkan header. <code>main()</code> adalah titik awal program.</li>
+    <li><code>cout &lt;&lt;</code> mencetak, <code>cin &gt;&gt;</code> membaca, <code>endl</code> pindah baris.</li>
+    <li>Setiap pernyataan diakhiri titik koma.</li>
+  </ul>
+
+  <h2>Header yang sering keluar</h2>
+  <table>
+    <tr><th>Header</th><th>Isi</th></tr>
+    <tr><td><code>&lt;iostream&gt;</code></td><td><code>cin</code>, <code>cout</code>, <code>endl</code> (C++)</td></tr>
+    <tr><td><code>&lt;stdio.h&gt;</code></td><td><code>printf</code>, <code>scanf</code> (C gaya lama)</td></tr>
+    <tr><td><code>&lt;string&gt;</code></td><td>Tipe <code>string</code></td></tr>
+    <tr><td><code>&lt;cmath&gt;</code></td><td><code>sqrt</code>, <code>pow</code>, <code>abs</code></td></tr>
+  </table>
+  <p>Program yang memakai <code>std::string</code> dan <code>std::cout</code> perlu <code>#include &lt;iostream&gt;</code>, bukan hanya <code>&lt;string&gt;</code>.</p>
+
+  <h2>Komentar</h2>
+  <script type="text/x-cpp" data-title="komentar.cpp" data-frag="1">
+// komentar satu baris
+
+/* komentar
+   beberapa baris */
+  </script>
+
+  <h2>Konstanta dan pembagian bilangan bulat</h2>
+  <p>Konstanta dibuat dengan <code>const</code> dan <b>harus menyebut tipe data</b>. Pembagian dua bilangan bulat menghasilkan bilangan bulat, jadi <code>1/2</code> bernilai 0.</p>
+  <script type="text/x-cpp" data-title="konstanta.cpp">
+#include <iostream>
+using namespace std;
+
+int main() {
+    const double PI = 3.14;
+    double PI2 = PI * PI;
+    cout << "PI x PI = " << PI2 << endl;
+    cout << "1/2   = " << 1 / 2 << endl;      // pembagian bilangan bulat
+    cout << "1.0/2 = " << 1.0 / 2 << endl;
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+PI x PI = 9.8596
+1/2   = 0
+1.0/2 = 0.5
+  </script>
+  <p>Versi tanpa tipe berikut gagal dikompilasi:</p>
+  <script type="text/x-cpp" data-title="tanpa_tipe.cpp">
+#include <iostream>
+using namespace std;
+
+int main() {
+    const PI = 3.14;       // tidak ada tipe data
+    const PI2 = PI * PI;
+    cout << PI2;
+    return 0;
+}
+  </script>
+  <script type="text/x-out" data-kind="error">
+Kompilasi gagal: deklarasi PI dan PI2 tidak menyebut tipe data.
+Perbaikan: const double PI = 3.14;
+  </script>
+
+  <h2>Kuis</h2>
+  <div class="quiz" data-quiz="dasar"></div>
+</section>
+
+<section class="chapter" id="bab-kendali" data-title="Percabangan dan Perulangan" data-group="Dasar">
+  <h1>Percabangan dan Perulangan</h1>
+  <p class="src">Keluar di: <span class="c">UTS 21/22 no. 2–5</span><span class="c">UAS 25/26 no. 10</span><span class="c">UAS 24/25 no. 12</span></p>
+  <p>Tiga kendali program: <b>urutan</b> (baris dijalankan satu per satu), <b>percabangan</b> (<code>if</code>/<code>else</code>) dan <b>perulangan</b> (<code>for</code>, <code>while</code>, <code>do-while</code>).</p>
+
+  <h2>Mencari terbesar dan terkecil dari tiga bilangan</h2>
+  <p>Soal UTS 21/22 no. 2 menampilkan potongan kode berikut. Nomor di kiri adalah nomor baris pada soal.</p>
+  <script type="text/x-cpp" data-title="soal_uts.cpp (potongan)" data-frag="1">
+ 9  cout << "Masukkan bilangan ke-3 : ";
+10  cin >> z
+11  if(x >> y){
+12      max=x;
+13      min=y;
+14  else
+15      max=x;
+16      min=y;
+17  }
+18  if (y>max);
+19      max=z;
+20  if (x<min):
+21      min=x;
+  </script>
+  <p>Program ini memakai <b>urutan</b> dan <b>percabangan if-else</b>. Daftar kesalahannya:</p>
+  <table>
+    <tr><th>Baris</th><th>Jenis</th><th>Kesalahan</th><th>Perbaikan</th></tr>
+    <tr><td>10</td><td>Syntax</td><td>Titik koma hilang</td><td><code>cin &gt;&gt; z;</code></td></tr>
+    <tr><td>11</td><td>Logic</td><td><code>&gt;&gt;</code> adalah operator geser bit, bukan pembanding. Tetap bisa dikompilasi.</td><td><code>if (x &gt; y) {</code></td></tr>
+    <tr><td>13–14</td><td>Syntax</td><td>Blok <code>if</code> tidak ditutup sebelum <code>else</code></td><td><code>} else {</code></td></tr>
+    <tr><td>15–16</td><td>Logic</td><td>Cabang <code>else</code> mengisi nilai yang sama dengan cabang <code>if</code></td><td><code>max = y; min = x;</code></td></tr>
+    <tr><td>18</td><td>Logic</td><td>Titik koma membuat <code>if</code> kosong, sehingga <code>max=z</code> selalu dijalankan. Yang dibandingkan juga harus <code>z</code>.</td><td><code>if (z &gt; max) max = z;</code></td></tr>
+    <tr><td>20–21</td><td>Syntax + Logic</td><td>Titik dua di akhir <code>if</code>, dan yang dibandingkan harus <code>z</code></td><td><code>if (z &lt; min) min = z;</code></td></tr>
+  </table>
+  <p>Kode yang sudah dilengkapi (nama variabel diganti <code>maks</code> dan <code>mins</code> agar tidak bentrok dengan fungsi <code>max</code>/<code>min</code> bawaan), diuji dengan dua set masukan dari soal:</p>
+  <script type="text/x-cpp" data-title="maks_mins.cpp">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int x, y, z, maks, mins;
+    cout << "Masukkan bilangan ke-1 : "; cin >> x;
+    cout << "Masukkan bilangan ke-2 : "; cin >> y;
+    cout << "Masukkan bilangan ke-3 : "; cin >> z;
+
+    if (x > y) {
+        maks = x;
+        mins = y;
+    } else {
+        maks = y;
+        mins = x;
+    }
+    if (z > maks) maks = z;
+    if (z < mins) mins = z;
+
+    cout << "Terbesar = " << maks << ", terkecil = " << mins << endl;
+    return 0;
+}
+  </script>
+  <script type="text/x-in">
+-2 2 10
+  </script>
+  <script type="text/x-out">
+Masukkan bilangan ke-1 : Masukkan bilangan ke-2 : Masukkan bilangan ke-3 : Terbesar = 10, terkecil = -2
+  </script>
+  <script type="text/x-in">
+9 2 -2
+  </script>
+  <script type="text/x-out">
+Masukkan bilangan ke-1 : Masukkan bilangan ke-2 : Masukkan bilangan ke-3 : Terbesar = 9, terkecil = -2
+  </script>
+
+  <h2>do-while: hati-hati dengan dua <code>i--</code></h2>
+  <p>Soal UAS 25/26 no. 10. Perulangan <code>do-while</code> mengerjakan badan perulangan dulu, baru memeriksa kondisi.</p>
+  <script type="text/x-cpp" data-title="dowhile.cpp">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int i = 8;
+    do {
+        i--;            // i: 8 -> 7
+        cout << i--;    // cetak 7, lalu i menjadi 6
+    } while (i);        // berhenti ketika i == 0
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+7531
+  </script>
+  <p>Setiap putaran mengurangi <code>i</code> sebanyak dua kali: nilai yang dicetak 7, 5, 3, 1, lalu <code>i</code> menjadi 0 dan perulangan berhenti.</p>
+
+  <h2>Lima belas bilangan prima pertama</h2>
+  <script type="text/x-cpp" data-title="prima.cpp">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int cacah = 0, n = 2;
+    while (cacah < 15) {
+        bool prima = true;
+        for (int i = 2; i * i <= n; i++) {
+            if (n % i == 0) { prima = false; break; }
+        }
+        if (prima) { cout << n << " "; cacah++; }
+        n++;
+    }
+    cout << endl;
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+2 3 5 7 11 13 17 19 23 29 31 37 41 43 47
+  </script>
+
+  <h2>Pola matriks dengan dua perulangan</h2>
+  <p>Baris <code>i</code>, kolom <code>j</code>. Sel bernilai 1 jika <code>j &lt;= i</code>.</p>
+  <script type="text/x-cpp" data-title="pola.cpp">
+#include <iostream>
+using namespace std;
+
+int main() {
+    for (int i = 0; i < 5; i++) {
+        for (int j = 0; j < 5; j++)
+            cout << (j <= i ? 1 : 0) << " ";
+        cout << endl;
+    }
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+1 0 0 0 0
+1 1 0 0 0
+1 1 1 0 0
+1 1 1 1 0
+1 1 1 1 1
+  </script>
+  <p>Untuk soal no. 5 (diagonal menjadi 8), cukup ubah <b>ekspresi pengisi sel</b> di perulangan dalam. Bagian lain tidak berubah:</p>
+  <script type="text/x-cpp" data-title="pola_diagonal.cpp">
+#include <iostream>
+using namespace std;
+
+int main() {
+    for (int i = 0; i < 5; i++) {
+        for (int j = 0; j < 5; j++)
+            cout << (i == j ? 8 : (j < i ? 1 : 0)) << " ";   // baris yang diubah
+        cout << endl;
+    }
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+8 0 0 0 0
+1 8 0 0 0
+1 1 8 0 0
+1 1 1 8 0
+1 1 1 1 8
+  </script>
+
+  <h2>Kuis</h2>
+  <div class="quiz" data-quiz="kendali"></div>
+</section>
+
+<section class="chapter" id="bab-fungsi" data-title="Fungsi dan Rekursi" data-group="Dasar">
+  <h1>Fungsi dan Rekursi</h1>
+  <p class="src">Keluar di: <span class="c">UAS 25/26 no. 12, 14–15, 26, 28–30, 33</span><span class="c">UAS 20/21 no. 1</span></p>
+  <script type="text/x-cpp" data-title="fungsi.cpp">
+#include <iostream>
+using namespace std;
+
+int kuadrat(int);            // prototipe: tipe parameter wajib, nama boleh dihilangkan
+void tukar(int &a, int &b);  // parameter reference
+
+int main() {
+    int x = 3, y = 8;
+    cout << "kuadrat(x) = " << kuadrat(x) << endl;
+    tukar(x, y);
+    cout << "x = " << x << ", y = " << y << endl;
+    return 0;
+}
+
+int kuadrat(int n) {         // nama parameter formal boleh beda dengan aktual
+    return n * n;
+}
+
+void tukar(int &a, int &b) { // a dan b adalah nama lain dari x dan y
+    int sementara = a;
+    a = b;
+    b = sementara;
+}
+  </script>
+  <script type="text/x-out">
+kuadrat(x) = 9
+x = 8, y = 3
+  </script>
+
+  <h2>Fakta yang sering diuji</h2>
+  <table>
+    <tr><th>Pernyataan</th><th>Benar atau salah</th></tr>
+    <tr><td>Nama parameter formal dan aktual harus sama</td><td>Salah. Yang harus cocok adalah jumlah, urutan, dan tipenya.</td></tr>
+    <tr><td>Perubahan reference parameter ikut mengubah actual parameter</td><td>Benar. Parameter reference adalah nama lain dari variabel aslinya.</td></tr>
+    <tr><td>Value-returning function hanya mengembalikan <code>int</code></td><td>Salah. Tipenya bisa <code>int</code>, <code>double</code>, <code>char</code>, <code>string</code>, <code>bool</code>, dan lain-lain.</td></tr>
+    <tr><td>Value-returning function hanya mengembalikan satu nilai</td><td>Benar.</td></tr>
+    <tr><td>Fungsi tanpa parameter boleh tanpa tanda kurung</td><td>Salah. Tanda kurung kosong tetap diperlukan.</td></tr>
+    <tr><td>Definisi fungsi boleh bertingkat (nested)</td><td>Salah. Fungsi harus didefinisikan di luar fungsi lain.</td></tr>
+  </table>
+
+  <h2>Header file</h2>
+  <p>Header berisi <b>spesifikasi</b>: prototipe fungsi, konstanta, dan definisi tipe data (struct, class). Detail implementasi fungsi ditulis di file <code>.cpp</code>.</p>
+  <script type="text/x-cpp" data-title="matematika.h" data-frag="1">
+#ifndef MATEMATIKA_H
+#define MATEMATIKA_H
+
+const double PI = 3.14159;   // konstanta
+int kuadrat(int n);          // prototipe fungsi
+
+#endif
+  </script>
+
+  <h2>Rekursi dan memori</h2>
+  <p>Fungsi rekursif memanggil dirinya sendiri. Soal UAS 20/21 menanyakan mengapa faktorial rekursif <b>boros memori</b>: setiap pemanggilan membuat <i>frame</i> baru di stack (berisi parameter dan alamat kembali), dan semua frame itu menumpuk sampai kasus dasar tercapai. Faktorial n memakai memori sebanding dengan n. Versi perulangan hanya butuh satu variabel.</p>
+  <script type="text/x-cpp" data-title="faktorial.cpp">
+#include <iostream>
+using namespace std;
+
+long long faktorialRekursif(int n) {
+    if (n <= 1) return 1;                 // kasus dasar
+    return n * faktorialRekursif(n - 1);  // n frame menumpuk di stack
+}
+
+long long faktorialIteratif(int n) {
+    long long hasil = 1;                  // satu variabel saja
+    for (int i = 2; i <= n; i++) hasil *= i;
+    return hasil;
+}
+
+int main() {
+    cout << faktorialRekursif(5) << " " << faktorialIteratif(5) << endl;
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+120 120
+  </script>
+
+  <h2>Kuis</h2>
+  <div class="quiz" data-quiz="fungsi"></div>
+</section>
+
+<!-- ============ STRUKTUR DATA ============ -->
+<section class="chapter" id="bab-array" data-title="Array dan Matriks" data-group="Struktur data">
+  <h1>Array dan Matriks</h1>
+  <p class="src">Keluar di: <span class="c">UAS 20/21 no. 2</span></p>
+  <script type="text/x-cpp" data-title="array.cpp" data-frag="1">
+int nilai[5] = {70, 85, 90, 65, 100};      // indeks 0 sampai 4
+int m[2][3]  = {{1, 2, 3}, {4, 5, 6}};     // 2 baris, 3 kolom
+  </script>
+  <table>
+    <tr><th>Operasi</th><th>Syarat</th><th>Ukuran hasil</th></tr>
+    <tr><td>A + B</td><td>Ukuran A dan B sama persis</td><td>Sama dengan A</td></tr>
+    <tr><td>A × B</td><td>Jumlah kolom A = jumlah baris B</td><td>Baris A × kolom B</td></tr>
+  </table>
+  <p>Soal UAS 20/21 meminta fungsi penjumlahan dan perkalian matriks lengkap dengan pengecekan syarat. Fungsi di bawah mengembalikan <code>false</code> bila syarat tidak terpenuhi:</p>
+  <script type="text/x-cpp" data-title="matriks.cpp">
+#include <iostream>
+using namespace std;
+
+const int MAKS = 10;
+
+bool tambah(int a[][MAKS], int ba, int ka, int b[][MAKS], int bb, int kb, int c[][MAKS]) {
+    if (ba != bb || ka != kb) return false;   // ukuran harus sama
+    for (int i = 0; i < ba; i++)
+        for (int j = 0; j < ka; j++)
+            c[i][j] = a[i][j] + b[i][j];
+    return true;
+}
+
+bool kali(int a[][MAKS], int ba, int ka, int b[][MAKS], int bb, int kb, int c[][MAKS]) {
+    if (ka != bb) return false;               // kolom A harus sama dengan baris B
+    for (int i = 0; i < ba; i++)
+        for (int j = 0; j < kb; j++) {
+            c[i][j] = 0;
+            for (int k = 0; k < ka; k++)
+                c[i][j] += a[i][k] * b[k][j];
+        }
+    return true;
+}
+
+void cetak(int m[][MAKS], int baris, int kolom) {
+    for (int i = 0; i < baris; i++) {
+        for (int j = 0; j < kolom; j++) cout << m[i][j] << " ";
+        cout << endl;
+    }
+}
+
+int main() {
+    int A[MAKS][MAKS] = {{1, 2, 3}, {4, 5, 6}};        // 2 x 3
+    int B[MAKS][MAKS] = {{7, 8}, {9, 10}, {11, 12}};   // 3 x 2
+    int C[MAKS][MAKS];
+
+    if (kali(A, 2, 3, B, 3, 2, C)) {
+        cout << "A x B =" << endl;
+        cetak(C, 2, 2);
+    }
+    if (tambah(A, 2, 3, A, 2, 3, C)) {
+        cout << "A + A =" << endl;
+        cetak(C, 2, 3);
+    }
+    if (!tambah(A, 2, 3, B, 3, 2, C))
+        cout << "A + B: ukuran berbeda, tidak bisa dijumlahkan" << endl;
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+A x B =
+58 64
+139 154
+A + A =
+2 4 6
+8 10 12
+A + B: ukuran berbeda, tidak bisa dijumlahkan
+  </script>
+
+  <h2>Kuis</h2>
+  <div class="quiz" data-quiz="array"></div>
+</section>
+
+<section class="chapter" id="bab-string" data-title="String" data-group="Struktur data">
+  <h1>String</h1>
+  <p class="src">Keluar di: <span class="c">UTS 21/22 no. 7–8</span></p>
+  <table>
+    <tr><th>Anggota</th><th>Kegunaan</th><th>Contoh pada <code>s = "Progdas"</code></th></tr>
+    <tr><td><code>s.length()</code></td><td>Jumlah karakter</td><td>7</td></tr>
+    <tr><td><code>s[i]</code></td><td>Karakter ke-i (mulai 0)</td><td><code>s[0]</code> = 'P'</td></tr>
+    <tr><td><code>s.substr(pos, n)</code></td><td>Ambil n karakter mulai posisi pos</td><td><code>s.substr(0, 4)</code> = "Prog"</td></tr>
+    <tr><td><code>getline(cin, s)</code></td><td>Baca satu baris, termasuk spasi</td><td></td></tr>
+  </table>
+
+  <h2>Memecah NIM dengan substr</h2>
+  <p>Soal no. 7 tidak menyebut format NIM. Contoh ini memakai format <code>aa/nnnnnn/FF/mmmmm</code>: angkatan, nomor urut di universitas, kode fakultas, nomor urut di fakultas. Sesuaikan posisi dengan format NIM Anda.</p>
+  <script type="text/x-cpp" data-title="nim.cpp">
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string nim = "21/123456/TK/12345";
+    //            0123456789...
+    cout << "Angkatan       : " << nim.substr(0, 2)  << endl;
+    cout << "No. urut univ  : " << nim.substr(3, 6)  << endl;
+    cout << "Kode fakultas  : " << nim.substr(10, 2) << endl;
+    cout << "No. urut fak.  : " << nim.substr(13, 5) << endl;
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+Angkatan       : 21
+No. urut univ  : 123456
+Kode fakultas  : TK
+No. urut fak.  : 12345
+  </script>
+
+  <h2>Menghitung huruf vokal pada nama</h2>
+  <script type="text/x-cpp" data-title="vokal.cpp">
+#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+int main() {
+    string nama;
+    getline(cin, nama);
+    int vokal = 0;
+    for (char c : nama) {
+        char h = tolower(c);                 // 'A' dan 'a' dihitung sama
+        if (h == 'a' || h == 'i' || h == 'u' || h == 'e' || h == 'o')
+            vokal++;
+    }
+    cout << "Jumlah huruf vokal: " << vokal << endl;
+    return 0;
+}
+  </script>
+  <script type="text/x-in">
+Siti Nurhaliza
+  </script>
+  <script type="text/x-out">
+Jumlah huruf vokal: 6
+  </script>
+
+  <h2>Kuis</h2>
+  <div class="quiz" data-quiz="string"></div>
+</section>
+
+<section class="chapter" id="bab-struct" data-title="Struct" data-group="Struktur data">
+  <h1>Struct</h1>
+  <p class="src">Keluar di: <span class="c">UTS 21/22 no. 6</span><span class="c">UAS 25/26 no. 2, 18, 20, 36, 46, 51</span><span class="c">UAS 24/25 no. 17, 23, 25</span></p>
+  <p><code>struct</code> mengelompokkan beberapa data dengan tipe berbeda menjadi satu unit. Anggotanya diakses dengan titik (<code>p.age</code>), atau panah (<code>p-&gt;age</code>) bila yang dipegang adalah pointer.</p>
+  <script type="text/x-cpp" data-title="buku.cpp">
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Buku {
+    string judul;
+    string penulis;
+    int tahun;
+    int stok;
+};
+
+int main() {
+    Buku rak[3] = {
+        {"Algoritma Dasar",   "R. Wibowo",   2019, 4},
+        {"Struktur Data",     "S. Harun",    2020, 2},
+        {"Pemrograman C++",   "T. Anggraini", 2021, 7}
+    };
+
+    for (int i = 0; i < 3; i++) {
+        cout << rak[i].judul << " - " << rak[i].penulis
+             << " (" << rak[i].tahun << "), stok " << rak[i].stok << endl;
+    }
+
+    Buku *p = &rak[0];                       // pointer ke struct
+    cout << "Buku pertama: " << p->judul << endl;
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+Algoritma Dasar - R. Wibowo (2019), stok 4
+Struktur Data - S. Harun (2020), stok 2
+Pemrograman C++ - T. Anggraini (2021), stok 7
+Buku pertama: Algoritma Dasar
+  </script>
+
+  <h2>Array of struct</h2>
+  <script type="text/x-cpp" data-title="employee.cpp" data-frag="1">
+Employee employees[5];
+employees[3].salary = 50000;    // nama array, [indeks], titik, anggota
+  </script>
+  <p>Pada soal UAS, "elemen ke-3" dijawab dengan <code>employees[3]</code>. Ingat indeks dimulai dari 0, jadi secara hitungan itu elemen keempat. Pola yang diuji: nama array, indeks, titik, lalu anggota.</p>
+
+  <h2>Struct dan class</h2>
+  <table>
+    <tr><th></th><th>struct</th><th>class</th></tr>
+    <tr><td>Akses anggota bawaan</td><td>public</td><td>private</td></tr>
+    <tr><td>Boleh punya fungsi anggota, konstruktor, inheritance</td><td>Ya</td><td>Ya</td></tr>
+    <tr><td>Pemakaian umum</td><td>Penampung data sederhana</td><td>Objek dengan perilaku dan enkapsulasi</td></tr>
+  </table>
+  <p>Satu struct dapat disalin dengan penugasan (<code>b2 = b1;</code>). Operator lain seperti <code>==</code> tidak tersedia kecuali Anda meng-overload-nya.</p>
+
+  <h2>Kuis</h2>
+  <div class="quiz" data-quiz="struct"></div>
+</section>
+
+<section class="chapter" id="bab-pointer" data-title="Pointer dan Memori Dinamis" data-group="Struktur data">
+  <h1>Pointer dan Memori Dinamis</h1>
+  <p class="src">Keluar di: <span class="c">UAS 25/26 no. 22, 32, 39</span><span class="c">UAS 24/25 no. 10, 36, 45</span><span class="c">UAS 21/22 no. 12</span></p>
+  <p>Pointer adalah variabel yang menyimpan <b>alamat</b> memori. <code>&amp;x</code> mengambil alamat x, <code>*p</code> (dereferensi) mengakses nilai di alamat yang ditunjuk p.</p>
+  <script type="text/x-cpp" data-title="pointer.cpp">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int x = 10;
+    int *p = &x;          // p menyimpan alamat x
+    *p = 20;              // ubah isi x lewat p
+    cout << "x = " << x << endl;
+
+    char *abc = new char[26];     // variabel dinamik: dibuat saat program berjalan
+    for (int i = 0; i < 26; i++)
+        abc[i] = 'a' + i;
+    cout << *(abc + 2) << endl;   // sama dengan abc[2]
+    delete[] abc;                 // kembalikan memori
+    abc = nullptr;
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+x = 20
+c
+  </script>
+  <ul>
+    <li><code>abc + 2</code> menggeser alamat sejauh dua elemen, jadi <code>*(abc + 2)</code> adalah elemen ke-3, yaitu 'a' + 2 = 'c'.</li>
+    <li>Variabel yang dibuat saat program dijalankan dengan <code>new</code> disebut <b>variabel dinamik</b>. Pasangkan <code>new[]</code> dengan <code>delete[]</code>.</li>
+    <li>Pointer yang belum menunjuk apa pun diisi 0 (atau <code>nullptr</code> pada C++ modern). Angka 0 adalah satu-satunya bilangan yang boleh langsung ditugaskan ke pointer.</li>
+  </ul>
+
+  <h2>Kuis</h2>
+  <div class="quiz" data-quiz="pointer"></div>
+</section>
+
+<section class="chapter" id="bab-sorting" data-title="Sorting dan Struktur Data" data-group="Struktur data">
+  <h1>Sorting dan Struktur Data</h1>
+  <p class="src">Keluar di: <span class="c">UAS 20/21 no. 3–4</span></p>
+  <p>Soal UAS 20/21 no. 3 meminta satu metode sorting beserta kelebihan dan kekurangannya. Berikut <b>bubble sort</b>: bandingkan dua elemen bersebelahan, tukar bila urutannya salah, ulangi sampai terurut.</p>
+  <script type="text/x-cpp" data-title="bubble.cpp">
+#include <iostream>
+using namespace std;
+
+void bubbleSort(int a[], int n) {
+    for (int i = 0; i < n - 1; i++)
+        for (int j = 0; j < n - 1 - i; j++)
+            if (a[j] > a[j + 1]) {
+                int t = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = t;
+            }
+}
+
+int main() {
+    int data[] = {5, 2, 9, 1, 7};
+    bubbleSort(data, 5);
+    for (int x : data) cout << x << " ";
+    cout << endl;
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+1 2 5 7 9
+  </script>
+  <table>
+    <tr><th>Metode</th><th>Kelebihan</th><th>Kekurangan</th></tr>
+    <tr><td>Bubble sort</td><td>Paling sederhana, mudah ditulis dan dipahami, tanpa memori tambahan</td><td>Banyak pertukaran, lambat untuk data besar (O(n²))</td></tr>
+    <tr><td>Selection sort</td><td>Jumlah pertukaran sedikit (paling banyak n−1)</td><td>Tetap O(n²) walau data sudah hampir terurut</td></tr>
+    <tr><td>Insertion sort</td><td>Cepat untuk data yang hampir terurut, sederhana</td><td>O(n²) pada kasus terburuk</td></tr>
+  </table>
+
+  <h2>Struktur data statis dan dinamis</h2>
+  <table>
+    <tr><th></th><th>Statis</th><th>Dinamis</th></tr>
+    <tr><td>Ukuran</td><td>Tetap sejak kompilasi</td><td>Dapat bertambah atau berkurang saat program berjalan</td></tr>
+    <tr><td>Contoh</td><td>Array biasa <code>int a[10]</code></td><td>Linked list, array hasil <code>new</code>, <code>vector</code></td></tr>
+    <tr><td>Kelebihan</td><td>Sederhana, akses elemen cepat</td><td>Hemat dan fleksibel, memori sesuai kebutuhan</td></tr>
+    <tr><td>Kekurangan</td><td>Boros bila kebesaran, tidak cukup bila kekecilan</td><td>Perlu pointer dan pengelolaan memori (<code>delete</code>)</td></tr>
+  </table>
+
+  <h2>Kuis</h2>
+  <div class="quiz" data-quiz="sorting"></div>
+</section>
+
+<!-- ============ OOP ============ -->
+<section class="chapter" id="bab-class" data-title="Class dan Objek" data-group="Pemrograman berorientasi objek">
+  <h1>Class dan Objek</h1>
+  <p class="src">Keluar di: <span class="c">UAS 25/26 no. 6, 9, 16, 31, 35</span><span class="c">UAS 24/25 no. 19, 34, 35, 40</span></p>
+  <p>Class adalah cetak biru, objek adalah hasil cetakannya. Class diakhiri <b>titik koma</b> setelah kurung kurawal penutup. Anggota class yang tidak diberi specifier bersifat <b>private</b>.</p>
+  <div class="uml" aria-label="Diagram UML kelas Person">
+    <div class="uml-h">Person</div>
+    <div class="uml-s">- firstName: string<br>- lastName: string<br>- city: string</div>
+    <div class="uml-s">+ setName()<br>+ setCity()<br>+ getName()<br>+ getCity()<br>+ print()<br>+ Person(first, last, city)</div>
+  </div>
+  <p>Pada UML, tanda minus berarti private dan plus berarti public. <code>setName()</code> dan <code>setCity()</code> mengubah data sehingga disebut <b>mutator</b>. <code>getName()</code> dan <code>getCity()</code> hanya membaca sehingga disebut <b>accessor</b>.</p>
+  <script type="text/x-cpp" data-title="person.cpp">
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Person {
+private:
+    string firstName, lastName, city;      // data disembunyikan (enkapsulasi)
+public:
+    Person(string first, string last, string kota) {   // constructor
+        firstName = first; lastName = last; city = kota;
+    }
+    void setName(string first, string last) { firstName = first; lastName = last; }  // mutator
+    void setCity(string kota) { city = kota; }                                       // mutator
+    string getName() const { return firstName + " " + lastName; }                    // accessor
+    string getCity() const { return city; }                                          // accessor
+    void print() const { cout << getName() << " - " << getCity() << endl; }
+};
+
+int main() {
+    Person p("Rina", "Putri", "Yogyakarta");
+    p.print();
+    p.setCity("Bandung");
+    p.print();
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+Rina Putri - Yogyakarta
+Rina Putri - Bandung
+  </script>
+
+  <h2>Ciri constructor</h2>
+  <ul>
+    <li>Namanya sama dengan nama class.</li>
+    <li>Tidak punya tipe kembalian, bahkan bukan <code>void</code>.</li>
+    <li>Dalam satu class boleh ada lebih dari satu (overloading).</li>
+    <li>Dipanggil otomatis saat objek dibuat. Nama class boleh mengandung angka, misalnya <code>Kotak2</code>.</li>
+  </ul>
+
+  <h2>Anggota static</h2>
+  <p>Anggota <code>static</code> hanya ada satu salinan dan nilainya <b>sama untuk semua objek</b> dari class tersebut.</p>
+  <script type="text/x-cpp" data-title="static.cpp">
+#include <iostream>
+using namespace std;
+
+class Counter {
+public:
+    static int jumlah;          // satu salinan, dipakai bersama
+    Counter() { jumlah++; }
+};
+int Counter::jumlah = 0;        // definisi di luar class
+
+int main() {
+    Counter a, b, c;
+    cout << Counter::jumlah << endl;
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+3
+  </script>
+
+  <h2>Kuis</h2>
+  <div class="quiz" data-quiz="class"></div>
+</section>
+
+<section class="chapter" id="bab-operator" data-title="Operator Overloading dan Friend" data-group="Pemrograman berorientasi objek">
+  <h1>Operator Overloading dan Friend</h1>
+  <p class="src">Keluar di: <span class="c">UAS 25/26 no. 13, 21, 23, 38, 45</span><span class="c">UAS 24/25 no. 1, 22, 24, 38, 44</span></p>
+  <p>Operator overloading membuat operator dasar (<code>+</code>, <code>==</code>, dan lain-lain) dapat dipakai pada tipe data buatan sendiri seperti class.</p>
+  <script type="text/x-cpp" data-title="complex.cpp">
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Complex {
+    double re, im;
+public:
+    Complex() : re(1), im(1) {}                              // default: (1,1)
+    Complex(double r, double i) : re(r), im(i) {}
+    Complex operator+(Complex &);
+    void out() { cout << "(" << re << "," << im << ")"; }
+};
+
+Complex Complex::operator+(Complex &a) {
+    Complex c(this->re + a.re, this->im + a.im);
+    return c;
+}
+
+int main() {
+    Complex x(1, 2), y, z;     // y memakai konstruktor default (1,1)
+    z = x + y;                 // (1+1, 2+1)
+    z.out();
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+(2,3)
+  </script>
+  <p>Operator yang <b>tidak dapat</b> di-overload: <code>sizeof</code>, <code>::</code>, <code>.</code>, <code>.*</code>, dan <code>?:</code>.</p>
+
+  <h2>Friend function</h2>
+  <p>Friend function bukan anggota class, tetapi diizinkan mengakses anggota <b>private dan protected</b> class itu. Ia dideklarasikan dengan <code>friend</code> di dalam class, dan definisinya boleh di luar class.</p>
+  <script type="text/x-cpp" data-title="friend.cpp">
+#include <iostream>
+using namespace std;
+
+class Kotak {
+    int sisi;                                  // private
+public:
+    Kotak(int s) : sisi(s) {}
+    friend void tampil(const Kotak &k);        // izin akses
+};
+
+void tampil(const Kotak &k) {                  // bukan anggota Kotak
+    cout << "Sisi = " << k.sisi << endl;       // boleh membaca anggota private
+}
+
+int main() {
+    Kotak k(7);
+    tampil(k);
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+Sisi = 7
+  </script>
+
+  <h2>Kuis</h2>
+  <div class="quiz" data-quiz="operator"></div>
+</section>
+
+<section class="chapter" id="bab-inheritance" data-title="Inheritance" data-group="Pemrograman berorientasi objek">
+  <h1>Inheritance</h1>
+  <p class="src">Keluar di: <span class="c">UAS 25/26 no. 4, 7, 24, 42, 48</span><span class="c">UAS 24/25 no. 3, 5, 8, 14, 33, 37</span></p>
+  <p>Inheritance membuat kelas turunan memperoleh anggota kelas dasar. Mode pewarisan (<code>public</code>, <code>protected</code>, <code>private</code>) menentukan tingkat akses anggota warisan itu di kelas turunan.</p>
+  <table>
+    <tr><th>Anggota di kelas dasar</th><th>Mode public</th><th>Mode protected</th><th>Mode private</th></tr>
+    <tr><td>public</td><td>public</td><td>protected</td><td>private</td></tr>
+    <tr><td>protected</td><td>protected</td><td>protected</td><td>private</td></tr>
+    <tr><td>private</td><td>tidak bisa diakses</td><td>tidak bisa diakses</td><td>tidak bisa diakses</td></tr>
+  </table>
+  <p>Contoh soal UAS 24/25 no. 37. <code>Class2</code> mewarisi <code>Class1</code> secara private, jadi <code>r</code> menjadi private di <code>Class2</code>. <code>Class3</code> tidak bisa mengaksesnya sama sekali, sehingga jawabannya "None of these".</p>
+
+  <h2>Mengapa kode ini gagal dikompilasi?</h2>
+  <script type="text/x-cpp" data-title="class2_error.cpp">
+#include <iostream>
+using namespace std;
+
+class Class1 {
+    char a;               // private
+protected:
+    char b;
+public:
+    char c;
+    Class1() { a = 'a'; b = 'b'; c = 'c'; }
+};
+
+class Class2 : public Class1 {
+    char d;               // di dalam class tanpa specifier = private
+public:
+    void set() { c = 'e'; d = 'd'; }
+};
+
+int main() {
+    Class2 a;
+    a.set();
+    cout << a.c << a.d;   // a.d private, tidak bisa dibaca dari main
+    return 0;
+}
+  </script>
+  <script type="text/x-out" data-kind="error">
+Kompilasi gagal: a.d adalah anggota private dari Class2.
+  </script>
+  <p>Jika <code>char d;</code> dipindah ke bagian <code>public:</code>, program berjalan dan mencetak <code>ed</code>.</p>
+  <script type="text/x-cpp" data-title="class2_benar.cpp">
+#include <iostream>
+using namespace std;
+
+class Class1 {
+    char a;
+protected:
+    char b;
+public:
+    char c;
+    Class1() { a = 'a'; b = 'b'; c = 'c'; }
+};
+
+class Class2 : public Class1 {
+public:
+    char d;               // dipindah ke public
+    void set() { c = 'e'; d = 'd'; }
+};
+
+int main() {
+    Class2 a;
+    a.set();
+    cout << a.c << a.d;
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+ed
+  </script>
+
+  <h2>Urutan konstruktor dan destruktor</h2>
+  <p>Konstruktor kelas dasar dipanggil <b>sebelum</b> konstruktor kelas turunan. Destruktor kebalikannya.</p>
+  <script type="text/x-cpp" data-title="urutan.cpp">
+#include <iostream>
+using namespace std;
+
+class Dasar {
+public:
+    Dasar()  { cout << "Konstruktor Dasar" << endl; }
+    ~Dasar() { cout << "Destruktor Dasar" << endl; }
+};
+
+class Turunan : public Dasar {
+public:
+    Turunan()  { cout << "Konstruktor Turunan" << endl; }
+    ~Turunan() { cout << "Destruktor Turunan" << endl; }
+};
+
+int main() {
+    Turunan t;
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+Konstruktor Dasar
+Konstruktor Turunan
+Destruktor Turunan
+Destruktor Dasar
+  </script>
+
+  <h2>Fungsi turunan menyembunyikan fungsi dasar</h2>
+  <p>Bila fungsi di kelas turunan bernama sama dengan fungsi di kelas dasar, fungsi turunan <b>menyembunyikan</b> fungsi dasar. Fungsi dasar tetap bisa dipanggil dengan operator <code>::</code>.</p>
+  <script type="text/x-cpp" data-title="sembunyi.cpp">
+#include <iostream>
+using namespace std;
+
+class Uno {
+public:
+    void foo() { cout << "0"; }
+    void bar() { cout << "1"; }
+};
+
+class Due : public Uno {
+public:
+    void foo() { cout << "2"; }
+    void bar() { cout << "3"; }
+};
+
+int main() {
+    Due d;
+    d.Uno::foo();     // titik, karena d adalah objek (bukan pointer)
+    d.bar();
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+03
+  </script>
+
+  <h2>Kuis</h2>
+  <div class="quiz" data-quiz="inheritance"></div>
+</section>
+
+<section class="chapter" id="bab-polimorfisme" data-title="Polimorfisme dan Virtual" data-group="Pemrograman berorientasi objek">
+  <h1>Polimorfisme dan Virtual</h1>
+  <p class="src">Keluar di: <span class="c">UAS 25/26 no. 5, 19, 47</span><span class="c">UAS 24/25 no. 2, 4, 11, 26, 42</span></p>
+  <p>Lewat pointer ke kelas dasar, fungsi mana yang dipanggil ditentukan oleh dua hal: apakah fungsi itu <code>virtual</code>, dan tipe pointer-nya.</p>
+  <table>
+    <tr><th></th><th>Static binding</th><th>Dynamic binding</th></tr>
+    <tr><td>Ditentukan</td><td>Saat kompilasi, dari tipe pointer</td><td>Saat runtime, dari tipe objek sebenarnya</td></tr>
+    <tr><td>Syarat</td><td>Fungsi biasa (non-virtual)</td><td>Fungsi <code>virtual</code> di kelas dasar</td></tr>
+  </table>
+
+  <h2>Hanya Beta yang virtual</h2>
+  <p>Fungsi <code>out()</code> di <code>Alpha</code> tidak virtual. Karena <code>a</code>, <code>b</code>, dan <code>c</code> bertipe <code>Alpha*</code>, ketiganya memanggil <code>Alpha::out()</code>.</p>
+  <script type="text/x-cpp" data-title="alpha_beta_gamma.cpp">
+#include <iostream>
+using namespace std;
+
+class Alpha {
+public:
+    char out() { return 'A'; }
+};
+
+class Beta : public Alpha {
+public:
+    virtual char out() { return 'B'; }
+};
+
+class Gamma : public Beta {
+public:
+    char out() { return 'G'; }
+};
+
+int main() {
+    Alpha *a = new Alpha();
+    Alpha *b = new Beta();
+    Alpha *c = new Gamma();
+    cout << (a->out()) << (b->out()) << (c->out());
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+AAA
+  </script>
+  <p>Jika <code>virtual</code> dipasang di <code>Alpha</code>, hasilnya berubah menjadi <code>ABG</code> karena tiap objek memakai fungsinya sendiri:</p>
+  <script type="text/x-cpp" data-title="alpha_virtual.cpp">
+#include <iostream>
+using namespace std;
+
+class Alpha {
+public:
+    virtual char out() { return 'A'; }   // virtual di kelas dasar
+};
+
+class Beta : public Alpha {
+public:
+    char out() { return 'B'; }
+};
+
+class Gamma : public Beta {
+public:
+    char out() { return 'G'; }
+};
+
+int main() {
+    Alpha *a = new Alpha();
+    Alpha *b = new Beta();
+    Alpha *c = new Gamma();
+    cout << (a->out()) << (b->out()) << (c->out());
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+ABG
+  </script>
+
+  <h2>Kelas abstrak</h2>
+  <p>Fungsi virtual murni (<code>= 0</code>) membuat kelas menjadi <b>abstrak</b>: tidak bisa dibuat objeknya, hanya dipakai sebagai kerangka untuk kelas turunan.</p>
+  <script type="text/x-cpp" data-title="abstrak.cpp">
+#include <iostream>
+using namespace std;
+
+class X1 {
+public:
+    virtual void foo() = 0;          // virtual murni
+};
+class X2 : public X1 {
+public:
+    virtual void foo() { cout << "X2"; }
+};
+class X3 : public X1 {
+public:
+    virtual void foo() { cout << "X3"; }
+};
+
+int main() {
+    X1 *a = new X2(), *b = new X3();
+    b->foo();
+    a->foo();
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+X3X2
+  </script>
+
+  <h2>Penyalinan objek tidak memanggil konstruktor biasa</h2>
+  <script type="text/x-cpp" data-title="salin.cpp">
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Uno {
+public:
+    Uno() { cout << "X"; }
+};
+
+Uno foo(Uno d) {      // d dibuat dengan copy constructor bawaan
+    Uno e = d;        // e juga hasil penyalinan
+    return e;
+}
+
+int main() {
+    Uno u;            // hanya baris ini memanggil Uno() dan mencetak X
+    foo(u);
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+X
+  </script>
+
+  <h2>Kuis</h2>
+  <div class="quiz" data-quiz="polimorfisme"></div>
+</section>
+
+<section class="chapter" id="bab-pilar" data-title="Pilar OOP dan UML" data-group="Pemrograman berorientasi objek">
+  <h1>Pilar OOP dan UML</h1>
+  <p class="src">Keluar di: <span class="c">UAS 25/26 no. 1, 8, 25, 34, 37, 40, 49, 52</span><span class="c">UAS 24/25 no. 9, 13, 16, 20, 28, 31</span></p>
+  <table>
+    <tr><th>Konsep</th><th>Intinya</th><th>Wujud di C++</th></tr>
+    <tr><td>Encapsulation</td><td>Menggabungkan data dan fungsi dalam satu kesatuan objek, data dilindungi</td><td><code>class</code>, <code>private</code>, getter/setter</td></tr>
+    <tr><td>Abstraction</td><td>Menangani kompleksitas dengan menyembunyikan detail yang tidak perlu dari pengguna</td><td>Antarmuka class, kelas abstrak</td></tr>
+    <tr><td>Inheritance</td><td>Objek satu kelas memperoleh properti kelas lain</td><td><code>class B : public A</code></td></tr>
+    <tr><td>Polymorphism</td><td>Fungsi yang sama dapat melakukan tugas berbeda pada waktu berbeda</td><td>Fungsi <code>virtual</code>, overloading</td></tr>
+  </table>
+  <ul>
+    <li><b>Tiga konsep penting OOP</b>: Encapsulation, Polymorphism, Inheritance.</li>
+    <li>Dua konsep yang saling cocok: <b>Encapsulation dan Abstraction</b>. Enkapsulasi menyembunyikan data, abstraksi menyembunyikan detail cara kerja.</li>
+    <li><b>Access specifier private</b> membuat anggota hanya dapat diakses dari dalam kelas itu sendiri (atau friend). Inilah inti enkapsulasi dan information hiding.</li>
+  </ul>
+
+  <h2>UML</h2>
+  <p>UML (Unified Modeling Language) dipakai untuk <b>memodelkan, memvisualisasikan, dan mendokumentasikan</b> program aplikasi. UML tidak mengotomatisasi pembuatan program secara penuh.</p>
+
+  <h2>Kuis</h2>
+  <div class="quiz" data-quiz="pilar"></div>
+</section>
+
+<!-- ============ UJIAN ============ -->
+<section class="chapter" id="bab-uas" data-title="UAS Lengkap" data-group="Ujian">
+  <h1>UAS Lengkap</h1>
+  <p class="lead">Seluruh soal UAS dari empat paket, dari paling awal sampai terbaru. Kerjakan seperti ujian sungguhan atau pakai mode latihan yang langsung membahas tiap jawaban.</p>
+  <div class="uas-tabs" id="uasTabs" role="tablist" aria-label="Pilih paket UAS"></div>
+  <div id="uasBody"></div>
+</section>
+
+<!-- ============ LATIHAN ============ -->
+<section class="chapter" id="bab-latihan" data-title="Latihan Ujian" data-group="Latihan">
+  <h1>Latihan Ujian</h1>
+  <p class="lead">Lima belas soal acak dari semua bab. Selesaikan, lalu ulangi untuk mendapat kumpulan soal yang baru.</p>
+  <div class="quiz" data-quiz="*" data-n="15"></div>
+</section>
+
+</main>
+</div>
+
+<script src="uas.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  var inline = function (s) { return esc(s).replace(/‹([^›]*)›/g, '<code>$1</code>'); };
+
+  /* ---------- penyorot sintaks C++ ---------- */
+  var KW = new Set(['if','else','for','while','do','return','class','struct','public','private','protected','virtual','new','delete','const','static','friend','operator','using','namespace','break','continue','switch','case','this','void','nullptr','true','false','sizeof']);
+  var TY = new Set(['int','double','char','bool','float','long','string','short','unsigned','cout','cin','endl','getline','tolower']);
+  var RE = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])+')|(^[ \t]*#[^\n]*)|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b/gm;
+  function hl(src) {
+    var out = '', last = 0, m, cls, t;
+    RE.lastIndex = 0;
+    while ((m = RE.exec(src))) {
+      t = m[0]; cls = null;
+      out += esc(src.slice(last, m.index));
+      if (m[1]) cls = 'c'; else if (m[2]) cls = 's'; else if (m[3]) cls = 'p'; else if (m[4]) cls = 'n';
+      else if (m[5]) { if (KW.has(t)) cls = 'k'; else if (TY.has(t)) cls = 't'; }
+      out += cls ? '<span class="tk-' + cls + '">' + esc(t) + '</span>' : esc(t);
+      last = m.index + t.length;
+    }
+    return out + esc(src.slice(last));
+  }
+
+  /* ---------- penyimpanan skor (kenyamanan per pembaca) ---------- */
+  var store = {
+    get: function () { try { return JSON.parse(localStorage.getItem('pd-skor') || '{}'); } catch (e) { return {}; } },
+    set: function (o) { try { localStorage.setItem('pd-skor', JSON.stringify(o)); } catch (e) {} }
+  };
+
+  /* ---------- kotak contoh kode ---------- */
+  function buildExamples() {
+    var count = 0;
+    $$('script[type="text/x-cpp"]').forEach(function (sc) {
+      var trim = function (t) { return t.replace(/^\n/, '').replace(/\s+$/, ''); };
+      var code = trim(sc.textContent);
+      var runs = [], n = sc.nextElementSibling;
+      while (n && n.tagName === 'SCRIPT' && /x-(in|out)$/.test(n.type)) {
+        var txt = trim(n.textContent);
+        if (/x-in$/.test(n.type)) { runs.push({ inp: txt }); }
+        else {
+          var r = runs[runs.length - 1];
+          if (!r || r.out !== undefined) { r = {}; runs.push(r); }
+          r.out = txt; r.err = n.getAttribute('data-kind') === 'error';
+        }
+        n = n.nextElementSibling;
+      }
+      var fig = document.createElement('figure');
+      fig.className = 'ex'; fig.style.margin = '';
+      var h = '<div class="ex-bar"><span>' + esc(sc.getAttribute('data-title') || 'program.cpp') + '</span><button type="button" class="copy">Salin</button></div>';
+      h += '<pre><code>' + hl(code) + '</code></pre>';
+      if (runs.length) {
+        h += '<div class="io">';
+        runs.forEach(function (r) {
+          if (r.inp !== undefined) h += '<div class="io-part io-in"><b>Masukan</b><pre>' + esc(r.inp) + '</pre></div>';
+          if (r.out !== undefined) h += '<div class="io-part io-out' + (r.err ? ' err' : '') + '"><b>' + (r.err ? 'Hasil kompilasi' : 'Keluaran') + '</b><pre>' + esc(r.out) + '</pre></div>';
+        });
+        h += '</div>';
+      }
+      fig.innerHTML = h;
+      sc.parentNode.insertBefore(fig, sc);
+      var btn = fig.querySelector('.copy');
+      btn.addEventListener('click', function () {
+        var pre = fig.querySelector('pre');
+        var done = function (ok) { btn.textContent = ok ? 'Disalin' : 'Pilih manual'; setTimeout(function () { btn.textContent = 'Salin'; }, 1600); };
+        var select = function () {
+          try { var rg = document.createRange(); rg.selectNodeContents(pre); var s = window.getSelection(); s.removeAllRanges(); s.addRange(rg); } catch (e) {}
+          done(false);
+        };
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(code).then(function () { done(true); }, select); }
+          else select();
+        } catch (e) { select(); }
+      });
+      count++;
+    });
+    return count;
+  }
+
+  /* ---------- diagram alir (SVG) ---------- */
+  var FLOWS = {
+    air: {
+      w: 640, h: 800, label: 'Flowchart tagihan air',
+      nodes: [
+        ['e', 220, 28, 120, 34, 'Mulai'],
+        ['i', 220, 98, 300, 50, 'Input jenis, meter lalu,\nmeter kini, tunggakan'],
+        ['p', 220, 172, 220, 36, 'pakai ← kini − lalu'],
+        ['d', 220, 252, 190, 74, 'pakai ≤ 10 ?'],
+        ['p', 500, 252, 190, 46, 'biaya ← pakai × T1'],
+        ['d', 220, 350, 190, 74, 'pakai ≤ 20 ?'],
+        ['p', 500, 350, 190, 56, 'biaya ← 10×T1 +\n(pakai − 10)×T2'],
+        ['p', 220, 448, 270, 56, 'biaya ← 10×T1 + 10×T2\n+ (pakai − 20)×T3'],
+        ['p', 220, 528, 230, 36, 'total ← 10000 + biaya'],
+        ['d', 220, 608, 200, 74, 'tunggakan > 0 ?'],
+        ['p', 500, 608, 200, 40, 'total ← total + 20000'],
+        ['i', 220, 708, 240, 40, 'Cetak total'],
+        ['e', 220, 774, 120, 34, 'Selesai']
+      ],
+      lines: [
+        [220, 45, 220, 73], [220, 123, 220, 154], [220, 190, 220, 215],
+        [315, 252, 405, 252], [220, 289, 220, 313],
+        [315, 350, 405, 350], [220, 387, 220, 420],
+        { p: [595, 252, 615, 252, 615, 493, 220, 493], a: false },
+        { p: [595, 350, 615, 350], a: false },
+        [220, 476, 220, 510], [220, 546, 220, 571],
+        [320, 608, 400, 608], [220, 645, 220, 688],
+        { p: [500, 628, 500, 665, 220, 665], a: false },
+        [220, 728, 220, 757]
+      ],
+      labels: [[360, 242, 'Ya'], [240, 304, 'Tidak'], [360, 340, 'Ya'], [240, 404, 'Tidak'], [360, 598, 'Ya'], [240, 662, 'Tidak']]
+    },
+    bangun: {
+      w: 640, h: 540, label: 'Flowchart luas dan keliling lingkaran atau persegi empat',
+      nodes: [
+        ['e', 220, 28, 120, 34, 'Mulai'],
+        ['i', 220, 98, 320, 50, 'Input pilihan\n(1 = lingkaran, 2 = persegi empat)'],
+        ['d', 220, 188, 200, 74, 'pilihan = 1 ?'],
+        ['i', 500, 188, 170, 40, 'Input r'],
+        ['p', 500, 268, 200, 50, 'luas ← π × r × r\nkeliling ← 2 × π × r'],
+        ['i', 220, 268, 170, 40, 'Input p, l'],
+        ['p', 220, 348, 230, 50, 'luas ← p × l\nkeliling ← 2 × (p + l)'],
+        ['i', 220, 448, 250, 40, 'Cetak luas dan keliling'],
+        ['e', 220, 514, 120, 34, 'Selesai']
+      ],
+      lines: [
+        [220, 45, 220, 73], [220, 123, 220, 151],
+        [320, 188, 415, 188], [500, 208, 500, 243],
+        [220, 225, 220, 248], [220, 288, 220, 323],
+        { p: [500, 293, 500, 405, 220, 405], a: false },
+        [220, 373, 220, 428], [220, 468, 220, 497]
+      ],
+      labels: [[365, 178, 'Ya'], [240, 240, 'Tidak']]
+    }
+  };
+  function node(n) {
+    var t = n[0], cx = n[1], cy = n[2], w = n[3], h = n[4], x = cx - w / 2, y = cy - h / 2, shape;
+    if (t === 'e') shape = '<rect class="n" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + h / 2 + '"/>';
+    else if (t === 'p') shape = '<rect class="n" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3"/>';
+    else if (t === 'i') { var k = 14; shape = '<polygon class="n" points="' + (x + k) + ',' + y + ' ' + (x + w) + ',' + y + ' ' + (x + w - k) + ',' + (y + h) + ' ' + x + ',' + (y + h) + '"/>'; }
+    else shape = '<polygon class="n d" points="' + cx + ',' + y + ' ' + (cx + w / 2) + ',' + cy + ' ' + cx + ',' + (y + h) + ' ' + x + ',' + cy + '"/>';
+    var lines = n[5].split('\n'), lh = 15, y0 = cy - (lines.length - 1) * lh / 2;
+    var tx = lines.map(function (l, i) { return '<tspan x="' + cx + '" y="' + (y0 + i * lh) + '">' + esc(l) + '</tspan>'; }).join('');
+    return shape + '<text class="t" x="' + cx + '" y="' + cy + '">' + tx + '</text>';
+  }
+  function drawFlows() {
+    $$('[data-flow]').forEach(function (host) {
+      var id = host.getAttribute('data-flow'), f = FLOWS[id];
+      if (!f) return;
+      var s = '<svg viewBox="0 0 ' + f.w + ' ' + f.h + '" role="img" aria-label="' + esc(f.label) + '" xmlns="http://www.w3.org/2000/svg">';
+      s += '<defs><marker id="ah-' + id + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>';
+      f.lines.forEach(function (l) {
+        var L = Array.isArray(l) ? { p: l, a: true } : l, pts = [];
+        for (var i = 0; i < L.p.length; i += 2) pts.push(L.p[i] + ',' + L.p[i + 1]);
+        s += '<polyline class="ln" points="' + pts.join(' ') + '"' + (L.a ? ' marker-end="url(#ah-' + id + ')"' : '') + '/>';
+      });
+      f.nodes.forEach(function (n) { s += node(n); });
+      f.labels.forEach(function (l) { s += '<text class="lb" x="' + l[0] + '" y="' + l[1] + '">' + esc(l[2]) + '</text>'; });
+      host.innerHTML = s + '</svg>';
+    });
+  }
+
+  /* ---------- bank soal ---------- */
+  var TF = ['Benar', 'Salah'];
+  var QUIZ = {
+    pengantar: [
+      { q: 'Syntax error ditemukan pada saat proses …', o: ['menulis kode (editing)', 'compile oleh compiler', 'link oleh linker', 'eksekusi program'], a: 1, w: 'Compiler memeriksa tata bahasa kode sumber dan melaporkan syntax error sebelum object file terbentuk.' },
+      { q: 'Apa tugas proses link?', o: ['Menerjemahkan kode sumber ke bahasa mesin', 'Menggabungkan object file dengan pustaka menjadi file executable', 'Mencari kesalahan logika', 'Menjalankan program'], a: 1, w: 'Terjemahan ke object file dikerjakan compiler. Linker menyatukan object file dengan pustaka.' },
+      { q: 'Program berhasil dikompilasi dan dijalankan, tetapi luas lingkaran yang tercetak salah. Jenis kesalahannya adalah …', o: ['syntax error', 'logic error', 'link error', 'tidak ada kesalahan'], a: 1, w: 'Program berjalan tanpa gagal tetapi hasilnya tidak sesuai harapan, itulah logic error.' },
+      { q: 'Perbedaan utama C dan C++ adalah …', o: ['C++ mendukung pemrograman berorientasi objek, C tidak', 'C hanya bisa dijalankan di Linux', 'C++ tidak memiliki fungsi', 'C++ tidak memakai compiler'], a: 0, w: 'C++ menambahkan class, inheritance, polymorphism, dan fitur lain di atas C.' },
+      { q: 'Luaran dari langkah pemecahan masalah berupa …', o: ['algoritma, yang dapat dinyatakan dengan flowchart atau pseudocode', 'file executable', 'object file', 'kode mesin'], a: 0, w: 'Langkah pertama menghasilkan algoritma. Executable adalah hasil langkah implementasi.' }
+    ],
+    flowchart: [
+      { q: 'Pada flowchart, bentuk belah ketupat dipakai untuk …', o: ['awal dan akhir', 'input atau output', 'proses', 'keputusan'], a: 3, w: 'Belah ketupat memuat kondisi ya/tidak.' },
+      { q: 'Pada IPO tagihan air, perhitungan ‹pakai = kini − lalu› termasuk bagian …', o: ['Input', 'Process', 'Output', 'bukan bagian IPO'], a: 1, w: 'Perhitungan adalah proses. Meter kini dan lalu adalah input.' },
+      { q: 'Pelanggan Low Level Households memakai 25 m³ dengan tarif bertingkat. Biaya pemakaiannya (belum termasuk biaya dasar) adalah …', o: ['Rp83.750', 'Rp108.000', 'Rp118.000', 'Rp137.500'], a: 1, w: '10×3.350 + 10×4.700 + 5×5.500 = 108.000. Dengan biaya dasar Rp10.000 totalnya Rp118.000.' },
+      { q: 'Jika tunggakan lebih dari nol, tagihan ditambah …', o: ['Rp10.000', 'Rp20.000', 'Rp5.000', 'tidak ada tambahan'], a: 1, w: 'Biaya keterlambatan sebesar Rp20.000.' }
+    ],
+    dasar: [
+      { q: 'Cara penulisan blok komentar yang benar adalah …', o: ['*/ komentar */', '** komentar **', '/* komentar */', '{ komentar }'], a: 2, w: 'Blok komentar dibuka dengan /* dan ditutup dengan */.' },
+      { q: 'Header untuk cin dan cout pada C++ adalah …', o: ['stdio.h', 'iostream', 'stdlib.h', 'input.h'], a: 1, w: '' },
+      { q: 'Pada bahasa C (gaya lama), fungsi standar input dan output diimpor dengan header …', o: ['stdio.h', 'iostream', 'stdlib.h', 'input.h'], a: 0, w: 'stdio.h menyediakan printf dan scanf.' },
+      { q: 'Nilai dari ekspresi ‹1/2› pada C++ adalah …', o: ['0', '0.5', '1', 'error'], a: 0, w: 'Kedua operand bilangan bulat sehingga hasilnya dibulatkan ke bawah menjadi 0.' },
+      { q: 'Apa yang terjadi bila kode berikut dikompilasi?', code: String.raw`#include <iostream>
+using namespace std;
+int main() {
+    const PI = 3.14;
+    const PI2 = PI * PI;
+    cout << PI2;
+    return 0;
+}`, o: ['Menampilkan 3', 'Menampilkan 3.14', 'Menampilkan 9.8596', 'Kompilasi gagal'], a: 3, w: 'const PI = 3.14; tidak menyebut tipe data. C++ tidak mengizinkan deklarasi tanpa tipe, jadi kompilasi gagal.' },
+      { q: 'Statement include mana yang perlu ditambahkan agar kode berikut tidak error?', code: String.raw`#include <string>
+int main() {
+    std::string s = "Here I am!";
+    std::cout << s;
+    return 0;
+}`, o: ['#include <stdio.h>', '#include <string.h>', '#include <iostream>', '#include <stdstring.h>'], a: 2, w: 'std::cout didefinisikan di <iostream>.' }
+    ],
+    kendali: [
+      { q: 'Apa yang terjadi bila kode berikut dikompilasi dan dijalankan?', code: String.raw`#include <iostream>
+using namespace std;
+int main() {
+    int i = 8;
+    do {
+        i--;
+        cout << i--;
+    } while (i);
+    return 0;
+}`, o: ['Menampilkan 7531', 'Menampilkan 76543210', 'Menampilkan 6543210', 'Menampilkan 6420'], a: 0, w: 'Tiap putaran mengurangi i dua kali: cetak 7, 5, 3, 1, lalu i = 0 dan berhenti.' },
+      { q: 'Akibat tanda titik koma pada ‹if (z > maks);› adalah …', o: ['syntax error', 'pernyataan sesudahnya selalu dijalankan karena if berisi pernyataan kosong', 'pernyataan sesudahnya tidak pernah dijalankan', 'program berhenti'], a: 1, w: 'Titik koma menjadi badan if yang kosong. Baris berikutnya berdiri sendiri dan selalu dieksekusi.' },
+      { q: 'Kendali program pada potongan pencari nilai terbesar dan terkecil dari tiga bilangan adalah …', o: ['perulangan saja', 'urutan dan percabangan if-else', 'rekursi', 'tidak ada kendali'], a: 1, w: '' },
+      { q: 'Bilangan prima ke-15 adalah …', o: ['43', '47', '53', '49'], a: 1, w: 'Urutannya 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47.' },
+      { q: 'Pada matriks 5×5 yang berisi 1 di diagonal dan di bawahnya serta 0 di atasnya, ekspresi isi sel baris i, kolom j adalah …', o: ['j <= i ? 1 : 0', 'j >= i ? 1 : 0', 'i == j ? 1 : 0', 'j < i ? 0 : 1'], a: 0, w: 'Nilai 1 muncul bila kolom tidak melewati baris (j <= i).' },
+      { q: 'Agar diagonal matriks tersebut menjadi 8, bagian program yang diubah adalah …', o: ['ekspresi pengisi sel di perulangan dalam', 'jumlah baris pada perulangan luar', 'deklarasi main', 'baris #include'], a: 0, w: 'Cukup menambah kasus i == j yang menghasilkan 8.' }
+    ],
+    fungsi: [
+      { q: 'Prototipe yang benar untuk fungsi ‹int func(int x, double y, char u, string name)› adalah …', o: ['int func(x, y, u, name);', 'func(x, y, u, name);', 'int func(int, double, char, string);', 'func(int, double, char, string);'], a: 2, w: 'Prototipe wajib memuat tipe kembalian dan tipe parameter. Nama parameter boleh dihilangkan.' },
+      { q: 'Setiap kali nilai sebuah reference parameter berubah, nilai actual parameter juga berubah.', o: TF, a: 0, w: 'Reference adalah nama lain dari variabel aktual.' },
+      { q: 'Dalam C++, nama parameter formal dan aktual yang bersesuaian harus sama.', o: TF, a: 1, w: 'Yang harus cocok adalah jumlah, urutan, dan tipe.' },
+      { q: 'Value-returning function hanya mengembalikan nilai integer.', o: TF, a: 1, w: 'Tipe kembaliannya bebas: double, char, string, bool, dan seterusnya.' },
+      { q: 'Value-returning function dalam C++ hanya dapat mengembalikan satu nilai.', o: TF, a: 0, w: '' },
+      { q: 'Jika fungsi C++ tidak memerlukan parameter, tanda kurung pada daftar parameter yang kosong tetap diperlukan.', o: TF, a: 0, w: 'Contoh: ‹int main()›.' },
+      { q: 'Dalam C++, definisi fungsi dapat bertingkat (nested).', o: TF, a: 1, w: 'Fungsi harus didefinisikan di luar fungsi lain.' },
+      { q: 'Header file berisi informasi berikut ini, kecuali …', o: ['Prototipe fungsi', 'Definisi konstanta', 'Definisi variabel dan tipe datanya', 'Detil implementasi fungsi'], a: 3, w: 'Menurut buku teks yang lazim dipakai, header menyimpan spesifikasi (prototipe, konstanta, tipe data). Implementasi fungsi ada di file .cpp.' },
+      { q: 'Mengapa fungsi rekursif untuk faktorial boros memori?', o: ['Karena memakai variabel global', 'Karena setiap pemanggilan menyimpan frame baru di stack sampai kasus dasar tercapai', 'Karena selalu memakai pointer', 'Karena compiler tidak mampu mengoptimalkannya'], a: 1, w: 'Faktorial n membuat n frame yang menumpuk, sedangkan perulangan cukup satu variabel.' }
+    ],
+    array: [
+      { q: 'Matriks A berukuran 2×3 dan B berukuran 3×2. Ukuran hasil A × B adalah …', o: ['2×2', '3×3', '2×3', 'tidak bisa dikalikan'], a: 0, w: 'Kolom A (3) sama dengan baris B (3), hasilnya baris A × kolom B = 2×2.' },
+      { q: 'Syarat dua matriks dapat dijumlahkan adalah …', o: ['jumlah kolom A sama dengan jumlah baris B', 'ukuran (baris dan kolom) kedua matriks sama', 'kedua matriks persegi', 'tidak ada syarat'], a: 1, w: '' },
+      { q: 'Untuk ‹int nilai[5];› indeks yang valid adalah …', o: ['1 sampai 5', '0 sampai 5', '0 sampai 4', '0 sampai 6'], a: 2, w: 'Indeks dimulai dari 0, sehingga elemen terakhir ada di indeks 4.' }
+    ],
+    string: [
+      { q: 'Apa hasil ‹s.substr(0, 4)› untuk ‹string s = "Progdas";›?', o: ['Prog', 'Progd', 'rogd', 'Pro'], a: 0, w: 'substr(pos, n) mengambil n karakter mulai posisi pos.' },
+      { q: 'Untuk ‹nim = "21/123456/TK/12345"›, ‹nim.substr(3, 6)› menghasilkan …', o: ['123456', '/12345', '21/123', '23456'], a: 0, w: 'Posisi 0 dan 1 berisi 21, posisi 2 adalah garis miring, lalu enam digit mulai posisi 3.' },
+      { q: 'Cara membaca satu baris string termasuk spasi adalah …', o: ['cin >> s', 'getline(cin, s)', 'cin.get(s)', 'scanf(s)'], a: 1, w: 'cin >> berhenti pada spasi.' },
+      { q: 'Nilai ‹s.length()› untuk ‹s = "Halo"› adalah …', o: ['3', '4', '5', 'Halo'], a: 1, w: '' }
+    ],
+    struct: [
+      { q: 'Cara yang benar untuk mengakses anggota age dari variabel struct bernama p bertipe Person adalah …', o: ['p->age', 'p.age', 'p::age', 'p[age]'], a: 1, w: 'Variabel struct memakai titik. Panah dipakai untuk pointer.' },
+      { q: 'Bagaimana mendeklarasikan array struct Employee berukuran 5 lalu mengubah salary pada elemen indeks 3 menjadi 50000?', o: ['Employee employees[5]; employees.salary[3] = 50000;', 'Employee employees[5]; employees[3].salary = 50000;', 'Employee employees(5); employees.salary[3] = 50000;', 'Employee employees[5]; employees->salary[3] = 50000;'], a: 1, w: 'Indeks ditulis pada nama array, baru diikuti titik dan nama anggota.' },
+      { q: 'Perbedaan akses anggota bawaan antara struct dan class di C++ adalah …', o: ['struct private, class public', 'struct public, class private', 'keduanya public', 'keduanya private'], a: 1, w: '' },
+      { q: 'Definisi yang paling tepat dari struct adalah …', o: ['tipe data untuk mengelompokkan berbagai tipe data menjadi satu unit', 'tipe data untuk menyimpan hanya nilai tunggal', 'class yang tidak memiliki fungsi anggota', 'struktur data tabel dengan variabel integer'], a: 0, w: '' },
+      { q: 'Pernyataan yang paling akurat tentang penggunaan struct di C++ modern adalah …', o: ['wajib dipakai untuk semua tipe yang punya method dan polimorfisme', 'dipakai eksklusif untuk data gaya C lama tanpa konstruktor', 'biasa dipakai sebagai tipe agregat atau penampung data sederhana dengan anggota public', 'hanya untuk tipe turunan dari class'], a: 2, w: '' },
+      { q: 'Jika p adalah pointer ke struct, anggota age diakses dengan …', o: ['p.age', 'p->age', 'p::age', '*p.age'], a: 1, w: '' }
+    ],
+    pointer: [
+      { q: 'Apa yang ditampilkan kode berikut?', code: String.raw`char *abc = new char[26];
+for (int i = 0; i < 26; i++)
+    abc[i] = 'a' + i;
+cout << *(abc + 2);`, o: ['a', 'b', 'c', 'd'], a: 2, w: 'abc[2] adalah elemen ketiga: a, b, c.' },
+      { q: 'Apa yang dilakukan operator dereferensi (*) pada pointer C++?', o: ['Menyalin nilai pointer ke variabel lain', 'Mengubah nilai memori yang ditunjuk oleh pointer', 'Mengakses nilai dari alamat memori yang ditunjuk oleh pointer', 'Menampilkan alamat memori yang ditunjuk oleh pointer'], a: 2, w: 'Dereferensi mengakses nilai di alamat yang ditunjuk. Karena hasilnya bisa ditugasi (‹*p = 20›), nilai itu juga dapat diubah, tetapi pilihan C adalah definisi dasarnya.' },
+      { q: 'Variabel yang dibuat pada saat program dijalankan disebut …', o: ['variabel dinamik', 'variabel runtime', 'variabel floating', 'variabel execution'], a: 0, w: 'Dibuat dengan new, hidup sampai di-delete.' },
+      { q: 'Satu-satunya angka yang dapat langsung dipakai untuk menginisialisasi variabel pointer adalah 0.', o: TF, a: 0, w: 'Pada C++ modern, nullptr lebih disarankan.' },
+      { q: 'Pasangan alokasi dan pembebasan yang benar untuk array dinamis adalah …', o: ['new char[26] dan delete[]', 'new char[26] dan delete', 'malloc dan delete', 'new dan free'], a: 0, w: '' }
+    ],
+    sorting: [
+      { q: 'Bubble sort bekerja dengan …', o: ['membandingkan dan menukar pasangan elemen bersebelahan berulang kali', 'membagi array menjadi dua bagian terus-menerus', 'memilih pivot', 'menghitung frekuensi tiap nilai'], a: 0, w: '' },
+      { q: 'Kekurangan utama bubble sort adalah …', o: ['tidak bisa mengurutkan angka', 'lambat untuk data besar (O(n²))', 'butuh memori tambahan sangat besar', 'hanya berlaku untuk string'], a: 1, w: '' },
+      { q: 'Array biasa ‹int a[10];› termasuk struktur data …', o: ['dinamis', 'statis', 'rekursif', 'tanpa ukuran'], a: 1, w: 'Ukurannya tetap sejak kompilasi.' },
+      { q: 'Ciri struktur data dinamis, misalnya linked list, adalah …', o: ['ukuran tetap sejak kompilasi', 'ukuran dapat bertambah atau berkurang saat program berjalan', 'tidak memakai memori', 'tidak bisa diubah'], a: 1, w: '' }
+    ],
+    class: [
+      { q: 'Deklarasi class dengan nama siswa yang benar sintaksnya adalah …', o: ['class siswa{ string nis; string nama; string alamat; string usia; };', 'class siswa{ string nis; string nama; string alamat; string usia;}', 'class siswa(){ string nis; string nama; string alamat; string usia ;}', 'class siswa()(string nis; string nama; string alamat; string usia;) ;'], a: 0, w: 'Class memakai kurung kurawal dan diakhiri titik koma.' },
+      { q: 'Anggota class yang tidak diberi access specifier bersifat …', o: ['public', 'private', 'protected', 'static'], a: 1, w: '' },
+      { q: 'Karakteristik constructor suatu class adalah …', o: ['nama tidak boleh menggunakan angka', 'harus diletakkan di akhir deklarasi', 'dalam satu class boleh lebih dari satu', 'bertipe data void'], a: 2, w: 'Constructor tidak punya tipe kembalian, dan boleh di-overload.' },
+      { q: 'Pada UML kelas Person, method setName() dan setCity() merupakan contoh …', o: ['mutator function', 'accessor function', 'primary function', 'secondary function'], a: 0, w: 'Method yang mengubah data disebut mutator (setter).' },
+      { q: 'Definisi variabel static dari suatu class yang paling tepat adalah …', o: ['variabel yang tidak dapat diubah saat kompilasi maupun eksekusi', 'variabel yang tidak dapat diturunkan', 'variabel yang tidak dapat dijadikan argumen fungsi', 'variabel yang bernilai sama untuk semua objek dari class tersebut'], a: 3, w: '' },
+      { q: 'Fungsi utama private access specifier adalah …', o: ['mengizinkan anggota diakses dari mana saja', 'membuat anggota menjadi static', 'mengizinkan anggota diakses hanya oleh kelas turunan', 'anggota hanya dapat diakses dari dalam kelas itu sendiri (atau friend)'], a: 3, w: 'Inilah inti enkapsulasi dan information hiding.' }
+    ],
+    operator: [
+      { q: 'Output kode berikut adalah …', code: String.raw`Complex() : re(1), im(1) {}
+Complex(double r, double i) : re(r), im(i) {}
+...
+Complex x(1, 2), y, z;
+z = x + y;
+z.out();   // mencetak (re,im)`, o: ['(2,2)', '(3,3)', '(3,2)', '(2,3)'], a: 3, w: 'y memakai konstruktor default (1,1), jadi z = (1+1, 2+1) = (2,3).' },
+      { q: 'Tujuan utama operator overloading dalam C++ adalah …', o: ['mengoptimalkan kecepatan kompilasi', 'mencegah kesalahan runtime', 'membuat operator dasar dapat diterapkan pada tipe data kustom seperti class', 'mengubah sintaks C++ dengan menciptakan fungsi baru'], a: 2, w: '' },
+      { q: 'Operator berikut yang tidak dapat di-overload di C++ adalah …', o: ['sizeof', '+', '*', '=='], a: 0, w: 'Selain sizeof: ::, ., .*, dan ?:.' },
+      { q: 'Pernyataan yang benar tentang friend function adalah …', o: ['harus didefinisikan di dalam kelas', 'memiliki akses ke anggota private dan protected kelas', 'hanya bisa dipanggil oleh objek kelas tersebut', 'tidak bisa dipakai dengan operator overloading'], a: 1, w: 'Friend function dapat didefinisikan di luar kelas dan dapat dipakai untuk operator overloading.' },
+      { q: 'Tujuan utama friend function adalah …', o: ['menginisialisasi objek dari variabel kelas lain', 'menyembunyikan implementasi fungsi dari kelas', 'mengakses anggota private dan protected tanpa menjadi anggota kelas', 'menambah fungsi untuk proses inheritance'], a: 2, w: '' }
+    ],
+    inheritance: [
+      { q: 'Kode berikut adalah inheritance mode protected. Variabel y di dalam class Y memiliki visibility …', code: String.raw`class X {
+    private:   int x;
+    protected: int y;
+    public:    int z;
+};
+class Y : protected X {
+};`, o: ['public', 'private', 'protected', 'random'], a: 2, w: 'Anggota protected tetap protected pada pewarisan protected.' },
+      { q: 'Variabel r dalam Class3 akan memiliki visibility …', code: String.raw`class Class1 {
+public:    int p;
+private:   int q;
+protected: int r;
+};
+class Class2 : private Class1 {};
+class Class3 : public Class2 {};`, o: ['None of these', 'Private', 'Public', 'Protected'], a: 0, w: 'Di Class2, r menjadi private. Class3 tidak dapat mengaksesnya sama sekali.' },
+      { q: 'Pernyataan yang benar tentang konstruktor dalam inheritance adalah …', o: ['konstruktor kelas turunan tidak perlu memanggil konstruktor kelas dasar', 'konstruktor kelas turunan dipanggil sebelum konstruktor kelas dasar', 'kelas turunan tidak dapat memiliki konstruktor sendiri', 'konstruktor kelas dasar dipanggil sebelum konstruktor kelas turunan'], a: 3, w: '' },
+      { q: 'Jika fungsi di kelas turunan bernama dan berparameter sama dengan fungsi di kelas dasar, maka …', o: ['keduanya dapat dipakai langsung dengan nama yang sama', 'terjadi kesalahan kompilasi', 'fungsi kelas dasar tetap diakses dengan super', 'fungsi di kelas turunan akan menyembunyikan fungsi di kelas dasar'], a: 3, w: 'C++ tidak memiliki kata kunci super. Fungsi dasar dipanggil dengan Dasar::fungsi().' },
+      { q: 'Kode manakah yang harus dimasukkan agar program mencetak 03?', code: String.raw`class Uno { public:
+    void foo() { cout << "0"; }
+    void bar() { cout << "1"; } };
+class Due : public Uno { public:
+    void foo() { cout << "2"; }
+    void bar() { cout << "3"; } };
+int main() {
+    Due d;
+    // sisipkan kode di sini
+    d.bar();
+}`, o: ['d.Uno::foo();', 'd->Uno::foo();', 'd.Due::foo();', 'd->Due::foo();'], a: 0, w: 'd adalah objek, jadi memakai titik. Uno::foo() mencetak 0, lalu bar() milik Due mencetak 3.' },
+      { q: 'Apa yang terjadi bila kode berikut dikompilasi dan dijalankan?', code: String.raw`class Class1 {
+    char a;
+protected:
+    char b;
+public:
+    char c;
+    Class1() { a='a'; b='b'; c='c'; }
+};
+class Class2 : public Class1 {
+    char d;
+public:
+    void set() { c = 'e'; d = 'd'; }
+};
+int main() {
+    Class2 a;
+    a.set();
+    cout << a.c << a.d;
+}`, o: ['Menampilkan: cd', 'Menampilkan: bd', 'Kompilasi gagal', 'Menampilkan: ed'], a: 2, w: 'd adalah anggota private Class2 (bawaan class), sehingga a.d tidak bisa diakses dari main.' }
+    ],
+    polimorfisme: [
+      { q: 'Luaran kode program berikut adalah …', code: String.raw`class Alpha { public: char out() { return 'A'; } };
+class Beta : public Alpha { public: virtual char out() { return 'B'; } };
+class Gamma : public Beta { public: char out() { return 'G'; } };
+int main() {
+    Alpha *a = new Alpha();
+    Alpha *b = new Beta();
+    Alpha *c = new Gamma();
+    cout << (a->out()) << (b->out()) << (c->out());
+}`, o: ['AAA', 'GGG', 'ABG', 'BBB'], a: 0, w: 'out() di Alpha tidak virtual, sehingga pointer bertipe Alpha* selalu memanggil Alpha::out().' },
+      { q: 'Output dari kode program berikut adalah …', code: String.raw`class X1 { public: virtual void foo() = 0; };
+class X2 : public X1 { public: virtual void foo() { cout << "X2"; } };
+class X3 : public X1 { public: virtual void foo() { cout << "X3"; } };
+int main() {
+    X1 *a = new X2(), *b = new X3();
+    b->foo();
+    a->foo();
+}`, o: ['X3X3', 'X2X3', 'X3X2', 'X2X2'], a: 2, w: 'b->foo() dipanggil dulu dan menunjuk objek X3, lalu a->foo() pada objek X2.' },
+      { q: 'Output kode berikut adalah …', code: String.raw`class SuperClass { public: virtual void out() { cout << "p"; } };
+class SubClass : public SuperClass { public: virtual void out() { cout << "b"; } };
+int main() {
+    SubClass sub;
+    SuperClass *sup;
+    sup = &sub;
+    sup->out();
+    sub.out();
+}`, o: ['bp', 'bb', 'pp', 'pb'], a: 1, w: 'Fungsi virtual: kedua pemanggilan memakai out() milik SubClass.' },
+      { q: 'Penentuan metode (fungsi) yang harus dipanggil dilakukan saat runtime disebut …', o: ['dynamic allocation', 'dynamic runtime', 'dynamic binding', 'dynamic compilation'], a: 2, w: '' },
+      { q: 'Output kode berikut adalah …', code: String.raw`class Uno { public: Uno() { cout << "X"; } };
+Uno foo(Uno d) {
+    Uno e = d;
+    return e;
+}
+int main() {
+    Uno u;
+    foo(u);
+}`, o: ['menampilkan X', 'menampilkan XX', 'menampilkan XXX', 'kompilasi error'], a: 0, w: 'Hanya ‹Uno u;› memanggil konstruktor Uno(). Penyalinan memakai copy constructor bawaan yang tidak mencetak apa pun.' },
+      { q: 'Kelas yang memiliki fungsi virtual murni (‹= 0›) …', o: ['dapat langsung dibuat objeknya', 'tidak dapat dibuat objeknya, hanya dipakai sebagai kelas dasar', 'tidak boleh memiliki turunan', 'tidak boleh memiliki konstruktor'], a: 1, w: 'Ini yang disebut kelas abstrak.' }
+    ],
+    pilar: [
+      { q: 'Dalam OOP, istilah polymorphism memiliki pengertian …', o: ['konsep bahwa satu class memiliki banyak objek', 'konsep bahwa variabel memiliki banyak tipe data', 'konsep bahwa data dapat diproses dengan berbagai cara', 'konsep bahwa suatu class dapat diturunkan menjadi banyak kelas turunan'], a: 2, w: 'Satu antarmuka dapat berperilaku berbeda tergantung objeknya. Dari pilihan yang ada, C paling dekat.' },
+      { q: 'Konsep OOP yang menggabungkan data dan fungsi dalam satu kesatuan objek adalah …', o: ['inheritance', 'polymorphism', 'encapsulation', 'abstraction'], a: 2, w: '' },
+      { q: 'Konsep OOP yang bertujuan menangani kompleksitas dengan menyembunyikan detail yang tidak perlu dari pengguna adalah …', o: ['inheritance', 'polymorphism', 'encapsulation', 'abstraction'], a: 3, w: '' },
+      { q: 'Pilar OOP yang menunjukkan objek satu kelas memperoleh properti objek kelas lain adalah …', o: ['inheritance', 'polymorphism', 'encapsulation', 'abstraction'], a: 0, w: '' },
+      { q: 'Kemampuan suatu fungsi melakukan tugas berbeda pada waktu berbeda disebut …', o: ['inheritance', 'polymorphism', 'encapsulation', 'abstraction'], a: 1, w: '' },
+      { q: 'Tiga konsep penting pada pemrograman berorientasi objek adalah …', o: ['Collection, Polymorphism, Inheritance', 'Modularity, Encapsulation, Inheritance', 'Encapsulation, Polymorphism, Inheritance', 'Collection, Reusability, Inheritance'], a: 2, w: '' },
+      { q: 'Dua konsep OOP yang saling cocok satu dengan lainnya adalah …', o: ['Inheritance dan Encapsulation', 'Encapsulation dan Polymorphism', 'Encapsulation dan Abstraction', 'Abstraction dan Polymorphism'], a: 2, w: '' },
+      { q: 'Fungsi UML berikut semuanya benar, KECUALI …', o: ['memodelkan program aplikasi', 'memvisualisasikan program aplikasi', 'mendokumentasikan program aplikasi', 'mengotomatisasikan pembuatan program aplikasi'], a: 3, w: 'UML adalah alat pemodelan, bukan pembuat program otomatis.' }
+    ]
+  };
+
+  /* ---------- mesin kuis ---------- */
+  var navHook = function () {};
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pool() { var all = []; Object.keys(QUIZ).forEach(function (k) { all = all.concat(QUIZ[k]); }); return all; }
+
+  function buildQuiz(host) {
+    var key = host.getAttribute('data-quiz');
+    var items = key === '*' ? shuffle(pool()).slice(0, +host.getAttribute('data-n') || 15) : QUIZ[key];
+    var storeKey = key === '*' ? 'latihan' : key;
+    if (!items) return;
+    host.innerHTML = '';
+    var total = items.length, done = 0, ok = 0;
+    var wrap = document.createElement('div'); wrap.className = 'qz';
+    var sum = document.createElement('div'); sum.className = 'q-sum'; sum.setAttribute('aria-live', 'polite');
+    function update() {
+      if (done < total) { sum.innerHTML = '<span>Terjawab ' + done + ' dari ' + total + '</span>'; return; }
+      sum.innerHTML = '<span>Skor ' + ok + ' / ' + total + '</span><button type="button" class="btn ghost">' + (key === '*' ? 'Soal baru' : 'Ulangi') + '</button>';
+      sum.querySelector('button').addEventListener('click', function () { buildQuiz(host); host.scrollIntoView({ block: 'start' }); });
+      var s = store.get(); s[storeKey] = { s: ok, t: total }; store.set(s); navHook();
+    }
+    items.forEach(function (it, qi) {
+      var q = document.createElement('div'); q.className = 'q';
+      var h = '<p class="q-t"><span class="q-n">' + (qi + 1) + '</span><span>' + inline(it.q) + '</span></p>';
+      if (it.code) h += '<pre class="q-code"><code>' + hl(it.code) + '</code></pre>';
+      h += '<div class="q-o" role="group">' + it.o.map(function (o, oi) {
+        return '<button type="button" class="opt" data-oi="' + oi + '"><span class="k">' + String.fromCharCode(65 + oi) + '</span><span>' + inline(o) + '</span></button>';
+      }).join('') + '</div><div class="q-w" hidden aria-live="polite"></div>';
+      q.innerHTML = h; wrap.appendChild(q);
+      $$('.opt', q).forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (q.getAttribute('data-done')) return;
+          q.setAttribute('data-done', '1'); done++;
+          var pick = +b.getAttribute('data-oi'), good = pick === it.a;
+          if (good) ok++;
+          $$('.opt', q).forEach(function (x, xi) { x.disabled = true; if (xi === it.a) x.classList.add('ok'); else if (xi === pick) x.classList.add('no'); });
+          var w = $('.q-w', q); w.hidden = false; w.className = 'q-w ' + (good ? 'good' : 'bad');
+          w.innerHTML = '<strong>' + (good ? 'Benar.' : 'Belum tepat. Jawaban: ' + String.fromCharCode(65 + it.a) + '.') + '</strong> ' + inline(it.w || '');
+          update();
+        });
+      });
+    });
+    wrap.appendChild(sum); host.appendChild(wrap); update();
+  }
+
+  /* ---------- navigasi ---------- */
+  var chapters = [];
+  function buildNav() {
+    var secs = $$('section.chapter'), n = 0, cur = null, list = $('#navList'), html = '', grp = '';
+    chapters = secs.map(function (s) { return { id: s.id, title: s.getAttribute('data-title'), group: s.getAttribute('data-group'), el: s, num: 0 }; });
+    chapters.forEach(function (c) {
+      if (c.id === 'beranda') return;
+      if (c.group !== 'Latihan' && c.group !== 'Ujian') c.num = ++n;
+      var eb = document.createElement('p'); eb.className = 'eyebrow';
+      eb.textContent = (c.group === 'Latihan' || c.group === 'Ujian') ? c.group : c.group + ' · Bab ' + c.num;
+      c.el.insertBefore(eb, c.el.firstChild);
+    });
+    html += '<div class="ng"><a href="#beranda" data-id="beranda"><span class="num">⌂</span><span>Beranda</span></a></div>';
+    chapters.forEach(function (c) {
+      if (c.id === 'beranda') return;
+      if (c.group !== grp) { if (grp) html += '</div>'; grp = c.group; html += '<div class="ng"><p class="nav-g">' + esc(grp) + '</p>'; }
+      html += '<a href="#' + c.id + '" data-id="' + c.id + '"><span class="num">' + (c.num ? String(c.num).padStart(2, '0') : '✎') + '</span><span>' + esc(c.title) + '</span><span class="tick"></span></a>';
+    });
+    list.innerHTML = html + '</div>';
+    /* pager */
+    chapters.forEach(function (c, i) {
+      if (c.id === 'beranda') return;
+      var p = chapters[i - 1], x = chapters[i + 1], d = document.createElement('div'); d.className = 'pager';
+      if (p) d.innerHTML += '<a href="#' + p.id + '"><small>← Sebelumnya</small>' + esc(p.title) + '</a>';
+      if (x) d.innerHTML += '<a class="nx" href="#' + x.id + '"><small>Berikutnya →</small>' + esc(x.title) + '</a>';
+      c.el.appendChild(d);
+    });
+    /* kartu beranda */
+    $('#homeGrid').innerHTML = chapters.filter(function (c) { return c.id !== 'beranda'; }).map(function (c) {
+      return '<a href="#' + c.id + '" data-id="' + c.id + '"><small>' + (c.num ? 'Bab ' + c.num : c.group) + '</small><span class="sc"></span>' + esc(c.title) + '</a>';
+    }).join('');
+    $('#statBab').textContent = n;
+  }
+  function paintProgress() {
+    var s = store.get();
+    $$('[data-id]').forEach(function (a) {
+      var id = a.getAttribute('data-id'), key = id.replace(/^bab-/, ''), r = s[key];
+      var t = $('.tick', a), sc = $('.sc', a), txt = r ? r.s + '/' + r.t : '';
+      if (t) t.textContent = txt; if (sc) sc.textContent = txt;
+    });
+  }
+  navHook = paintProgress;
+
+  function closeDrawer() { $('#side').classList.remove('open'); $('#scrim').hidden = true; $('#menuBtn').setAttribute('aria-expanded', 'false'); }
+  function openDrawer() { $('#side').classList.add('open'); $('#scrim').hidden = false; $('#menuBtn').setAttribute('aria-expanded', 'true'); }
+  var first = true;
+  function route() {
+    var id = decodeURIComponent(location.hash.slice(1)), pm = id.match(/^uas-(\w+)$/);
+    if (pm && UAS.data && UAS.data.some(function (x) { return x.id === pm[1]; })) { uasSelect(pm[1]); id = 'bab-uas'; }
+    var el = id ? document.getElementById(id) : null;
+    var target = (el && el.classList.contains('chapter')) ? el : $('#beranda');
+    $$('section.chapter').forEach(function (s) { s.hidden = s !== target; });
+    $$('#navList a').forEach(function (a) { if (a.getAttribute('data-id') === target.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    closeDrawer();
+    if (!first) window.scrollTo(0, 0);
+    first = false;
+  }
+
+  /* ---------- UAS lengkap ---------- */
+  var UAS = { state: {}, cur: null, by: {} };
+  var LET = 'ABCDEFGH';
+  function makeEx(code, title, out) {
+    var fig = document.createElement('figure');
+    fig.className = 'ex';
+    var h = '<div class="ex-bar"><span>' + esc(title) + '</span><button type="button" class="copy">Salin</button></div><pre><code>' + hl(code) + '</code></pre>';
+    if (out) h += '<div class="io"><div class="io-part io-out"><b>Keluaran</b><pre>' + esc(out) + '</pre></div></div>';
+    fig.innerHTML = h;
+    var btn = $('.copy', fig);
+    btn.addEventListener('click', function () {
+      var done = function (ok) { btn.textContent = ok ? 'Disalin' : 'Pilih manual'; setTimeout(function () { btn.textContent = 'Salin'; }, 1600); };
+      var pick = function () { try { var rg = document.createRange(); rg.selectNodeContents($('pre', fig)); var s = window.getSelection(); s.removeAllRanges(); s.addRange(rg); } catch (e) {} done(false); };
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(function () { done(true); }, pick); else pick(); } catch (e) { pick(); }
+    });
+    return fig;
+  }
+  var keyList = function (it) { return Array.isArray(it.a) ? it.a : (it.a == null ? [] : [it.a]); };
+  var keyText = function (it) { return keyList(it).map(function (i) { return LET[i]; }).join(' + ') || '?'; };
+
+  function uasSelect(id) {
+    var p = UAS.data.filter(function (x) { return x.id === id; })[0] || UAS.data[0];
+    UAS.cur = p.id;
+    $$('.uas-tab').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-pkg') === p.id ? 'true' : 'false'); });
+    if (!UAS.state[p.id]) UAS.state[p.id] = { mode: 'live', ans: {}, shown: {}, finished: false };
+    uasRender(p);
+  }
+
+  function uasRender(p) {
+    var host = $('#uasBody'), s = UAS.state[p.id];
+    var h = '<h2>' + esc(p.title) + '</h2><p>' + esc(p.sub) + '</p>';
+    (p.notes || []).forEach(function (n) { h += '<div class="callout"><p>' + inline(n) + '</p></div>'; });
+    if (p.type === 'essay') {
+      p.items.forEach(function (it, i) {
+        h += '<article class="uq"><p class="q-t"><span class="q-n">' + (i + 1) + '</span><span>' + inline(it.q) + '<span class="pts">' + it.pts + ' poin</span></span></p>' +
+          '<details class="uas-key"><summary>Lihat jawaban contoh</summary><div class="in" data-ans="' + i + '">' + it.ans + '</div></details></article>';
+      });
+      host.innerHTML = h;
+      p.items.forEach(function (it, i) {
+        var box = $('[data-ans="' + i + '"]', host);
+        (it.codes || []).forEach(function (c) { box.appendChild(makeEx(c.c, c.t, c.o)); });
+      });
+      $$('table', host).forEach(function (t) { if (!t.parentNode.classList.contains('tw')) { var d = document.createElement('div'); d.className = 'tw'; t.parentNode.insertBefore(d, t); d.appendChild(t); } });
+      return;
+    }
+    h += '<div class="uas-bar"><div class="uas-stat" id="uasStat" aria-live="polite"></div><div class="uas-ctl">' +
+      '<label><input type="checkbox" id="uasExam"' + (s.mode === 'exam' ? ' checked' : '') + '> Mode ujian (kunci dibuka di akhir)</label>' +
+      '<button type="button" class="btn" id="uasFinish" hidden>Selesai dan periksa</button>' +
+      '<button type="button" class="btn ghost" id="uasReset">Ulangi paket</button></div></div>';
+    h += '<div class="uas-nav" id="uasNav" role="group" aria-label="Loncat ke nomor soal">' + p.items.map(function (it, i) { return '<button type="button" data-n="' + (i + 1) + '" aria-label="Soal ' + (i + 1) + '">' + (i + 1) + '</button>'; }).join('') + '</div>';
+    h += '<div class="qz" id="uasQs">';
+    p.items.forEach(function (it, i) {
+      var n = i + 1, multi = Array.isArray(it.a);
+      h += '<article class="uq" id="uq-' + n + '" data-n="' + n + '"><p class="q-t"><span class="q-n">' + n + '</span><span>' + inline(it.q) + '</span></p>';
+      if (it.code) h += '<pre class="q-code"><code>' + hl(it.code) + '</code></pre>';
+      if (it.uml) h += '<div class="uml" aria-label="Diagram UML kelas Person"><div class="uml-h">Person</div><div class="uml-s">- firstName: string<br>- lastName: string<br>- city: string</div><div class="uml-s">+ setName()<br>+ setCity()<br>+ getName()<br>+ getCity()<br>+ print()<br>+ Person(first, last, city)</div></div>';
+      h += '<div class="q-o" role="group">' + it.o.map(function (o, oi) { return '<button type="button" class="opt" data-oi="' + oi + '"><span class="k">' + LET[oi] + '</span><span>' + inline(o) + '</span></button>'; }).join('') + '</div>';
+      if (multi) h += '<button type="button" class="btn ghost uq-chk" data-chk="' + n + '">Periksa jawaban</button>';
+      h += '<div class="q-w" hidden aria-live="polite"></div>';
+      var same = (UAS.by[it.k] || []).filter(function (x) { return x.it !== it; });
+      if (it.k && same.length) h += '<p class="src">Soal serupa juga ada di: ' + same.map(function (x) { return '<span class="c">' + esc(x.p.short) + ' no. ' + x.n + '</span>'; }).join('') + '</p>';
+      h += '</article>';
+    });
+    h += '</div>';
+    h += '<details class="uas-keys"><summary>Tabel kunci jawaban</summary><div class="keygrid">' + p.items.map(function (it, i) { return '<span' + (it.a == null ? ' class="q"' : '') + '><b>' + (i + 1) + '</b>' + keyText(it) + '</span>'; }).join('') + '</div></details>';
+    host.innerHTML = h;
+    uasPaint(p);
+  }
+
+  function uasPaint(p) {
+    var host = $('#uasBody'), s = UAS.state[p.id], exam = s.mode === 'exam';
+    var graded = 0, answered = 0, ok = 0, revealedGraded = 0;
+    p.items.forEach(function (it, i) {
+      var n = i + 1, q = $('#uq-' + n, host), sel = s.ans[n] || [], key = keyList(it), gradable = it.a != null;
+      var show = s.finished || (!exam && s.shown[n]);
+      if (gradable) graded++;
+      if (sel.length || show) answered++;
+      var good = gradable && sel.length === key.length && key.every(function (k) { return sel.indexOf(k) > -1; });
+      $$('.opt', q).forEach(function (b, oi) {
+        var picked = sel.indexOf(oi) > -1, isKey = key.indexOf(oi) > -1;
+        b.classList.toggle('sel', picked && !show);
+        b.classList.toggle('ok', show && isKey);
+        b.classList.toggle('no', show && picked && !isKey);
+        b.disabled = show;
+      });
+      var chk = $('.uq-chk', q); if (chk) chk.hidden = exam || show;
+      var w = $('.q-w', q);
+      if (show) {
+        var head = !gradable ? '<strong>Tanpa kunci.</strong> ' : (good ? '<strong>Benar.</strong> ' : '<strong>' + (sel.length ? 'Belum tepat. ' : 'Belum dijawab. ') + 'Jawaban: ' + keyText(it) + '.</strong> ');
+        w.className = 'q-w ' + (!gradable ? '' : (good ? 'good' : 'bad'));
+        w.innerHTML = head + inline(it.w || '');
+        if (it.note) w.innerHTML += '<br><b>Catatan:</b> ' + inline(it.note);
+        if (it.fix && !it.note) w.innerHTML += '<br><b>Catatan:</b> kode pada soal dirapikan dari scan.';
+        w.hidden = false;
+        if (gradable) { revealedGraded++; if (good) ok++; }
+      } else w.hidden = true;
+      var nb = $('#uasNav [data-n="' + n + '"]', host);
+      nb.className = show ? (!gradable ? 'na' : (good ? 'ok' : 'no')) : (sel.length ? 'pick' : '');
+    });
+    var stat = $('#uasStat', host), fin = $('#uasFinish', host);
+    fin.hidden = !exam || s.finished;
+    var txt = '<span>Terjawab ' + answered + ' / ' + p.items.length + '</span>';
+    if (revealedGraded) txt += '<span class="good">Benar ' + ok + ' / ' + revealedGraded + '</span>';
+    if (revealedGraded === graded && graded) {
+      txt = '<span>Skor ' + ok + ' / ' + graded + ' (' + Math.round(ok * 100 / graded) + '%)</span>';
+      var st = store.get(); st['uas_' + p.id] = { s: ok, t: graded };
+      var ts = 0, tt = 0; UAS.data.forEach(function (x) { var r = st['uas_' + x.id]; if (r) { ts += r.s; tt += r.t; } });
+      st.uas = { s: ts, t: tt }; store.set(st); paintProgress(); uasTabScores();
+    }
+    stat.innerHTML = txt;
+  }
+
+  function uasTabScores() {
+    var st = store.get();
+    $$('.uas-tab').forEach(function (b) { var r = st['uas_' + b.getAttribute('data-pkg')]; $('.sc', b).textContent = r ? 'skor ' + r.s + '/' + r.t : ''; });
+  }
+
+  function buildUas() {
+    var tabs = $('#uasTabs'), host = $('#uasBody');
+    if (!tabs) return;
+    UAS.data = window.UAS_DATA || [];
+    if (!UAS.data.length) { host.innerHTML = '<div class="callout"><p>Data soal tidak termuat. Pastikan file uas.js berada di folder yang sama dengan index.html.</p></div>'; return; }
+    UAS.data.forEach(function (p) { p.items.forEach(function (it, i) { it.n = i + 1; if (it.k) (UAS.by[it.k] = UAS.by[it.k] || []).push({ p: p, it: it, n: i + 1 }); }); });
+    tabs.innerHTML = UAS.data.map(function (p) { return '<button type="button" class="uas-tab" role="tab" data-pkg="' + p.id + '" aria-selected="false"><b>' + esc(p.year) + '</b><small>' + esc(p.count) + '</small><span class="sc"></span></button>'; }).join('');
+    uasTabScores();
+    tabs.addEventListener('click', function (e) {
+      var b = e.target.closest('.uas-tab'); if (!b) return;
+      var want = 'uas-' + b.getAttribute('data-pkg');
+      if (location.hash.slice(1) === want) uasSelect(b.getAttribute('data-pkg')); else location.hash = want;
+    });
+    host.addEventListener('click', function (e) {
+      var p = UAS.data.filter(function (x) { return x.id === UAS.cur; })[0]; if (!p || p.type === 'essay') return;
+      var s = UAS.state[p.id], t = e.target;
+      var opt = t.closest('.opt'), chk = t.closest('[data-chk]'), nav = t.closest('#uasNav button');
+      if (nav) { var tgt = $('#uq-' + nav.getAttribute('data-n'), host); if (tgt) tgt.scrollIntoView({ block: 'start' }); return; }
+      if (opt) {
+        var q = opt.closest('.uq'), n = +q.getAttribute('data-n'), it = p.items[n - 1], oi = +opt.getAttribute('data-oi'), multi = Array.isArray(it.a);
+        var sel = s.ans[n] || [];
+        if (multi) { var ix = sel.indexOf(oi); if (ix > -1) sel.splice(ix, 1); else sel.push(oi); s.ans[n] = sel; }
+        else { s.ans[n] = [oi]; if (s.mode !== 'exam') s.shown[n] = true; }
+        uasPaint(p); return;
+      }
+      if (chk) { var n2 = +chk.getAttribute('data-chk'); s.shown[n2] = true; uasPaint(p); return; }
+      if (t.id === 'uasFinish') { s.finished = true; uasPaint(p); window.scrollTo(0, 0); return; }
+      if (t.id === 'uasReset') { UAS.state[p.id] = { mode: s.mode, ans: {}, shown: {}, finished: false }; uasRender(p); window.scrollTo(0, 0); }
+    });
+    host.addEventListener('change', function (e) {
+      if (e.target.id !== 'uasExam') return;
+      var p = UAS.data.filter(function (x) { return x.id === UAS.cur; })[0];
+      UAS.state[p.id] = { mode: e.target.checked ? 'exam' : 'live', ans: {}, shown: {}, finished: false };
+      uasRender(p);
+    });
+    uasSelect(UAS.data[UAS.data.length - 1].id);
+  }
+
+  function init() {
+    var nEx = buildExamples();
+    drawFlows();
+    $$('main table').forEach(function (t) { var d = document.createElement('div'); d.className = 'tw'; t.parentNode.insertBefore(d, t); d.appendChild(t); });
+    buildNav();
+    $$('.quiz').forEach(buildQuiz);
+    buildUas();
+    $('#statEx').textContent = nEx;
+    $('#statQ').textContent = pool().length;
+    paintProgress();
+
+    $('#menuBtn').addEventListener('click', function () { $('#side').classList.contains('open') ? closeDrawer() : openDrawer(); });
+    $('#scrim').addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
+    $('#navSearch').addEventListener('input', function (e) {
+      var q = e.target.value.trim().toLowerCase();
+      $$('#navList .ng').forEach(function (g) {
+        var any = false;
+        $$('a', g).forEach(function (a) { var show = !q || a.textContent.toLowerCase().indexOf(q) > -1; a.hidden = !show; if (show) any = true; });
+        g.hidden = !any;
+      });
+    });
+
+    var root = document.documentElement;
+    try { var th = localStorage.getItem('pd-tema'); if (th) root.setAttribute('data-theme', th); } catch (e) {}
+    $('#themeBtn').addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var nx = cur === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', nx);
+      try { localStorage.setItem('pd-tema', nx); } catch (e) {}
+    });
+
+    window.addEventListener('hashchange', route);
+    route();
+  }
+  init();
+})();
+</script>
