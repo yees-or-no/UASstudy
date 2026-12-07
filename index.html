@@ -549,19 +549,57 @@ int main() {
 </section>
 
 <!-- ============ STRUKTUR DATA ============ -->
-<section class="chapter" id="bab-array" data-title="Array dan Matriks" data-group="Struktur data">
-  <h1>Array dan Matriks</h1>
-  <p class="src">Keluar di: <span class="c">UAS 20/21 no. 2</span></p>
-  <script type="text/x-cpp" data-title="array.cpp" data-frag="1">
-int nilai[5] = {70, 85, 90, 65, 100};      // indeks 0 sampai 4
-int m[2][3]  = {{1, 2, 3}, {4, 5, 6}};     // 2 baris, 3 kolom
+<section class="chapter" id="bab-array" data-title="Array dan Vector" data-group="Struktur data">
+  <h1>Array dan Vector</h1>
+  <p class="src">Keluar di: <span class="c">UAS 20/21 no. 2</span><span class="c">Pertemuan 9 (Arrays &amp; Vectors)</span></p>
+  <p>Array menyimpan banyak nilai bertipe sama dalam blok memori berurutan (<i>contiguous</i>) dengan indeks mulai dari <code>0</code> hingga <code>n - 1</code>, sehingga akses elemen bersifat <i>random access</i> <code>O(1)</code> lewat perhitungan alamat dasar dan <i>offset</i>.</p>
+  <script type="text/x-cpp" data-title="array_stat.cpp">
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+struct Stat { float avg, mx, mn; };
+
+Stat hitungStat(const float hr[], int n) {
+    Stat s{0.0f, hr[0], hr[0]};
+    for (int i = 0; i < n; i++) {   // pola iterasi klasik (butuh indeks/break)
+        s.avg += hr[i];
+        if (hr[i] > s.mx) s.mx = hr[i];
+        if (hr[i] < s.mn) s.mn = hr[i];
+    }
+    s.avg /= n;
+    return s;
+}
+
+int main() {
+    float hr[8] = {72, 75, 68, 80, 73, 71, 77, 74};
+    float sumRange = 0.0f;
+    for (float v : hr) sumRange += v;          // range-based for (C++11)
+    float sumEach = 0.0f;
+    for_each(hr, hr + 8, [&](float v) { sumEach += v; });
+
+    Stat st = hitungStat(hr, 8);
+    cout << "Avg=" << st.avg << " Max=" << st.mx << " Min=" << st.mn << endl;
+    cout << "Sum range=" << sumRange << " each=" << sumEach << endl;
+    return 0;
+}
   </script>
+  <script type="text/x-out">
+Avg=73.75 Max=80 Min=68
+Sum range=590 each=590
+  </script>
+
+  <h2>Decay, sizeof, out-of-bounds, dan matriks 2D</h2>
+  <ul>
+    <li><b>Decay &amp; sizeof</b>: nama array meluruh menjadi pointer ke elemen pertama saat ditugaskan ke pointer (<code>int *b = a;</code> mengubah <code>a[0]</code> lewat <code>b[0]</code>) atau dikirim ke fungsi. Karena itu <code>sizeof</code> hanya memberi ukuran byte penuh array di scope deklarasinya. Salin array dengan loop, <code>memcpy</code>, atau <code>std::vector</code>.</li>
+    <li><b>Out-of-bounds</b>: mengakses <code>hr[8]</code> atau <code>hr[-1]</code> pada array ukuran 8 adalah <i>undefined behavior</i> dan bisa merusak data tanpa langsung crash. Selalu gunakan <i>guard</i> <code>if (i &gt;= 0 &amp;&amp; i &lt; n)</code> atau <code>vector.at()</code>.</li>
+    <li><b>Array 2D</b>: tersusun <i>row-major</i> (<code>m[baris][kolom]</code>), misalnya piksel citra <code>img[r][c]</code> atau matriks admitansi bus <code>Ybus[i][j]</code>.</li>
+  </ul>
   <table>
     <tr><th>Operasi</th><th>Syarat</th><th>Ukuran hasil</th></tr>
     <tr><td>A + B</td><td>Ukuran A dan B sama persis</td><td>Sama dengan A</td></tr>
     <tr><td>A × B</td><td>Jumlah kolom A = jumlah baris B</td><td>Baris A × kolom B</td></tr>
   </table>
-  <p>Soal UAS 20/21 meminta fungsi penjumlahan dan perkalian matriks lengkap dengan pengecekan syarat. Fungsi di bawah mengembalikan <code>false</code> bila syarat tidak terpenuhi:</p>
   <script type="text/x-cpp" data-title="matriks.cpp">
 #include <iostream>
 using namespace std;
@@ -569,7 +607,7 @@ using namespace std;
 const int MAKS = 10;
 
 bool tambah(int a[][MAKS], int ba, int ka, int b[][MAKS], int bb, int kb, int c[][MAKS]) {
-    if (ba != bb || ka != kb) return false;   // ukuran harus sama
+    if (ba != bb || ka != kb) return false;
     for (int i = 0; i < ba; i++)
         for (int j = 0; j < ka; j++)
             c[i][j] = a[i][j] + b[i][j];
@@ -577,7 +615,7 @@ bool tambah(int a[][MAKS], int ba, int ka, int b[][MAKS], int bb, int kb, int c[
 }
 
 bool kali(int a[][MAKS], int ba, int ka, int b[][MAKS], int bb, int kb, int c[][MAKS]) {
-    if (ka != bb) return false;               // kolom A harus sama dengan baris B
+    if (ka != bb) return false;
     for (int i = 0; i < ba; i++)
         for (int j = 0; j < kb; j++) {
             c[i][j] = 0;
@@ -595,8 +633,8 @@ void cetak(int m[][MAKS], int baris, int kolom) {
 }
 
 int main() {
-    int A[MAKS][MAKS] = {{1, 2, 3}, {4, 5, 6}};        // 2 x 3
-    int B[MAKS][MAKS] = {{7, 8}, {9, 10}, {11, 12}};   // 3 x 2
+    int A[MAKS][MAKS] = {{1, 2, 3}, {4, 5, 6}};
+    int B[MAKS][MAKS] = {{7, 8}, {9, 10}, {11, 12}};
     int C[MAKS][MAKS];
 
     if (kali(A, 2, 3, B, 3, 2, C)) {
@@ -622,20 +660,74 @@ A + A =
 A + B: ukuran berbeda, tidak bisa dijumlahkan
   </script>
 
+  <h2>std::vector: array dinamis di heap</h2>
+  <p><code>std::vector</code> menyimpan data di heap dan ukurannya dapat bertambah saat <code>push_back()</code> dipanggil (kapasitas berlipat ganda / <i>geometric doubling</i>). Bedakan <code>size()</code> (jumlah elemen aktif) dan <code>capacity()</code> (kapasitas alokasi saat ini), lewatkan sebagai <code>const vector&lt;T&gt;&amp;</code>, dan gunakan <code>.at(i)</code> bila ingin pengecekan batas.</p>
+  <script type="text/x-cpp" data-title="vector_demo.cpp">
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<float> hr = {72, 75, 68, 80};
+    hr.push_back(73);
+    hr.push_back(71);
+    cout << "size=" << hr.size() << ", cap=" << hr.capacity() << ", elem3=" << hr.at(3) << endl;
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+size=6, cap=8, elem3=80
+  </script>
+
   <h2>Kuis</h2>
   <div class="quiz" data-quiz="array"></div>
 </section>
 
-<section class="chapter" id="bab-string" data-title="String" data-group="Struktur data">
-  <h1>String</h1>
-  <p class="src">Keluar di: <span class="c">UTS 21/22 no. 7–8</span></p>
+<section class="chapter" id="bab-string" data-title="String dan Stream" data-group="Struktur data">
+  <h1>String dan Stream</h1>
+  <p class="src">Keluar di: <span class="c">UTS 21/22 no. 7–8</span><span class="c">Pertemuan 10 (Strings &amp; I/O Streams)</span></p>
+  <p>Teks di C++ terbagi menjadi <b>C-string</b> (array <code>char</code> berakhiran karakter null <code>'\0'</code> dari <code>&lt;cstring&gt;</code>) dan objek <b><code>std::string</code></b> yang mengelola memori secara otomatis. Sementara itu, I/O bekerja sebagai aliran (<i>stream</i>) byte demi byte.</p>
   <table>
-    <tr><th>Anggota</th><th>Kegunaan</th><th>Contoh pada <code>s = "Progdas"</code></th></tr>
-    <tr><td><code>s.length()</code></td><td>Jumlah karakter</td><td>7</td></tr>
-    <tr><td><code>s[i]</code></td><td>Karakter ke-i (mulai 0)</td><td><code>s[0]</code> = 'P'</td></tr>
-    <tr><td><code>s.substr(pos, n)</code></td><td>Ambil n karakter mulai posisi pos</td><td><code>s.substr(0, 4)</code> = "Prog"</td></tr>
-    <tr><td><code>getline(cin, s)</code></td><td>Baca satu baris, termasuk spasi</td><td></td></tr>
+    <tr><th>Fitur / Anggota</th><th>Kegunaan</th><th>Catatan penting</th></tr>
+    <tr><td><code>strlen(cs)</code> / <code>sizeof(cs)</code></td><td>Panjang karakter vs ukuran byte</td><td><code>"EKG"</code>: <code>strlen</code> = 3, <code>sizeof</code> = 4 (termasuk <code>'\0'</code>); <code>'A'</code> 1 byte, <code>"A"</code> 2 byte</td></tr>
+    <tr><td><code>strcpy</code> / <code>strcmp</code></td><td>Salin / bandingkan C-string</td><td><code>strcmp</code> = 0 jika sama; <code>strcpy</code> rawan <i>buffer overflow</i> jika tujuan kurang besar</td></tr>
+    <tr><td><code>s.substr(pos, n)</code> / <code>s.find(x)</code></td><td>Potong substring / cari posisi</td><td><code>s.find(x)</code> mengembalikan <code>string::npos</code> bila tidak ditemukan</td></tr>
+    <tr><td><code>stoi</code> / <code>stof</code> / <code>to_string</code></td><td>Konversi string &harr; angka</td><td>Waspadai <i>exception</i> bila teks masukan tidak valid</td></tr>
+    <tr><td><code>cin &gt;&gt;</code>, <code>cin.ignore()</code>, <code>getline</code></td><td>Baca token, buang sisa newline, baca baris</td><td>Campur <code>&gt;&gt;</code> lalu <code>getline</code> butuh <code>cin.ignore()</code>; gunakan <code>istringstream</code> untuk memecah baris</td></tr>
   </table>
+
+  <h2>Parsing baris dengan getline dan istringstream</h2>
+  <p>Pola umum membaca data terstruktur (seperti CSV, NMEA GPS, atau log): baca satu baris dengan <code>getline</code>, lalu pecah token menggunakan <code>istringstream</code>.</p>
+  <script type="text/x-cpp" data-title="parse_csv.cpp">
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
+#include <iomanip>
+using namespace std;
+
+int main() {
+    string baris = "220.5,221.2,219.8,220.1,223.4";
+    istringstream ss(baris);
+    string tok;
+    vector<double> vals;
+    while (getline(ss, tok, ',')) {
+        vals.push_back(stod(tok));
+    }
+    double sum = 0.0, mx = vals[0], mn = vals[0];
+    for (double v : vals) {
+        sum += v;
+        if (v > mx) mx = v;
+        if (v < mn) mn = v;
+    }
+    cout << fixed << setprecision(2);
+    cout << "[Mean: " << (sum / vals.size()) << "] [Max: " << mx << "] [Min: " << mn << "] [N: " << vals.size() << "]" << endl;
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+[Mean: 221.00] [Max: 223.40] [Min: 219.80] [N: 5]
+  </script>
 
   <h2>Memecah NIM dengan substr</h2>
   <p>Soal no. 7 tidak menyebut format NIM. Contoh ini memakai format <code>aa/nnnnnn/FF/mmmmm</code>: angkatan, nomor urut di universitas, kode fakultas, nomor urut di fakultas. Sesuaikan posisi dengan format NIM Anda.</p>
@@ -673,7 +765,7 @@ int main() {
     getline(cin, nama);
     int vokal = 0;
     for (char c : nama) {
-        char h = tolower(c);                 // 'A' dan 'a' dihitung sama
+        char h = tolower(c);
         if (h == 'a' || h == 'i' || h == 'u' || h == 'e' || h == 'o')
             vokal++;
     }
@@ -694,8 +786,8 @@ Jumlah huruf vokal: 6
 
 <section class="chapter" id="bab-struct" data-title="Struct" data-group="Struktur data">
   <h1>Struct</h1>
-  <p class="src">Keluar di: <span class="c">UTS 21/22 no. 6</span><span class="c">UAS 25/26 no. 2, 18, 20, 36, 46, 51</span><span class="c">UAS 24/25 no. 17, 23, 25</span></p>
-  <p><code>struct</code> mengelompokkan beberapa data dengan tipe berbeda menjadi satu unit. Anggotanya diakses dengan titik (<code>p.age</code>), atau panah (<code>p-&gt;age</code>) bila yang dipegang adalah pointer.</p>
+  <p class="src">Keluar di: <span class="c">UTS 21/22 no. 6</span><span class="c">UAS 25/26 no. 2, 18, 20, 36, 46, 51</span><span class="c">UAS 24/25 no. 17, 23, 25</span><span class="c">Pertemuan 13</span></p>
+  <p><code>struct</code> menyatukan beberapa data terkait ke dalam satu wadah (menggantikan array paralel atau banyak argumen yang mudah tertukar). Anggotanya diakses dengan titik (<code>p.age</code>), atau panah (<code>p-&gt;age</code>) pada pointer.</p>
   <script type="text/x-cpp" data-title="buku.cpp">
 #include <iostream>
 #include <string>
@@ -720,7 +812,7 @@ int main() {
              << " (" << rak[i].tahun << "), stok " << rak[i].stok << endl;
     }
 
-    Buku *p = &rak[0];                       // pointer ke struct
+    Buku *p = &rak[0];
     cout << "Buku pertama: " << p->judul << endl;
     return 0;
 }
@@ -732,57 +824,69 @@ Pemrograman C++ - T. Anggraini (2021), stok 7
 Buku pertama: Algoritma Dasar
   </script>
 
-  <h2>Array of struct</h2>
+  <h2>Array of struct dan operasi bawaan</h2>
   <script type="text/x-cpp" data-title="employee.cpp" data-frag="1">
 Employee employees[5];
 employees[3].salary = 50000;    // nama array, [indeks], titik, anggota
   </script>
-  <p>Pada soal UAS, "elemen ke-3" dijawab dengan <code>employees[3]</code>. Ingat indeks dimulai dari 0, jadi secara hitungan itu elemen keempat. Pola yang diuji: nama array, indeks, titik, lalu anggota.</p>
+  <p>Penugasan agregat (<code>b2 = b1;</code>) diperbolehkan dan menyalin seluruh anggota (serta array of structs tersusun berurutan/<i>contiguous</i>). Sebaliknya, perbandingan <code>==</code> dan aliran I/O <code>&lt;&lt;</code> tidak tersedia kecuali di-overload. Kirim objek besar lewat <code>const T&amp;</code> agar tidak tersalin sia-sia.</p>
 
   <h2>Struct dan class</h2>
   <table>
     <tr><th></th><th>struct</th><th>class</th></tr>
     <tr><td>Akses anggota bawaan</td><td>public</td><td>private</td></tr>
     <tr><td>Boleh punya fungsi anggota, konstruktor, inheritance</td><td>Ya</td><td>Ya</td></tr>
-    <tr><td>Pemakaian umum</td><td>Penampung data sederhana</td><td>Objek dengan perilaku dan enkapsulasi</td></tr>
+    <tr><td>Pemakaian umum</td><td>Wadah data pasif / POD tanpa proteksi rumit</td><td>Objek berenkapsulasi dengan invarian &amp; perilaku</td></tr>
   </table>
-  <p>Satu struct dapat disalin dengan penugasan (<code>b2 = b1;</code>). Operator lain seperti <code>==</code> tidak tersedia kecuali Anda meng-overload-nya.</p>
 
   <h2>Kuis</h2>
   <div class="quiz" data-quiz="struct"></div>
 </section>
 
-<section class="chapter" id="bab-pointer" data-title="Pointer dan Memori Dinamis" data-group="Struktur data">
-  <h1>Pointer dan Memori Dinamis</h1>
-  <p class="src">Keluar di: <span class="c">UAS 25/26 no. 22, 32, 39</span><span class="c">UAS 24/25 no. 10, 36, 45</span><span class="c">UAS 21/22 no. 12</span></p>
-  <p>Pointer adalah variabel yang menyimpan <b>alamat</b> memori. <code>&amp;x</code> mengambil alamat x, <code>*p</code> (dereferensi) mengakses nilai di alamat yang ditunjuk p.</p>
-  <script type="text/x-cpp" data-title="pointer.cpp">
+<section class="chapter" id="bab-pointer" data-title="Pointer, Memori dan RAII" data-group="Struktur data">
+  <h1>Pointer, Memori dan RAII</h1>
+  <p class="src">Keluar di: <span class="c">UAS 25/26 no. 22, 32, 39</span><span class="c">UAS 24/25 no. 10, 36, 45</span><span class="c">Pertemuan 11–12</span></p>
+  <p>Pointer menyimpan <b>alamat</b> memori. Operator <code>&amp;x</code> mengambil alamat <code>x</code>, <code>*p</code> (dereferensi) mengambil/mengubah nilai di alamat tersebut, dan aritmetika pointer melompat per ukuran tipe (<code>a[i] == *(a + i)</code>). Bandingkan dengan <b>reference</b> (<code>int &amp;ref = x;</code>) yang merupakan alias permanen dan wajib diinisialisasi; gunakan <code>const T&amp;</code> untuk baca-saja objek besar.</p>
+  <table>
+    <tr><th>Wilayah memori</th><th>Umur (lifetime) &amp; ukuran</th><th>Catatan penting</th></tr>
+    <tr><td>Stack (LIFO)</td><td>Variabel lokal &amp; parameter; hidup sesuai scope; ukuran kecil (KB)</td><td>Mengembalikan alamat variabel lokal (<code>return &amp;x;</code>) menghasilkan <i>dangling stack pointer</i></td></tr>
+    <tr><td>Heap</td><td>Dibuat dengan <code>new</code>/<code>new[]</code>; hidup sampai <code>delete</code>/<code>delete[]</code>; ukuran runtime (lebih besar)</td><td>Lupa <code>delete</code> = <i>memory leak</i>; akses setelah <code>delete</code> = <i>dangling pointer</i>; <code>delete</code> 2x = <i>double free</i></td></tr>
+    <tr><td>Static / global</td><td>Hidup sepanjang program berjalan</td><td>Pada firmware/embedded, alokasi diinisialisasi di <i>init</i>; loop realtime hindari <code>new</code>/<code>delete</code></td></tr>
+  </table>
+  <script type="text/x-cpp" data-title="pointer_raii.cpp">
 #include <iostream>
+#include <memory>
 using namespace std;
 
-int main() {
-    int x = 10;
-    int *p = &x;          // p menyimpan alamat x
-    *p = 20;              // ubah isi x lewat p
-    cout << "x = " << x << endl;
+void swapPtr(int *a, int *b) { int t = *a; *a = *b; *b = t; }
+void swapRef(int &a, int &b) { int t = a; a = b; b = t; }
 
-    char *abc = new char[26];     // variabel dinamik: dibuat saat program berjalan
-    for (int i = 0; i < 26; i++)
-        abc[i] = 'a' + i;
-    cout << *(abc + 2) << endl;   // sama dengan abc[2]
-    delete[] abc;                 // kembalikan memori
+int main() {
+    int x = 10, y = 20;
+    swapPtr(&x, &y);
+    swapRef(x, y);
+    cout << "x=" << x << " y=" << y << endl;
+
+    char *abc = new char[26];
+    for (int i = 0; i < 26; i++) abc[i] = 'a' + i;
+    cout << "*(abc+2) = " << *(abc + 2) << endl;
+    delete[] abc;
     abc = nullptr;
+
+    auto aman = make_unique<int[]>(4);   // RAII: otomatis terlepas saat keluar scope
+    aman[0] = 42;
+    cout << "unique_ptr[0] = " << aman[0] << endl;
     return 0;
 }
   </script>
   <script type="text/x-out">
-x = 20
-c
+x=10 y=20
+*(abc+2) = c
+unique_ptr[0] = 42
   </script>
   <ul>
-    <li><code>abc + 2</code> menggeser alamat sejauh dua elemen, jadi <code>*(abc + 2)</code> adalah elemen ke-3, yaitu 'a' + 2 = 'c'.</li>
-    <li>Variabel yang dibuat saat program dijalankan dengan <code>new</code> disebut <b>variabel dinamik</b>. Pasangkan <code>new[]</code> dengan <code>delete[]</code>.</li>
-    <li>Pointer yang belum menunjuk apa pun diisi 0 (atau <code>nullptr</code> pada C++ modern). Angka 0 adalah satu-satunya bilangan yang boleh langsung ditugaskan ke pointer.</li>
+    <li><b>RAII (Resource Acquisition Is Initialization)</b>: resource diperoleh saat konstruksi dan dilepas otomatis di destruktor saat keluar scope (contoh: <code>std::vector</code>, <code>std::string</code>, <code>std::unique_ptr&lt;T&gt;</code>).</li>
+    <li><b>Disiplin aman</b>: inisialisasi pointer dengan <code>nullptr</code>, set kembali ke <code>nullptr</code> setelah <code>delete</code>, cek pointer sebelum dereferensi, pasang <code>new[]</code> dengan <code>delete[]</code>, dan uji dengan banyak iterasi loop.</li>
   </ul>
 
   <h2>Kuis</h2>
@@ -839,144 +943,127 @@ int main() {
 </section>
 
 <!-- ============ OOP ============ -->
-<section class="chapter" id="bab-class" data-title="Class dan Objek" data-group="Pemrograman berorientasi objek">
-  <h1>Class dan Objek</h1>
-  <p class="src">Keluar di: <span class="c">UAS 25/26 no. 6, 9, 16, 31, 35</span><span class="c">UAS 24/25 no. 19, 34, 35, 40</span></p>
-  <p>Class adalah cetak biru, objek adalah hasil cetakannya. Class diakhiri <b>titik koma</b> setelah kurung kurawal penutup. Anggota class yang tidak diberi specifier bersifat <b>private</b>.</p>
+<section class="chapter" id="bab-class" data-title="Class, Enkapsulasi dan this" data-group="Pemrograman berorientasi objek">
+  <h1>Class, Enkapsulasi dan this</h1>
+  <p class="src">Keluar di: <span class="c">UAS 25/26 no. 6, 9, 16, 31, 35</span><span class="c">UAS 24/25 no. 19, 34, 35, 40</span><span class="c">Pertemuan 13–14</span></p>
+  <p>Class menyatukan data (umumnya <code>private</code>) dan fungsi anggota (<code>public</code>) untuk menjaga <b>invarian</b> objek. Setiap fungsi anggota non-static juga memiliki pointer tersembunyi <code>this</code> yang menunjuk ke objek pemanggil.</p>
   <div class="uml" aria-label="Diagram UML kelas Person">
     <div class="uml-h">Person</div>
     <div class="uml-s">- firstName: string<br>- lastName: string<br>- city: string</div>
     <div class="uml-s">+ setName()<br>+ setCity()<br>+ getName()<br>+ getCity()<br>+ print()<br>+ Person(first, last, city)</div>
   </div>
-  <p>Pada UML, tanda minus berarti private dan plus berarti public. <code>setName()</code> dan <code>setCity()</code> mengubah data sehingga disebut <b>mutator</b>. <code>getName()</code> dan <code>getCity()</code> hanya membaca sehingga disebut <b>accessor</b>.</p>
-  <script type="text/x-cpp" data-title="person.cpp">
+  <p>Pada UML, tanda minus berarti private dan plus berarti public. <code>setName()</code> dan <code>setCity()</code> mengubah data sehingga disebut <b>mutator</b> (sebaiknya memvalidasi rentang/invarian). <code>getName()</code> dan <code>getCity()</code> hanya membaca sehingga disebut <b>accessor</b>.</p>
+  <script type="text/x-cpp" data-title="sensor_this.cpp">
 #include <iostream>
 #include <string>
 using namespace std;
 
-class Person {
+class SensorTegangan {
 private:
-    string firstName, lastName, city;      // data disembunyikan (enkapsulasi)
+    string id;
+    double tegangan = 220.0;
+    int pelanggaran = 0;
 public:
-    Person(string first, string last, string kota) {   // constructor
-        firstName = first; lastName = last; city = kota;
+    SensorTegangan(string id, double v) : id(id) { setTegangan(v); } // member initializer list
+    SensorTegangan& setTegangan(double v) {
+        if (v >= 180.0 && v <= 250.0) {
+            this->tegangan = v;          // this membedakan atribut dari parameter
+        } else {
+            pelanggaran++;
+        }
+        return *this;                    // memungkinkan method chaining
     }
-    void setName(string first, string last) { firstName = first; lastName = last; }  // mutator
-    void setCity(string kota) { city = kota; }                                       // mutator
-    string getName() const { return firstName + " " + lastName; }                    // accessor
-    string getCity() const { return city; }                                          // accessor
-    void print() const { cout << getName() << " - " << getCity() << endl; }
+    double getTegangan() const { return tegangan; }
+    int getPelanggaran() const { return pelanggaran; }
 };
 
 int main() {
-    Person p("Rina", "Putri", "Yogyakarta");
-    p.print();
-    p.setCity("Bandung");
-    p.print();
+    SensorTegangan s("V-01", 225.5);
+    s.setTegangan(380.0).setTegangan(-10.0);
+    cout << "V=" << s.getTegangan() << " pelanggaran=" << s.getPelanggaran() << endl;
     return 0;
 }
   </script>
   <script type="text/x-out">
-Rina Putri - Yogyakarta
-Rina Putri - Bandung
+V=225.5 pelanggaran=2
   </script>
 
-  <h2>Ciri constructor</h2>
+  <h2>Konstruktor, inisialisasi, dan static</h2>
   <ul>
-    <li>Namanya sama dengan nama class.</li>
-    <li>Tidak punya tipe kembalian, bahkan bukan <code>void</code>.</li>
-    <li>Dalam satu class boleh ada lebih dari satu (overloading).</li>
-    <li>Dipanggil otomatis saat objek dibuat. Nama class boleh mengandung angka, misalnya <code>Kotak2</code>.</li>
+    <li><b>Konstruktor</b>: nama sama dengan class, tanpa tipe kembalian (bukan <code>void</code>), boleh di-overload, dan boleh memakai <code>= default</code>.</li>
+    <li><b>Member initializer list</b> (<code>: x(x), y(y)</code>) berjalan sebelum badan konstruktor serta wajib dipakai untuk anggota <code>const</code> dan reference.</li>
+    <li><b>Antipatern enkapsulasi</b>: setter tanpa validasi, lupa inisialisasi anggota, mengembalikan reference non-<code>const</code> ke data <code>private</code>, atau melewatkan objek besar secara <i>by-value</i> (gunakan <code>const T&amp;</code>).</li>
+    <li><b>static</b>: satu salinan untuk seluruh objek class (didefinisikan di luar class, mis. <code>int Counter::jumlah = 0;</code>).</li>
   </ul>
-
-  <h2>Anggota static</h2>
-  <p>Anggota <code>static</code> hanya ada satu salinan dan nilainya <b>sama untuk semua objek</b> dari class tersebut.</p>
-  <script type="text/x-cpp" data-title="static.cpp">
-#include <iostream>
-using namespace std;
-
-class Counter {
-public:
-    static int jumlah;          // satu salinan, dipakai bersama
-    Counter() { jumlah++; }
-};
-int Counter::jumlah = 0;        // definisi di luar class
-
-int main() {
-    Counter a, b, c;
-    cout << Counter::jumlah << endl;
-    return 0;
-}
-  </script>
-  <script type="text/x-out">
-3
-  </script>
 
   <h2>Kuis</h2>
   <div class="quiz" data-quiz="class"></div>
 </section>
 
-<section class="chapter" id="bab-operator" data-title="Operator Overloading dan Friend" data-group="Pemrograman berorientasi objek">
-  <h1>Operator Overloading dan Friend</h1>
-  <p class="src">Keluar di: <span class="c">UAS 25/26 no. 13, 21, 23, 38, 45</span><span class="c">UAS 24/25 no. 1, 22, 24, 38, 44</span></p>
-  <p>Operator overloading membuat operator dasar (<code>+</code>, <code>==</code>, dan lain-lain) dapat dipakai pada tipe data buatan sendiri seperti class.</p>
-  <script type="text/x-cpp" data-title="complex.cpp">
+<section class="chapter" id="bab-operator" data-title="Operator Overloading dan Rekursi" data-group="Pemrograman berorientasi objek">
+  <h1>Operator Overloading dan Rekursi</h1>
+  <p class="src">Keluar di: <span class="c">UAS 25/26 no. 13, 21, 23, 38, 45</span><span class="c">UAS 24/25 no. 1, 22, 24, 38, 44</span><span class="c">Pertemuan 14</span></p>
+  <p>Operator overloading memberi makna alami pada operator yang sudah ada di C++ untuk tipe kustom, tanpa mengubah presedensi, asosiativitas, atau jumlah operan, dan tanpa membuat simbol baru.</p>
+  <script type="text/x-cpp" data-title="vektor2d.cpp">
 #include <iostream>
-#include <string>
+#include <cmath>
 using namespace std;
 
-class Complex {
-    double re, im;
+class Vektor2D {
+private:
+    float x, y;
 public:
-    Complex() : re(1), im(1) {}                              // default: (1,1)
-    Complex(double r, double i) : re(r), im(i) {}
-    Complex operator+(Complex &);
-    void out() { cout << "(" << re << "," << im << ")"; }
+    Vektor2D(float x = 0.0f, float y = 0.0f) : x(x), y(y) {}
+    Vektor2D operator+(const Vektor2D&amp; o) const { return Vektor2D(x + o.x, y + o.y); }
+    Vektor2D operator*(float s) const { return Vektor2D(x * s, y * s); }
+    bool operator==(const Vektor2D&amp; o) const {
+        return fabs(x - o.x) < 1e-5f && fabs(y - o.y) < 1e-5f;
+    }
+    bool operator!=(const Vektor2D&amp; o) const { return !(*this == o); }
+    friend Vektor2D operator*(float s, const Vektor2D&amp; v);
+    friend ostream&amp; operator&lt;&lt;(ostream&amp; os, const Vektor2D&amp; v);
 };
 
-Complex Complex::operator+(Complex &a) {
-    Complex c(this->re + a.re, this->im + a.im);
-    return c;
+Vektor2D operator*(float s, const Vektor2D&amp; v) { return Vektor2D(v.x * s, v.y * s); }
+ostream&amp; operator&lt;&lt;(ostream&amp; os, const Vektor2D&amp; v) {
+    os &lt;&lt; "(" &lt;&lt; v.x &lt;&lt; ", " &lt;&lt; v.y &lt;&lt; ")";
+    return os;
 }
 
 int main() {
-    Complex x(1, 2), y, z;     // y memakai konstruktor default (1,1)
-    z = x + y;                 // (1+1, 2+1)
-    z.out();
+    Vektor2D a(1, 2), b(3, 4);
+    cout &lt;&lt; (a + b) &lt;&lt; " | " &lt;&lt; (2.0f * a) &lt;&lt; " | " &lt;&lt; (a != b) &lt;&lt; endl;
     return 0;
 }
   </script>
   <script type="text/x-out">
-(2,3)
+(4, 6) | (2, 4) | 1
   </script>
-  <p>Operator yang <b>tidak dapat</b> di-overload: <code>sizeof</code>, <code>::</code>, <code>.</code>, <code>.*</code>, dan <code>?:</code>.</p>
+  <ul>
+    <li><b>Operator terlarang</b>: <code>sizeof</code>, <code>::</code>, <code>.</code>, <code>.*</code>, dan <code>?:</code> tidak bisa di-overload.</li>
+    <li><b>Member vs non-member &amp; friend</b>: fungsi member memakai <code>*this</code> sebagai operan kiri; gunakan fungsi non-member (sering dengan <code>friend</code> untuk akses <code>private</code>/<code>protected</code>) bila operan kiri bukan objek kelas (seperti <code>2.0f * v</code> atau <code>cout &lt;&lt; v</code>). Kembalikan <code>ostream&amp;</code> / <code>istream&amp;</code> agar bisa dirantai.</li>
+  </ul>
 
-  <h2>Friend function</h2>
-  <p>Friend function bukan anggota class, tetapi diizinkan mengakses anggota <b>private dan protected</b> class itu. Ia dideklarasikan dengan <code>friend</code> di dalam class, dan definisinya boleh di luar class.</p>
-  <script type="text/x-cpp" data-title="friend.cpp">
+  <h2>Rekursi: base case, recursive case, dan call stack</h2>
+  <p>Fungsi rekursif wajib memiliki <b>base case</b> (kondisi berhenti) dan <b>recursive case</b> yang bergerak menuju base case agar tidak terjadi <i>stack overflow</i>. Saat berjalan, stack frame masuk (fase <i>winding</i>) lalu kembali dan menyelesaikan perhitungan tertunda (fase <i>unwinding</i>).</p>
+  <script type="text/x-cpp" data-title="rekursi_trace.cpp">
 #include <iostream>
 using namespace std;
 
-class Kotak {
-    int sisi;                                  // private
-public:
-    Kotak(int s) : sisi(s) {}
-    friend void tampil(const Kotak &k);        // izin akses
-};
-
-void tampil(const Kotak &k) {                  // bukan anggota Kotak
-    cout << "Sisi = " << k.sisi << endl;       // boleh membaca anggota private
+long long faktorial(int n) {
+    if (n <= 1) return 1;            // base case
+    return n * faktorial(n - 1);     // recursive case menuju 1
 }
 
 int main() {
-    Kotak k(7);
-    tampil(k);
+    cout << "5! = " << faktorial(5) << endl;
     return 0;
 }
   </script>
   <script type="text/x-out">
-Sisi = 7
+5! = 120
   </script>
+  <p>Gunakan rekursi untuk struktur hierarkis/pohon/graf, <i>divide &amp; conquer</i>, atau definisi rekursif; hindari rekursi bercabang naif (seperti <code>fib(n)</code> eksponensial) untuk masalah iteratif sederhana atau sistem embedded dengan stack terbatas.</p>
 
   <h2>Kuis</h2>
   <div class="quiz" data-quiz="operator"></div>
@@ -1252,9 +1339,9 @@ X
   <div class="quiz" data-quiz="polimorfisme"></div>
 </section>
 
-<section class="chapter" id="bab-pilar" data-title="Pilar OOP dan UML" data-group="Pemrograman berorientasi objek">
-  <h1>Pilar OOP dan UML</h1>
-  <p class="src">Keluar di: <span class="c">UAS 25/26 no. 1, 8, 25, 34, 37, 40, 49, 52</span><span class="c">UAS 24/25 no. 9, 13, 16, 20, 28, 31</span></p>
+<section class="chapter" id="bab-pilar" data-title="Pilar OOP, Verifikasi dan UML" data-group="Pemrograman berorientasi objek">
+  <h1>Pilar OOP, Verifikasi dan UML</h1>
+  <p class="src">Keluar di: <span class="c">UAS 25/26 no. 1, 8, 25, 34, 37, 40, 49, 52</span><span class="c">UAS 24/25 no. 9, 13, 16, 20, 28, 31</span><span class="c">Pertemuan 15</span></p>
   <table>
     <tr><th>Konsep</th><th>Intinya</th><th>Wujud di C++</th></tr>
     <tr><td>Encapsulation</td><td>Menggabungkan data dan fungsi dalam satu kesatuan objek, data dilindungi</td><td><code>class</code>, <code>private</code>, getter/setter</td></tr>
@@ -1267,6 +1354,48 @@ X
     <li>Dua konsep yang saling cocok: <b>Encapsulation dan Abstraction</b>. Enkapsulasi menyembunyikan data, abstraksi menyembunyikan detail cara kerja.</li>
     <li><b>Access specifier private</b> membuat anggota hanya dapat diakses dari dalam kelas itu sendiri (atau friend). Inilah inti enkapsulasi dan information hiding.</li>
   </ul>
+
+  <h2>Debugging, assert, exception, dan verifikasi program</h2>
+  <p>Selain <i>syntax</i>, <i>linker</i>, dan <i>runtime error</i>, <b>logic error</b> (seperti variabel belum diinisialisasi, <i>dangling pointer/leak</i>, dan <i>off-by-one</i> pada batas loop) paling rawan meloloskan program yang tampak jalan tetapi angkanya salah.</p>
+  <ul>
+    <li><b>Metode debugging</b>: <i>print-trace</i> terarah (hapus sebelum rilis), <i>bisection</i> (membagi area pencarian dalam ~<code>log2(N)</code> langkah), dan <i>rubber duck debugging</i>. Hindari <i>shotgun debugging</i> atau sekadar menambal gejala.</li>
+    <li><b>Design by Contract &amp; <code>assert</code> (<code>&lt;cassert&gt;</code>)</b>: mengecek pra-kondisi internal saat debug (hilang saat kompilasi <code>-DNDEBUG</code>); bukan untuk validasi input pengguna.</li>
+    <li><b>Exception (<code>&lt;stdexcept&gt;</code>)</b>: gunakan <code>try</code> / <code>throw</code> / <code>catch</code> untuk galat runtime/lingkungan/masukan yang perlu ditangani agar program tidak berhenti mendadak.</li>
+    <li><b>Verifikasi &amp; strategi UAS</b>: uji kasus batas (<code>n = 0</code>, <code>n = 1</code>, nilai maksimum), hitung <i>ground truth</i> manual, cek <i>loop invariant</i>, dan bangun fungsi kecil bertahap (<i>incremental testing</i>).</li>
+  </ul>
+  <script type="text/x-cpp" data-title="assert_exception.cpp">
+#include <iostream>
+#include <cassert>
+#include <stdexcept>
+using namespace std;
+
+double bagi(double a, double b) {
+    if (b == 0.0) throw runtime_error("Pembagian dengan nol!");
+    return a / b;
+}
+
+double rerataAman(const int a[], int n) {
+    assert(a != nullptr &amp;&amp; n &gt; 0);
+    double s = 0.0;
+    for (int i = 0; i &lt; n; i++) s += a[i];
+    return s / n;
+}
+
+int main() {
+    int d[3] = {10, 20, 30};
+    cout &lt;&lt; "Rerata = " &lt;&lt; rerataAman(d, 3) &lt;&lt; endl;
+    try {
+        cout &lt;&lt; bagi(10.0, 0.0) &lt;&lt; endl;
+    } catch (const runtime_error&amp; e) {
+        cout &lt;&lt; "Tertangkap: " &lt;&lt; e.what() &lt;&lt; endl;
+    }
+    return 0;
+}
+  </script>
+  <script type="text/x-out">
+Rerata = 20
+Tertangkap: Pembagian dengan nol!
+  </script>
 
   <h2>UML</h2>
   <p>UML (Unified Modeling Language) dipakai untuk <b>memodelkan, memvisualisasikan, dan mendokumentasikan</b> program aplikasi. UML tidak mengotomatisasi pembuatan program secara penuh.</p>

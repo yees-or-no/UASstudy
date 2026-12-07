@@ -610,6 +610,231 @@ int main() {
     ]
   };
 
+  var QUIZ = {
+    pengantar: [
+      { q: 'Syntax error ditemukan pada saat proses …', o: ['menulis kode (editing)', 'compile oleh compiler', 'link oleh linker', 'eksekusi program'], a: 1, w: 'Compiler memeriksa tata bahasa kode sumber dan melaporkan syntax error sebelum object file terbentuk.' },
+      { q: 'Apa tugas proses link?', o: ['Menerjemahkan kode sumber ke bahasa mesin', 'Menggabungkan object file dengan pustaka menjadi file executable', 'Mencari kesalahan logika', 'Menjalankan program'], a: 1, w: 'Terjemahan ke object file dikerjakan compiler. Linker menyatukan object file dengan pustaka.' },
+      { q: 'Program berhasil dikompilasi dan dijalankan, tetapi luas lingkaran yang tercetak salah. Jenis kesalahannya adalah …', o: ['syntax error', 'logic error', 'link error', 'tidak ada kesalahan'], a: 1, w: 'Program berjalan tanpa gagal tetapi hasilnya tidak sesuai harapan, itulah logic error.' },
+      { q: 'Perbedaan utama C dan C++ adalah …', o: ['C++ mendukung pemrograman berorientasi objek, C tidak', 'C hanya bisa dijalankan di Linux', 'C++ tidak memiliki fungsi', 'C++ tidak memakai compiler'], a: 0, w: 'C++ menambahkan class, inheritance, polymorphism, dan fitur lain di atas C.' },
+      { q: 'Luaran dari langkah pemecahan masalah berupa …', o: ['algoritma, yang dapat dinyatakan dengan flowchart atau pseudocode', 'file executable', 'object file', 'kode mesin'], a: 0, w: 'Langkah pertama menghasilkan algoritma. Executable adalah hasil langkah implementasi.' }
+    ],
+    flowchart: [
+      { q: 'Pada flowchart, bentuk belah ketupat dipakai untuk …', o: ['awal dan akhir', 'input atau output', 'proses', 'keputusan'], a: 3, w: 'Belah ketupat memuat kondisi ya/tidak.' },
+      { q: 'Pada IPO tagihan air, perhitungan ‹pakai = kini − lalu› termasuk bagian …', o: ['Input', 'Process', 'Output', 'bukan bagian IPO'], a: 1, w: 'Perhitungan adalah proses. Meter kini dan lalu adalah input.' },
+      { q: 'Pelanggan Low Level Households memakai 25 m³ dengan tarif bertingkat. Biaya pemakaiannya (belum termasuk biaya dasar) adalah …', o: ['Rp83.750', 'Rp108.000', 'Rp118.000', 'Rp137.500'], a: 1, w: '10×3.350 + 10×4.700 + 5×5.500 = 108.000. Dengan biaya dasar Rp10.000 totalnya Rp118.000.' },
+      { q: 'Jika tunggakan lebih dari nol, tagihan ditambah …', o: ['Rp10.000', 'Rp20.000', 'Rp5.000', 'tidak ada tambahan'], a: 1, w: 'Biaya keterlambatan sebesar Rp20.000.' }
+    ],
+    dasar: [
+      { q: 'Cara penulisan blok komentar yang benar adalah …', o: ['*/ komentar */', '** komentar **', '/* komentar */', '{ komentar }'], a: 2, w: 'Blok komentar dibuka dengan /* dan ditutup dengan */.' },
+      { q: 'Header untuk cin dan cout pada C++ adalah …', o: ['stdio.h', 'iostream', 'stdlib.h', 'input.h'], a: 1, w: '' },
+      { q: 'Pada bahasa C (gaya lama), fungsi standar input dan output diimpor dengan header …', o: ['stdio.h', 'iostream', 'stdlib.h', 'input.h'], a: 0, w: 'stdio.h menyediakan printf dan scanf.' },
+      { q: 'Nilai dari ekspresi ‹1/2› pada C++ adalah …', o: ['0', '0.5', '1', 'error'], a: 0, w: 'Kedua operand bilangan bulat sehingga hasilnya dibulatkan ke bawah menjadi 0.' },
+      { q: 'Apa yang terjadi bila kode berikut dikompilasi?', code: String.raw`#include <iostream>
+using namespace std;
+int main() {
+    const PI = 3.14;
+    const PI2 = PI * PI;
+    cout << PI2;
+    return 0;
+}`, o: ['Menampilkan 3', 'Menampilkan 3.14', 'Menampilkan 9.8596', 'Kompilasi gagal'], a: 3, w: 'const PI = 3.14; tidak menyebut tipe data. C++ tidak mengizinkan deklarasi tanpa tipe, jadi kompilasi gagal.' },
+      { q: 'Statement include mana yang perlu ditambahkan agar kode berikut tidak error?', code: String.raw`#include <string>
+int main() {
+    std::string s = "Here I am!";
+    std::cout << s;
+    return 0;
+}`, o: ['#include <stdio.h>', '#include <string.h>', '#include <iostream>', '#include <stdstring.h>'], a: 2, w: 'std::cout didefinisikan di <iostream>.' }
+    ],
+    kendali: [
+      { q: 'Apa yang terjadi bila kode berikut dikompilasi dan dijalankan?', code: String.raw`#include <iostream>
+using namespace std;
+int main() {
+    int i = 8;
+    do {
+        i--;
+        cout << i--;
+    } while (i);
+    return 0;
+}`, o: ['Menampilkan 7531', 'Menampilkan 76543210', 'Menampilkan 6543210', 'Menampilkan 6420'], a: 0, w: 'Tiap putaran mengurangi i dua kali: cetak 7, 5, 3, 1, lalu i = 0 dan berhenti.' },
+      { q: 'Akibat tanda titik koma pada ‹if (z > maks);› adalah …', o: ['syntax error', 'pernyataan sesudahnya selalu dijalankan karena if berisi pernyataan kosong', 'pernyataan sesudahnya tidak pernah dijalankan', 'program berhenti'], a: 1, w: 'Titik koma menjadi badan if yang kosong. Baris berikutnya berdiri sendiri dan selalu dieksekusi.' },
+      { q: 'Kendali program pada potongan pencari nilai terbesar dan terkecil dari tiga bilangan adalah …', o: ['perulangan saja', 'urutan dan percabangan if-else', 'rekursi', 'tidak ada kendali'], a: 1, w: '' },
+      { q: 'Bilangan prima ke-15 adalah …', o: ['43', '47', '53', '49'], a: 1, w: 'Urutannya 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47.' },
+      { q: 'Pada matriks 5×5 yang berisi 1 di diagonal dan di bawahnya serta 0 di atasnya, ekspresi isi sel baris i, kolom j adalah …', o: ['j <= i ? 1 : 0', 'j >= i ? 1 : 0', 'i == j ? 1 : 0', 'j < i ? 0 : 1'], a: 0, w: 'Nilai 1 muncul bila kolom tidak melewati baris (j <= i).' },
+      { q: 'Agar diagonal matriks tersebut menjadi 8, bagian program yang diubah adalah …', o: ['ekspresi pengisi sel di perulangan dalam', 'jumlah baris pada perulangan luar', 'deklarasi main', 'baris #include'], a: 0, w: 'Cukup menambah kasus i == j yang menghasilkan 8.' }
+    ],
+    fungsi: [
+      { q: 'Prototipe yang benar untuk fungsi ‹int func(int x, double y, char u, string name)› adalah …', o: ['int func(x, y, u, name);', 'func(x, y, u, name);', 'int func(int, double, char, string);', 'func(int, double, char, string);'], a: 2, w: 'Prototipe wajib memuat tipe kembalian dan tipe parameter. Nama parameter boleh dihilangkan.' },
+      { q: 'Setiap kali nilai sebuah reference parameter berubah, nilai actual parameter juga berubah.', o: TF, a: 0, w: 'Reference adalah nama lain dari variabel aktual.' },
+      { q: 'Dalam C++, nama parameter formal dan aktual yang bersesuaian harus sama.', o: TF, a: 1, w: 'Yang harus cocok adalah jumlah, urutan, dan tipe.' },
+      { q: 'Value-returning function hanya mengembalikan nilai integer.', o: TF, a: 1, w: 'Tipe kembaliannya bebas: double, char, string, bool, dan seterusnya.' },
+      { q: 'Value-returning function dalam C++ hanya dapat mengembalikan satu nilai.', o: TF, a: 0, w: '' },
+      { q: 'Jika fungsi C++ tidak memerlukan parameter, tanda kurung pada daftar parameter yang kosong tetap diperlukan.', o: TF, a: 0, w: 'Contoh: ‹int main()›.' },
+      { q: 'Dalam C++, definisi fungsi dapat bertingkat (nested).', o: TF, a: 1, w: 'Fungsi harus didefinisikan di luar fungsi lain.' },
+      { q: 'Header file berisi informasi berikut ini, kecuali …', o: ['Prototipe fungsi', 'Definisi konstanta', 'Definisi variabel dan tipe datanya', 'Detil implementasi fungsi'], a: 3, w: 'Menurut buku teks yang lazim dipakai, header menyimpan spesifikasi (prototipe, konstanta, tipe data). Implementasi fungsi ada di file .cpp.' },
+      { q: 'Mengapa fungsi rekursif untuk faktorial boros memori?', o: ['Karena memakai variabel global', 'Karena setiap pemanggilan menyimpan frame baru di stack sampai kasus dasar tercapai', 'Karena selalu memakai pointer', 'Karena compiler tidak mampu mengoptimalkannya'], a: 1, w: 'Faktorial n membuat n frame yang menumpuk, sedangkan perulangan cukup satu variabel.' }
+    ],
+    array: [
+      { q: 'Matriks A berukuran 2×3 dan B berukuran 3×2. Ukuran hasil A × B adalah …', o: ['2×2', '3×3', '2×3', 'tidak bisa dikalikan'], a: 0, w: 'Kolom A (3) sama dengan baris B (3), hasilnya baris A × kolom B = 2×2.' },
+      { q: 'Syarat dua matriks dapat dijumlahkan adalah …', o: ['jumlah kolom A sama dengan jumlah baris B', 'ukuran (baris dan kolom) kedua matriks sama', 'kedua matriks persegi', 'tidak ada syarat'], a: 1, w: '' },
+      { q: 'Untuk ‹int nilai[5];› indeks yang valid adalah …', o: ['1 sampai 5', '0 sampai 5', '0 sampai 4', '0 sampai 6'], a: 2, w: 'Indeks dimulai dari 0, sehingga elemen terakhir ada di indeks 4.' },
+      { q: 'Apa yang terjadi bila array ‹int a[] = {1, 2, 3};› ditugaskan ke ‹int *b = a;› lalu ‹b[0] = 99;›?', o: ['Menyalin array sehingga a[0] tetap 1', 'Array decay ke pointer sehingga a[0] ikut berubah menjadi 99', 'Error kompilasi', 'Menghapus elemen a[0]'], a: 1, w: 'b menunjuk alamat awal a, bukan membuat salinan baru.' },
+      { q: 'Perbedaan ‹size()› dan ‹capacity()› pada ‹std::vector› adalah …', o: ['Keduanya selalu sama', 'size() jumlah elemen aktif, capacity() kapasitas memori yang sudah dialokasikan', 'size() ukuran byte, capacity() jumlah dimensi', 'capacity() hanya untuk array statis'], a: 1, w: 'Saat push_back melebihi kapasitas, vector melakukan realokasi dan menggandakan kapasitas (geometric doubling).' }
+    ],
+    string: [
+      { q: 'Apa hasil ‹s.substr(0, 4)› untuk ‹string s = "Progdas";›?', o: ['Prog', 'Progd', 'rogd', 'Pro'], a: 0, w: 'substr(pos, n) mengambil n karakter mulai posisi pos.' },
+      { q: 'Untuk ‹nim = "21/123456/TK/12345"›, ‹nim.substr(3, 6)› menghasilkan …', o: ['123456', '/12345', '21/123', '23456'], a: 0, w: 'Posisi 0 dan 1 berisi 21, posisi 2 adalah garis miring, lalu enam digit mulai posisi 3.' },
+      { q: 'Cara membaca satu baris string termasuk spasi adalah …', o: ['cin >> s', 'getline(cin, s)', 'cin.get(s)', 'scanf(s)'], a: 1, w: 'cin >> berhenti pada spasi.' },
+      { q: 'Nilai ‹s.length()› untuk ‹s = "Halo"› adalah …', o: ['3', '4', '5', 'Halo'], a: 1, w: '' },
+      { q: 'Untuk ‹char cs[] = "EKG";›, berapa nilai ‹strlen(cs)› dan ‹sizeof(cs)›?', o: ['3 dan 3', '4 dan 4', '3 dan 4', '4 dan 3'], a: 2, w: 'strlen menghitung karakter sebelum null terminator (3), sedangkan sizeof menghitung seluruh byte termasuk \'\\0\' (4).' },
+      { q: 'Mengapa ‹cin.ignore()› sering dipakai sebelum ‹getline()› setelah memakai ‹cin >>›?', o: ['Untuk mengosongkan layar konsol', 'Untuk membuang sisa karakter newline (\\n) di buffer masukan', 'Untuk mengubah string menjadi integer', 'Untuk menutup stream file'], a: 1, w: 'Operator >> menyisakan newline yang langsung terbaca sebagai baris kosong oleh getline jika tidak dibersihkan.' }
+    ],
+    struct: [
+      { q: 'Cara yang benar untuk mengakses anggota age dari variabel struct bernama p bertipe Person adalah …', o: ['p->age', 'p.age', 'p::age', 'p[age]'], a: 1, w: 'Variabel struct memakai titik. Panah dipakai untuk pointer.' },
+      { q: 'Bagaimana mendeklarasikan array struct Employee berukuran 5 lalu mengubah salary pada elemen indeks 3 menjadi 50000?', o: ['Employee employees[5]; employees.salary[3] = 50000;', 'Employee employees[5]; employees[3].salary = 50000;', 'Employee employees(5); employees.salary[3] = 50000;', 'Employee employees[5]; employees->salary[3] = 50000;'], a: 1, w: 'Indeks ditulis pada nama array, baru diikuti titik dan nama anggota.' },
+      { q: 'Perbedaan akses anggota bawaan antara struct dan class di C++ adalah …', o: ['struct private, class public', 'struct public, class private', 'keduanya public', 'keduanya private'], a: 1, w: '' },
+      { q: 'Definisi yang paling tepat dari struct adalah …', o: ['tipe data untuk mengelompokkan berbagai tipe data menjadi satu unit', 'tipe data untuk menyimpan hanya nilai tunggal', 'class yang tidak memiliki fungsi anggota', 'struktur data tabel dengan variabel integer'], a: 0, w: '' },
+      { q: 'Pernyataan yang paling akurat tentang penggunaan struct di C++ modern adalah …', o: ['wajib dipakai untuk semua tipe yang punya method dan polimorfisme', 'dipakai eksklusif untuk data gaya C lama tanpa konstruktor', 'biasa dipakai sebagai tipe agregat atau penampung data sederhana dengan anggota public', 'hanya untuk tipe turunan dari class'], a: 2, w: '' },
+      { q: 'Jika p adalah pointer ke struct, anggota age diakses dengan …', o: ['p.age', 'p->age', 'p::age', '*p.age'], a: 1, w: '' }
+    ],
+    pointer: [
+      { q: 'Apa yang ditampilkan kode berikut?', code: String.raw`char *abc = new char[26];
+for (int i = 0; i < 26; i++)
+    abc[i] = 'a' + i;
+cout << *(abc + 2);`, o: ['a', 'b', 'c', 'd'], a: 2, w: 'abc[2] adalah elemen ketiga: a, b, c.' },
+      { q: 'Apa yang dilakukan operator dereferensi (*) pada pointer C++?', o: ['Menyalin nilai pointer ke variabel lain', 'Mengubah nilai memori yang ditunjuk oleh pointer', 'Mengakses nilai dari alamat memori yang ditunjuk oleh pointer', 'Menampilkan alamat memori yang ditunjuk oleh pointer'], a: 2, w: 'Dereferensi mengakses nilai di alamat yang ditunjuk. Karena hasilnya bisa ditugasi (‹*p = 20›), nilai itu juga dapat diubah, tetapi pilihan C adalah definisi dasarnya.' },
+      { q: 'Variabel yang dibuat pada saat program dijalankan disebut …', o: ['variabel dinamik', 'variabel runtime', 'variabel floating', 'variabel execution'], a: 0, w: 'Dibuat dengan new, hidup sampai di-delete.' },
+      { q: 'Satu-satunya angka yang dapat langsung dipakai untuk menginisialisasi variabel pointer adalah 0.', o: TF, a: 0, w: 'Pada C++ modern, nullptr lebih disarankan.' },
+      { q: 'Pasangan alokasi dan pembebasan yang benar untuk array dinamis adalah …', o: ['new char[26] dan delete[]', 'new char[26] dan delete', 'malloc dan delete', 'new dan free'], a: 0, w: '' },
+      { q: 'Apa bahaya mengembalikan alamat variabel lokal dari fungsi (‹int* f() { int x = 42; return &x; }›)?', o: ['Menghasilkan dangling stack pointer karena x mati saat fungsi keluar', 'Menyebabkan memory leak di heap', 'Membuat x menjadi konstanta global', 'Tidak ada masalah karena alamat selalu hidup'], a: 0, w: 'Variabel lokal berada di stack frame fungsi dan berakhir saat fungsi selesai.' },
+      { q: 'Apa inti pola RAII (Resource Acquisition Is Initialization)?', o: ['Membebaskan memori secara manual di akhir main()', 'Memperoleh resource di konstruktor dan melepaskannya otomatis di destruktor saat keluar scope', 'Menghindari penggunaan class dan konstruktor', 'Menyimpan semua data di variabel global'], a: 1, w: 'Contoh RAII di C++: std::vector, std::string, dan std::unique_ptr.' }
+    ],
+    sorting: [
+      { q: 'Bubble sort bekerja dengan …', o: ['membandingkan dan menukar pasangan elemen bersebelahan berulang kali', 'membagi array menjadi dua bagian terus-menerus', 'memilih pivot', 'menghitung frekuensi tiap nilai'], a: 0, w: '' },
+      { q: 'Kekurangan utama bubble sort adalah …', o: ['tidak bisa mengurutkan angka', 'lambat untuk data besar (O(n²))', 'butuh memori tambahan sangat besar', 'hanya berlaku untuk string'], a: 1, w: '' },
+      { q: 'Array biasa ‹int a[10];› termasuk struktur data …', o: ['dinamis', 'statis', 'rekursif', 'tanpa ukuran'], a: 1, w: 'Ukurannya tetap sejak kompilasi.' },
+      { q: 'Ciri struktur data dinamis, misalnya linked list, adalah …', o: ['ukuran tetap sejak kompilasi', 'ukuran dapat bertambah atau berkurang saat program berjalan', 'tidak memakai memori', 'tidak bisa diubah'], a: 1, w: '' }
+    ],
+    class: [
+      { q: 'Deklarasi class dengan nama siswa yang benar sintaksnya adalah …', o: ['class siswa{ string nis; string nama; string alamat; string usia; };', 'class siswa{ string nis; string nama; string alamat; string usia;}', 'class siswa(){ string nis; string nama; string alamat; string usia ;}', 'class siswa()(string nis; string nama; string alamat; string usia;) ;'], a: 0, w: 'Class memakai kurung kurawal dan diakhiri titik koma.' },
+      { q: 'Anggota class yang tidak diberi access specifier bersifat …', o: ['public', 'private', 'protected', 'static'], a: 1, w: '' },
+      { q: 'Karakteristik constructor suatu class adalah …', o: ['nama tidak boleh menggunakan angka', 'harus diletakkan di akhir deklarasi', 'dalam satu class boleh lebih dari satu', 'bertipe data void'], a: 2, w: 'Constructor tidak punya tipe kembalian, dan boleh di-overload.' },
+      { q: 'Pada UML kelas Person, method setName() dan setCity() merupakan contoh …', o: ['mutator function', 'accessor function', 'primary function', 'secondary function'], a: 0, w: 'Method yang mengubah data disebut mutator (setter).' },
+      { q: 'Definisi variabel static dari suatu class yang paling tepat adalah …', o: ['variabel yang tidak dapat diubah saat kompilasi maupun eksekusi', 'variabel yang tidak dapat diturunkan', 'variabel yang tidak dapat dijadikan argumen fungsi', 'variabel yang bernilai sama untuk semua objek dari class tersebut'], a: 3, w: '' },
+      { q: 'Fungsi utama private access specifier adalah …', o: ['mengizinkan anggota diakses dari mana saja', 'membuat anggota menjadi static', 'mengizinkan anggota diakses hanya oleh kelas turunan', 'anggota hanya dapat diakses dari dalam kelas itu sendiri (atau friend)'], a: 3, w: 'Inilah inti enkapsulasi dan information hiding.' },
+      { q: 'Apa kegunaan mengembalikan ‹*this› dengan tipe referensi (misalnya ‹Titik& geser(...)›) pada fungsi anggota non-static?', o: ['Memungkinkan method chaining pada objek yang sama', 'Menghapus objek dari memori', 'Mengubah fungsi menjadi static', 'Menghindari penggunaan konstruktor'], a: 0, w: 'this menunjuk objek pemanggil, sehingga mengembalikan *this bertipe referensi memungkinkan pemanggilan berantai.' }
+    ],
+    operator: [
+      { q: 'Output kode berikut adalah …', code: String.raw`Complex() : re(1), im(1) {}
+Complex(double r, double i) : re(r), im(i) {}
+...
+Complex x(1, 2), y, z;
+z = x + y;
+z.out();   // mencetak (re,im)`, o: ['(2,2)', '(3,3)', '(3,2)', '(2,3)'], a: 3, w: 'y memakai konstruktor default (1,1), jadi z = (1+1, 2+1) = (2,3).' },
+      { q: 'Tujuan utama operator overloading dalam C++ adalah …', o: ['mengoptimalkan kecepatan kompilasi', 'mencegah kesalahan runtime', 'membuat operator dasar dapat diterapkan pada tipe data kustom seperti class', 'mengubah sintaks C++ dengan menciptakan fungsi baru'], a: 2, w: '' },
+      { q: 'Operator berikut yang tidak dapat di-overload di C++ adalah …', o: ['sizeof', '+', '*', '=='], a: 0, w: 'Selain sizeof: ::, ., .*, dan ?:.' },
+      { q: 'Pernyataan yang benar tentang friend function adalah …', o: ['harus didefinisikan di dalam kelas', 'memiliki akses ke anggota private dan protected kelas', 'hanya bisa dipanggil oleh objek kelas tersebut', 'tidak bisa dipakai dengan operator overloading'], a: 1, w: 'Friend function dapat didefinisikan di luar kelas dan dapat dipakai untuk operator overloading.' },
+      { q: 'Tujuan utama friend function adalah …', o: ['menginisialisasi objek dari variabel kelas lain', 'menyembunyikan implementasi fungsi dari kelas', 'mengakses anggota private dan protected tanpa menjadi anggota kelas', 'menambah fungsi untuk proses inheritance'], a: 2, w: '' },
+      { q: 'Mengapa ‹operator<<› untuk stream keluaran biasanya dibuat sebagai fungsi non-member dan mengembalikan ‹ostream&›?', o: ['Agar operan kiri adalah ostream dan pencetakan bisa dirantai (‹cout << a << b›)', 'Karena fungsi member tidak bisa mengembalikan nilai', 'Agar tidak perlu menyertakan <iostream>', 'Agar operator << menjadi operator unary'], a: 0, w: 'Operan kiri dari cout << v adalah ostream, bukan objek kelas kita.' },
+      { q: 'Apa akibatnya bila fungsi rekursif tidak memiliki base case atau parameter tidak bergerak menuju base case?', o: ['Kompilasi gagal', 'Terjadi rekursi tak hingga / stack overflow', 'Hasil otomatis menjadi 0', 'Fungsi berubah menjadi iteratif'], a: 1, w: 'Setiap panggilan menambah stack frame sampai batas stack terlampaui.' }
+    ],
+    inheritance: [
+      { q: 'Kode berikut adalah inheritance mode protected. Variabel y di dalam class Y memiliki visibility …', code: String.raw`class X {
+    private:   int x;
+    protected: int y;
+    public:    int z;
+};
+class Y : protected X {
+};`, o: ['public', 'private', 'protected', 'random'], a: 2, w: 'Anggota protected tetap protected pada pewarisan protected.' },
+      { q: 'Variabel r dalam Class3 akan memiliki visibility …', code: String.raw`class Class1 {
+public:    int p;
+private:   int q;
+protected: int r;
+};
+class Class2 : private Class1 {};
+class Class3 : public Class2 {};`, o: ['None of these', 'Private', 'Public', 'Protected'], a: 0, w: 'Di Class2, r menjadi private. Class3 tidak dapat mengaksesnya sama sekali.' },
+      { q: 'Pernyataan yang benar tentang konstruktor dalam inheritance adalah …', o: ['konstruktor kelas turunan tidak perlu memanggil konstruktor kelas dasar', 'konstruktor kelas turunan dipanggil sebelum konstruktor kelas dasar', 'kelas turunan tidak dapat memiliki konstruktor sendiri', 'konstruktor kelas dasar dipanggil sebelum konstruktor kelas turunan'], a: 3, w: '' },
+      { q: 'Jika fungsi di kelas turunan bernama dan berparameter sama dengan fungsi di kelas dasar, maka …', o: ['keduanya dapat dipakai langsung dengan nama yang sama', 'terjadi kesalahan kompilasi', 'fungsi kelas dasar tetap diakses dengan super', 'fungsi di kelas turunan akan menyembunyikan fungsi di kelas dasar'], a: 3, w: 'C++ tidak memiliki kata kunci super. Fungsi dasar dipanggil dengan Dasar::fungsi().' },
+      { q: 'Kode manakah yang harus dimasukkan agar program mencetak 03?', code: String.raw`class Uno { public:
+    void foo() { cout << "0"; }
+    void bar() { cout << "1"; } };
+class Due : public Uno { public:
+    void foo() { cout << "2"; }
+    void bar() { cout << "3"; } };
+int main() {
+    Due d;
+    // sisipkan kode di sini
+    d.bar();
+}`, o: ['d.Uno::foo();', 'd->Uno::foo();', 'd.Due::foo();', 'd->Due::foo();'], a: 0, w: 'd adalah objek, jadi memakai titik. Uno::foo() mencetak 0, lalu bar() milik Due mencetak 3.' },
+      { q: 'Apa yang terjadi bila kode berikut dikompilasi dan dijalankan?', code: String.raw`class Class1 {
+    char a;
+protected:
+    char b;
+public:
+    char c;
+    Class1() { a='a'; b='b'; c='c'; }
+};
+class Class2 : public Class1 {
+    char d;
+public:
+    void set() { c = 'e'; d = 'd'; }
+};
+int main() {
+    Class2 a;
+    a.set();
+    cout << a.c << a.d;
+}`, o: ['Menampilkan: cd', 'Menampilkan: bd', 'Kompilasi gagal', 'Menampilkan: ed'], a: 2, w: 'd adalah anggota private Class2 (bawaan class), sehingga a.d tidak bisa diakses dari main.' }
+    ],
+    polimorfisme: [
+      { q: 'Luaran kode program berikut adalah …', code: String.raw`class Alpha { public: char out() { return 'A'; } };
+class Beta : public Alpha { public: virtual char out() { return 'B'; } };
+class Gamma : public Beta { public: char out() { return 'G'; } };
+int main() {
+    Alpha *a = new Alpha();
+    Alpha *b = new Beta();
+    Alpha *c = new Gamma();
+    cout << (a->out()) << (b->out()) << (c->out());
+}`, o: ['AAA', 'GGG', 'ABG', 'BBB'], a: 0, w: 'out() di Alpha tidak virtual, sehingga pointer bertipe Alpha* selalu memanggil Alpha::out().' },
+      { q: 'Output dari kode program berikut adalah …', code: String.raw`class X1 { public: virtual void foo() = 0; };
+class X2 : public X1 { public: virtual void foo() { cout << "X2"; } };
+class X3 : public X1 { public: virtual void foo() { cout << "X3"; } };
+int main() {
+    X1 *a = new X2(), *b = new X3();
+    b->foo();
+    a->foo();
+}`, o: ['X3X3', 'X2X3', 'X3X2', 'X2X2'], a: 2, w: 'b->foo() dipanggil dulu dan menunjuk objek X3, lalu a->foo() pada objek X2.' },
+      { q: 'Output kode berikut adalah …', code: String.raw`class SuperClass { public: virtual void out() { cout << "p"; } };
+class SubClass : public SuperClass { public: virtual void out() { cout << "b"; } };
+int main() {
+    SubClass sub;
+    SuperClass *sup;
+    sup = &sub;
+    sup->out();
+    sub.out();
+}`, o: ['bp', 'bb', 'pp', 'pb'], a: 1, w: 'Fungsi virtual: kedua pemanggilan memakai out() milik SubClass.' },
+      { q: 'Penentuan metode (fungsi) yang harus dipanggil dilakukan saat runtime disebut …', o: ['dynamic allocation', 'dynamic runtime', 'dynamic binding', 'dynamic compilation'], a: 2, w: '' },
+      { q: 'Output kode berikut adalah …', code: String.raw`class Uno { public: Uno() { cout << "X"; } };
+Uno foo(Uno d) {
+    Uno e = d;
+    return e;
+}
+int main() {
+    Uno u;
+    foo(u);
+}`, o: ['menampilkan X', 'menampilkan XX', 'menampilkan XXX', 'kompilasi error'], a: 0, w: 'Hanya ‹Uno u;› memanggil konstruktor Uno(). Penyalinan memakai copy constructor bawaan yang tidak mencetak apa pun.' },
+      { q: 'Kelas yang memiliki fungsi virtual murni (‹= 0›) …', o: ['dapat langsung dibuat objeknya', 'tidak dapat dibuat objeknya, hanya dipakai sebagai kelas dasar', 'tidak boleh memiliki turunan', 'tidak boleh memiliki konstruktor'], a: 1, w: 'Ini yang disebut kelas abstrak.' }
+    ],
+    pilar: [
+      { q: 'Dalam OOP, istilah polymorphism memiliki pengertian …', o: ['konsep bahwa satu class memiliki banyak objek', 'konsep bahwa variabel memiliki banyak tipe data', 'konsep bahwa data dapat diproses dengan berbagai cara', 'konsep bahwa suatu class dapat diturunkan menjadi banyak kelas turunan'], a: 2, w: 'Satu antarmuka dapat berperilaku berbeda tergantung objeknya. Dari pilihan yang ada, C paling dekat.' },
+      { q: 'Konsep OOP yang menggabungkan data dan fungsi dalam satu kesatuan objek adalah …', o: ['inheritance', 'polymorphism', 'encapsulation', 'abstraction'], a: 2, w: '' },
+      { q: 'Konsep OOP yang bertujuan menangani kompleksitas dengan menyembunyikan detail yang tidak perlu dari pengguna adalah …', o: ['inheritance', 'polymorphism', 'encapsulation', 'abstraction'], a: 3, w: '' },
+      { q: 'Pilar OOP yang menunjukkan objek satu kelas memperoleh properti objek kelas lain adalah …', o: ['inheritance', 'polymorphism', 'encapsulation', 'abstraction'], a: 0, w: '' },
+      { q: 'Kemampuan suatu fungsi melakukan tugas berbeda pada waktu berbeda disebut …', o: ['inheritance', 'polymorphism', 'encapsulation', 'abstraction'], a: 1, w: '' },
+      { q: 'Tiga konsep penting pada pemrograman berorientasi objek adalah …', o: ['Collection, Polymorphism, Inheritance', 'Modularity, Encapsulation, Inheritance', 'Encapsulation, Polymorphism, Inheritance', 'Collection, Reusability, Inheritance'], a: 2, w: '' },
+      { q: 'Dua konsep OOP yang saling cocok satu dengan lainnya adalah …', o: ['Inheritance dan Encapsulation', 'Encapsulation dan Polymorphism', 'Encapsulation dan Abstraction', 'Abstraction dan Polymorphism'], a: 2, w: '' },
+      { q: 'Fungsi UML berikut semuanya benar, KECUALI …', o: ['memodelkan program aplikasi', 'memvisualisasikan program aplikasi', 'mendokumentasikan program aplikasi', 'mengotomatisasikan pembuatan program aplikasi'], a: 3, w: 'UML adalah alat pemodelan, bukan pembuat program otomatis.' },
+      { q: 'Kapan ‹assert› paling tepat digunakan dibandingkan ‹exception› (‹try/throw/catch›)?', o: ['Untuk memeriksa asumsi/pra-kondisi internal programmer saat debug (hilang dengan -DNDEBUG)', 'Untuk menangani kesalahan input pengguna pada aplikasi produksi', 'Untuk menggantikan seluruh percabangan if-else', 'Saat file eksternal tidak ditemukan di disk'], a: 0, w: 'assert ditujukan untuk mendeteksi cacat logika/asumsi internal saat debug, sedangkan exception dipakai untuk kondisi runtime/lingkungan/input yang perlu ditangani.' }
+    ]
+  };
+
   window.UAS_CODE = C;
   window.UAS_DATA = [P2021, P2122, P2425, P2526];
 })();
