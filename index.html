@@ -7,6 +7,13 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<style>
+.isi{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.isi input{font:1rem var(--font-code);width:9em;max-width:100%;margin:0 .25em;padding:.2em .4em;border:1px solid var(--muted);border-radius:.3rem;background:var(--surface);color:var(--fg)}
+.isi.good input{border-color:var(--ok);background:var(--ok-soft)}
+.isi.bad input{border-color:var(--bad);background:var(--bad-soft)}
+.isi small{display:block}
+</style>
 </head>
 <body>
 <header class="top">
@@ -1527,6 +1534,14 @@ for (int i = 0; i < 4; i++)  s += a[i];  // pola yang benar (mulai lagi dari s =
   <div class="quiz" data-quiz="*" data-n="15"></div>
 </section>
 
+<section class="chapter" id="bab-isian" data-title="Isian Singkat" data-group="Latihan">
+  <h1>Isian Singkat</h1>
+  <p class="lead">Lengkapi bagian yang kosong, lalu tekan Periksa jawaban atau Enter. Untuk kode C++, huruf besar dan kecil dibedakan.</p>
+  <div id="isian"></div>
+  <p id="isiSkor" aria-live="polite"></p>
+  <p><button type="button" class="btn" id="isiCek">Periksa jawaban</button> <button type="button" class="btn ghost" id="isiUlang">Ulangi</button></p>
+</section>
+
 </main>
 </div>
 
@@ -2172,6 +2187,40 @@ int main() {
     uasSelect(UAS.data[UAS.data.length - 1].id);
   }
 
+  /* ---------- isian singkat ---------- */
+  var ISIAN = [["Dasar", "Linker error ditemukan pada tahap ___.", ["~link", "~linking"]], ["Dasar", "Bentuk flowchart untuk keputusan adalah belah ___.", ["~ketupat"]], ["Dasar", "Header untuk ‹cout› dan ‹cin› adalah ‹#include <___>›.", ["iostream"]], ["Dasar", "Nilai ‹9 / 4› pada C++ adalah ___.", ["2"]], ["Dasar", "‹do { ... } ___ (i < 5);›", ["while"]], ["Dasar", "Kondisi yang menghentikan rekursi disebut ___ case.", ["~base"]], ["Array dan string", "Indeks terakhir ‹int a[8];› adalah ___.", ["7"]], ["Array dan string", "Menambah elemen di akhir vector: ‹v.___(10);›", ["push_back"]], ["Array dan string", "C-string diakhiri karakter ___.", ["\\0", "'\\0'", "~null"]], ["Array dan string", "Membaca satu baris beserta spasi: ‹___(cin, nama);›", ["getline"]], ["Array dan string", "‹string(\"Progdas\").substr(0, 4)› menghasilkan ___.", ["Prog", "\"Prog\""]], ["Struct dan pointer", "Anggota struct lewat pointer diakses dengan ‹p___age›.", ["->"]], ["Struct dan pointer", "Mengambil alamat x: ‹int *p = ___x;›", ["&"]], ["Struct dan pointer", "Melepas array dari ‹new int[n]›: ‹___ data;›", ["delete[]", "delete []"]], ["Struct dan pointer", "Setelah delete, isi pointer dengan ___.", ["nullptr"]], ["Struct dan pointer", "Memori yang tidak pernah dilepas disebut memory ___.", ["~leak"]], ["Sorting", "Sorting yang menukar elemen bersebelahan disebut ___ sort.", ["~bubble"]], ["OOP", "Anggota class tanpa access specifier bersifat ___.", ["~private"]], ["OOP", "Pointer ke objek pemanggil bernama ___.", ["this"]], ["OOP", "Fungsi non-member yang boleh mengakses private dideklarasikan sebagai ___.", ["friend"]], ["OOP", "Overload penjumlahan: ‹Vektor2D ___+(const Vektor2D& o) const;›", ["operator"]], ["OOP", "Dynamic binding memerlukan fungsi ___ di kelas dasar.", ["virtual"]], ["OOP", "Virtual murni: ‹virtual void foo() = ___;›", ["0"]], ["Verifikasi", "Header untuk ‹assert› adalah ‹<___>›.", ["cassert", "assert.h"]], ["Verifikasi", "Exception dilempar dengan ‹___› dan ditangkap dengan ‹catch›.", ["throw"]], ["Verifikasi", "Batas loop yang meleset satu langkah disebut off-by-___.", ["~one", "1"]]];
+  function buildIsian() {
+    var host = $('#isian'), grp = '';
+    function render() {
+      grp = '';
+      host.innerHTML = ISIAN.map(function (it, i) {
+        var head = it[0] !== grp ? '<h2>' + (grp = it[0]) + '</h2>' : '';
+        var box = '<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jawaban soal ' + (i + 1) + '">';
+        return head + '<div class="isi">' + (i + 1) + '. ' + inline(it[1]).replace('___', box) + '<small></small></div>';
+      }).join('');
+      $('#isiSkor').textContent = '';
+    }
+    var norm = function (t) { return t.replace(/\s+/g, ''); };
+    function check() {
+      var ok = 0;
+      $$('.isi', host).forEach(function (row, i) {
+        var v = norm($('input', row).value);
+        var good = ISIAN[i][2].some(function (a) {
+          return a.charAt(0) === '~' ? v.toLowerCase() === norm(a.slice(1)).toLowerCase() : v === norm(a);
+        });
+        if (good) ok++;
+        row.className = 'isi ' + (good ? 'good' : 'bad');
+        $('small', row).textContent = good ? 'Benar.' : 'Belum tepat. Jawaban: ' + ISIAN[i][2][0].replace(/^~/, '');
+      });
+      $('#isiSkor').textContent = 'Skor ' + ok + ' / ' + ISIAN.length;
+      var s = store.get(); s.isian = { s: ok, t: ISIAN.length }; store.set(s); paintProgress();
+    }
+    $('#isiCek').addEventListener('click', check);
+    $('#isiUlang').addEventListener('click', function () { render(); window.scrollTo(0, 0); });
+    host.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+    render();
+  }
+
   function init() {
     var nEx = buildExamples();
     drawFlows();
@@ -2179,8 +2228,9 @@ int main() {
     buildNav();
     $$('.quiz').forEach(buildQuiz);
     buildUas();
+    buildIsian();
     $('#statEx').textContent = nEx;
-    $('#statQ').textContent = pool().length;
+    $('#statQ').textContent = pool().length + ISIAN.length;
     paintProgress();
 
     $('#menuBtn').addEventListener('click', function () { $('#side').classList.contains('open') ? closeDrawer() : openDrawer(); });
