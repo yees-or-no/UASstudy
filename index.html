@@ -679,6 +679,22 @@ int main() {
 size=6, cap=8, elem3=80
   </script>
 
+  <h2>Perkalian matriks-vektor (Pertemuan 9)</h2>
+<script type="text/x-cpp" data-title="matvec.cpp">
+#include <iostream>
+using namespace std;
+int main() {
+    int m[3][3] = {{1,2,3}, {4,5,6}, {7,8,9}};
+    int v[3] = {1, 0, 2}, r[3] = {0, 0, 0};
+    for (int b = 0; b < 3; b++)
+        for (int k = 0; k < 3; k++) r[b] += m[b][k] * v[k];
+    for (int x : r) cout << x << " ";
+}
+</script>
+<script type="text/x-out">
+7 16 25
+</script>
+
   <h2>Kuis</h2>
   <div class="quiz" data-quiz="array"></div>
 </section>
@@ -780,6 +796,11 @@ Siti Nurhaliza
 Jumlah huruf vokal: 6
   </script>
 
+  <h2>Teks di sistem teknik (Pertemuan 10)</h2>
+<ul><li>Log firmware (timestamp + pesan), protokol NMEA GPS dan Modbus ASCII, file konfigurasi, dan perintah serial console semuanya berupa baris teks.</li><li>Anggap input tidak bisa dipercaya: cek <code>if (cin &gt;&gt; x)</code> dan tangani exception dari <code>stoi</code>/<code>stof</code>.</li><li>Pada C-string, <code>==</code> membandingkan alamat, bukan isi. Pakai <code>strcmp</code>.</li></ul>
+<h2>Tugas mandiri: data logger parser</h2>
+<p>Parsing <code>220.5, 221.2, 219.8, 220.1, 223.4</code> ke <code>vector</code>, lalu cetak rata-rata, maks, min, dan jumlah sampel dengan <code>fixed</code> dan <code>setprecision(2)</code>.</p>
+
   <h2>Kuis</h2>
   <div class="quiz" data-quiz="string"></div>
 </section>
@@ -839,6 +860,32 @@ employees[3].salary = 50000;    // nama array, [indeks], titik, anggota
     <tr><td>Pemakaian umum</td><td>Wadah data pasif / POD tanpa proteksi rumit</td><td>Objek berenkapsulasi dengan invarian &amp; perilaku</td></tr>
   </table>
 
+  <h2>Method di dalam struct (Pertemuan 13)</h2>
+<script type="text/x-cpp" data-title="struct_sensor.cpp">
+#include <iostream>
+#include <string>
+using namespace std;
+struct Sensor {
+    string nama;
+    float nilai[4];
+    int n;
+    float avg() const {
+        float s = 0;
+        for (int i = 0; i < n; i++) s += nilai[i];
+        return s / n;
+    }
+};
+int main() {
+    Sensor a{"hr-01", {72, 75, 68, 80}, 4};
+    Sensor b = a;          // salinan utuh
+    b.nilai[0] = 100;
+    cout << a.avg() << " " << b.avg() << endl;
+}
+</script>
+<script type="text/x-out">
+73.75 80.75
+</script>
+
   <h2>Kuis</h2>
   <div class="quiz" data-quiz="struct"></div>
 </section>
@@ -888,6 +935,34 @@ unique_ptr[0] = 42
     <li><b>RAII (Resource Acquisition Is Initialization)</b>: resource diperoleh saat konstruksi dan dilepas otomatis di destruktor saat keluar scope (contoh: <code>std::vector</code>, <code>std::string</code>, <code>std::unique_ptr&lt;T&gt;</code>).</li>
     <li><b>Disiplin aman</b>: inisialisasi pointer dengan <code>nullptr</code>, set kembali ke <code>nullptr</code> setelah <code>delete</code>, cek pointer sebelum dereferensi, pasang <code>new[]</code> dengan <code>delete[]</code>, dan uji dengan banyak iterasi loop.</li>
   </ul>
+
+  <h2>Pointer di dunia engineering (Pertemuan 11)</h2>
+<ul><li>Register periferal (GPIO, UART) diakses lewat alamat tetap.</li><li>DMA menulis langsung ke buffer, dan <i>zero-copy</i> mengolah data besar tanpa menyalin.</li><li>Antrean paket memakai linked list: node yang saling terhubung.</li></ul>
+<script type="text/x-cpp" data-title="telusur.cpp">
+#include <iostream>
+using namespace std;
+int main() {
+    float hr[5] = {72, 75, 68, 80, 73};
+    float *maks = hr;                    // sama dengan &hr[0]
+    for (float *p = hr; p < hr + 5; p++)  // berhenti di hr + n
+        if (*p > *maks) maks = p;
+    cout << "Maks " << *maks << " di indeks " << maks - hr << endl;
+}
+</script>
+<script type="text/x-out">
+Maks 80 di indeks 3
+</script>
+<ul><li>Pilih <b>pointer</b> bila target bisa berganti, boleh null, atau perlu aritmetika alamat.</li><li>Pilih <b>reference</b> untuk alias permanen, dan <code>const T&amp;</code> untuk membaca objek besar.</li></ul>
+<h2>Mengapa firmware crash (Pertemuan 12)</h2>
+<p>Kebocoran kecil menumpuk. Bocor 100 byte per menit menghabiskan RAM 64 KB dalam sekitar 11 jam. Blok 4 KB per menit berarti sekitar 5,6 MB per hari. Di sistem realtime, alokasi di loop kontrol juga bisa membuat <i>deadline miss</i>.</p>
+<script type="text/x-cpp" data-title="dangling_stack.cpp" data-frag="1">
+int* buatDiStack() {
+    int x = 42;
+    return &x;   // BAHAYA: x mati saat fungsi selesai
+}
+</script>
+<h2>Tugas mandiri: statistik sensor</h2>
+<p>Buat <code>hitungStat</code> yang menerima <code>const float*</code> dan <code>n</code>, lalu mengembalikan avg, max, min lewat parameter pointer. Buat versi kedua dengan const reference, dan tulis 3 kalimat: kapan pointer lebih tepat daripada reference? Target untuk 8 sampel EKG: Mean 73.75, Max 80.00, Min 68.00.</p>
 
   <h2>Kuis</h2>
   <div class="quiz" data-quiz="pointer"></div>
@@ -996,6 +1071,9 @@ V=225.5 pelanggaran=2
     <li><b>static</b>: satu salinan untuk seluruh objek class (didefinisikan di luar class, mis. <code>int Counter::jumlah = 0;</code>).</li>
   </ul>
 
+  <h2>Tugas mandiri: sensor tegangan (Pertemuan 13)</h2>
+<p>Buat class <code>SensorTegangan</code> dengan atribut private <code>id</code>, <code>tegangan</code>, <code>hitungPelanggaran</code>, setter dengan rentang aman 180–250 V, dan getter <code>const</code>. Uji 225.5, 380.0, dan -10.0 (pelanggaran = 2). Jelaskan mengapa validasi lebih andal di setter daripada di <code>main()</code>.</p>
+
   <h2>Kuis</h2>
   <div class="quiz" data-quiz="class"></div>
 </section>
@@ -1014,25 +1092,25 @@ private:
     float x, y;
 public:
     Vektor2D(float x = 0.0f, float y = 0.0f) : x(x), y(y) {}
-    Vektor2D operator+(const Vektor2D&amp; o) const { return Vektor2D(x + o.x, y + o.y); }
+    Vektor2D operator+(const Vektor2D& o) const { return Vektor2D(x + o.x, y + o.y); }
     Vektor2D operator*(float s) const { return Vektor2D(x * s, y * s); }
-    bool operator==(const Vektor2D&amp; o) const {
+    bool operator==(const Vektor2D& o) const {
         return fabs(x - o.x) < 1e-5f && fabs(y - o.y) < 1e-5f;
     }
-    bool operator!=(const Vektor2D&amp; o) const { return !(*this == o); }
-    friend Vektor2D operator*(float s, const Vektor2D&amp; v);
-    friend ostream&amp; operator&lt;&lt;(ostream&amp; os, const Vektor2D&amp; v);
+    bool operator!=(const Vektor2D& o) const { return !(*this == o); }
+    friend Vektor2D operator*(float s, const Vektor2D& v);
+    friend ostream& operator<<(ostream& os, const Vektor2D& v);
 };
 
-Vektor2D operator*(float s, const Vektor2D&amp; v) { return Vektor2D(v.x * s, v.y * s); }
-ostream&amp; operator&lt;&lt;(ostream&amp; os, const Vektor2D&amp; v) {
-    os &lt;&lt; "(" &lt;&lt; v.x &lt;&lt; ", " &lt;&lt; v.y &lt;&lt; ")";
+Vektor2D operator*(float s, const Vektor2D& v) { return Vektor2D(v.x * s, v.y * s); }
+ostream& operator<<(ostream& os, const Vektor2D& v) {
+    os << "(" << v.x << ", " << v.y << ")";
     return os;
 }
 
 int main() {
     Vektor2D a(1, 2), b(3, 4);
-    cout &lt;&lt; (a + b) &lt;&lt; " | " &lt;&lt; (2.0f * a) &lt;&lt; " | " &lt;&lt; (a != b) &lt;&lt; endl;
+    cout << (a + b) << " | " << (2.0f * a) << " | " << (a != b) << endl;
     return 0;
 }
   </script>
@@ -1064,6 +1142,26 @@ int main() {
 5! = 120
   </script>
   <p>Gunakan rekursi untuk struktur hierarkis/pohon/graf, <i>divide &amp; conquer</i>, atau definisi rekursif; hindari rekursi bercabang naif (seperti <code>fib(n)</code> eksponensial) untuk masalah iteratif sederhana atau sistem embedded dengan stack terbatas.</p>
+
+  <h2>Rekursi vs iterasi: Fibonacci (Pertemuan 14)</h2>
+<script type="text/x-cpp" data-title="fibonacci.cpp">
+#include <iostream>
+using namespace std;
+int fib(int n) {             // O(2^n): submasalah dihitung berulang
+    if (n <= 1) return n;
+    return fib(n - 1) + fib(n - 2);
+}
+int fibLoop(int n) {         // waktu O(n), memori O(1)
+    int a = 0, b = 1;
+    for (int i = 0; i < n; i++) { int t = a + b; a = b; b = t; }
+    return a;
+}
+int main() { cout << fib(10) << " " << fibLoop(10) << endl; }
+</script>
+<script type="text/x-out">
+55 55
+</script>
+<p>Input objek memakai pola <code>istream&amp; operator&gt;&gt;(istream&amp; is, Vektor2D&amp; v)</code>. Parameter objeknya non-const karena isinya diubah.</p>
 
   <h2>Kuis</h2>
   <div class="quiz" data-quiz="operator"></div>
@@ -1375,19 +1473,19 @@ double bagi(double a, double b) {
 }
 
 double rerataAman(const int a[], int n) {
-    assert(a != nullptr &amp;&amp; n &gt; 0);
+    assert(a != nullptr && n > 0);
     double s = 0.0;
-    for (int i = 0; i &lt; n; i++) s += a[i];
+    for (int i = 0; i < n; i++) s += a[i];
     return s / n;
 }
 
 int main() {
     int d[3] = {10, 20, 30};
-    cout &lt;&lt; "Rerata = " &lt;&lt; rerataAman(d, 3) &lt;&lt; endl;
+    cout << "Rerata = " << rerataAman(d, 3) << endl;
     try {
-        cout &lt;&lt; bagi(10.0, 0.0) &lt;&lt; endl;
-    } catch (const runtime_error&amp; e) {
-        cout &lt;&lt; "Tertangkap: " &lt;&lt; e.what() &lt;&lt; endl;
+        cout << bagi(10.0, 0.0) << endl;
+    } catch (const runtime_error& e) {
+        cout << "Tertangkap: " << e.what() << endl;
     }
     return 0;
 }
@@ -1399,6 +1497,16 @@ Tertangkap: Pembagian dengan nol!
 
   <h2>UML</h2>
   <p>UML (Unified Modeling Language) dipakai untuk <b>memodelkan, memvisualisasikan, dan mendokumentasikan</b> program aplikasi. UML tidak mengotomatisasi pembuatan program secara penuh.</p>
+
+  <h2>Off-by-one (Pertemuan 15)</h2>
+<script type="text/x-cpp" data-title="off_by_one.cpp" data-frag="1">
+int a[4] = {10, 20, 30, 40}, s = 0;
+for (int i = 1; i <= 4; i++) s += a[i];  // SALAH: a[0] terlewat, a[4] di luar array
+for (int i = 0; i < 4; i++)  s += a[i];  // pola yang benar (mulai lagi dari s = 0)
+</script>
+<table><tr><th></th><th>assert</th><th>Exception</th></tr><tr><td>Untuk</td><td>Cacat programmer yang mestinya mustahil</td><td>File hilang, jaringan putus, input salah</td></tr><tr><td>Di build rilis</td><td>Hilang dengan <code>-DNDEBUG</code></td><td>Tetap aktif</td></tr></table>
+<h2>Checklist sebelum mengumpulkan UAS</h2>
+<ul><li>Variabel lokal sudah diinisialisasi, dan setiap <code>new</code> punya <code>delete</code>.</li><li>Indeks ada di 0 sampai n−1, dan pembagian nol sudah dijaga.</li><li>Atribut class private, setter memvalidasi, objek besar lewat <code>const&amp;</code>.</li><li>Rekursi punya base case, dan kasus n = 0 serta n = 1 sudah diuji.</li></ul>
 
   <h2>Kuis</h2>
   <div class="quiz" data-quiz="pilar"></div>
