@@ -217,12 +217,16 @@ img{max-width:100%}
 .subj{margin-left:auto;display:flex;gap:.25rem}
 .subj a{padding:.3rem .6rem;border-radius:.4rem;text-decoration:none;color:var(--fg);font-size:.875rem}
 .subj a[aria-current]{background:var(--accent);color:var(--accent-ink)}
-body:not([data-s="f"]) .side a[href^="#fs-"],body:not([data-s="f"]) #homeGrid a[href^="#fs-"],body[data-s="f"] .side a:not([href^="#fs-"]){display:none}
-body:not([data-s="f"]) .ng:not(:has(a:not([href^="#fs-"]))),body[data-s="f"] .ng:not(:has(a[href^="#fs-"])){display:none}
-.fig{margin:1rem 0;max-width:30rem}.fig svg{width:100%;height:auto}
-.fig path{fill:none;stroke:var(--fg);stroke-width:1.5}.fig .r{stroke:var(--accent);stroke-width:2}.fig .f{fill:var(--accent-soft)}
-.fig circle{fill:var(--accent)}.fig circle.f{stroke:var(--accent)}.fig text{fill:var(--fg);font:12px var(--font-text)}
-.fig figcaption{font-size:.85rem;color:var(--muted)}
+body[data-s="p"] .side a[href^="#fs-"],body:not([data-s="f"]) #homeGrid a[href^="#fs-"],body[data-s="f"] .side a:not([href^="#fs-"]):not([href="#beranda"]){display:none}
+body[data-s="p"] .ng:not(:has(a:not([href^="#fs-"]))),body[data-s="f"] .ng:not(:has(a[href^="#fs-"],a[href="#beranda"])){display:none}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
 .fi input{font:inherit;width:8rem;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:.4rem;padding:.25rem .5rem}
 @media (max-width:34rem){.brand-t,.brand-s{display:none}}
+.brand-mark{white-space:nowrap}
+body[data-s="h"] .side,body[data-s="h"] .menu{display:none}
+body[data-s="h"] .shell{display:block;max-width:56rem}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.hub a{display:grid;gap:.5rem;padding:1.25rem;border:1px solid var(--line);border-radius:.75rem;background:var(--surface);color:var(--fg);text-decoration:none}
+.hub a:hover{border-color:var(--accent)}.hub strong{font:600 1.25rem var(--font-head)}.hub small{color:var(--accent)}
+.viz{max-width:36rem;margin:1rem 0}.viz canvas{width:100%;display:block;border:1px solid var(--line);border-radius:.5rem;background:var(--surface);touch-action:none}
+.viz p{font-size:.85rem;color:var(--muted);margin:.25rem 0}.viz input{vertical-align:middle}
