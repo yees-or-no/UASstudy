@@ -6,6 +6,7 @@
 <title>Belajar Progdas C++</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="style.css">
 <style>
 .prog pre input{font:inherit;margin:0 .15em;padding:0 .3em;border:1px dashed var(--tk-k);border-radius:.25rem;background:var(--code-bar);color:var(--code-fg)}
@@ -26,7 +27,8 @@
     <button class="icon-btn menu" id="menuBtn" type="button" aria-label="Buka daftar bab" aria-expanded="false" aria-controls="side">
       <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-    <a class="brand" href="#beranda"><span class="brand-mark">C++</span><span class="brand-t">Belajar Progdas</span><span class="brand-s">dari soal UTS dan UAS</span></a>
+    <a class="brand" href="#beranda"><span class="brand-mark">C++</span><span class="brand-t">Belajar UAS</span></a>
+    <nav class="subj" aria-label="Mata kuliah"><a href="#beranda">Progdas</a><a href="#fs-beranda">Fisika</a></nav>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
     </button>
@@ -1559,6 +1561,9 @@ for (int i = 0; i < 4; i++)  s += a[i];  // pola yang benar (mulai lagi dari s =
 </div>
 
 <script src="uas.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="fisika.js"></script>
 <script>
 (function () {
   'use strict';
@@ -1994,9 +1999,9 @@ int main() {
     chapters = secs.map(function (s) { return { id: s.id, title: s.getAttribute('data-title'), group: s.getAttribute('data-group'), el: s, num: 0 }; });
     chapters.forEach(function (c) {
       if (c.id === 'beranda') return;
-      if (c.group !== 'Latihan' && c.group !== 'Ujian') c.num = ++n;
+      if (c.group !== 'Latihan' && c.group !== 'Ujian') c.num = c.id.indexOf('fs-') === 0 ? 0 : ++n;
       var eb = document.createElement('p'); eb.className = 'eyebrow';
-      eb.textContent = (c.group === 'Latihan' || c.group === 'Ujian') ? c.group : c.group + ' · Bab ' + c.num;
+      eb.textContent = !c.num ? c.group : c.group + ' · Bab ' + c.num;
       c.el.insertBefore(eb, c.el.firstChild);
     });
     html += '<div class="ng"><a href="#beranda" data-id="beranda"><span class="num">⌂</span><span>Beranda</span></a></div>';
@@ -2009,7 +2014,8 @@ int main() {
     /* pager */
     chapters.forEach(function (c, i) {
       if (c.id === 'beranda') return;
-      var p = chapters[i - 1], x = chapters[i + 1], d = document.createElement('div'); d.className = 'pager';
+      var same = function (o) { return o && (o.id.indexOf('fs-') === 0) === (c.id.indexOf('fs-') === 0) ? o : null; };
+      var p = same(chapters[i - 1]), x = same(chapters[i + 1]), d = document.createElement('div'); d.className = 'pager';
       if (p) d.innerHTML += '<a href="#' + p.id + '"><small>← Sebelumnya</small>' + esc(p.title) + '</a>';
       if (x) d.innerHTML += '<a class="nx" href="#' + x.id + '"><small>Berikutnya →</small>' + esc(x.title) + '</a>';
       c.el.appendChild(d);
