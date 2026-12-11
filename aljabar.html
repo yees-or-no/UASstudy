@@ -70,7 +70,7 @@
 
 <section id="cs"><h2>Cheat Sheet Rumus (Lecture 8–14)</h2><div class="card mx">
 <h3>Ruang & solusi</h3>$C(A)=\{Ax\}$; $Ax=b$ solvable $\iff b\in C(A)$; $x=x_p+x_n$; jumlah free variables $=n-r$.
-<h3>Jenis matriks</h3>$r=m=n$: tepat 1 solusi. $r=n<m$: 0/1 solusi. $r=m<n$: $\infty$ solusi. $r<m,r<n$: 0/$\infty$.
+<h3>Jenis matriks</h3>$r=m=n$: tepat 1 solusi. $r=n&lt;m$: 0/1 solusi. $r=m&lt;n$: $\infty$ solusi. $r&lt;m,r&lt;n$: 0/$\infty$.
 <h3>4 subspace</h3>$\dim C(A^T)=\dim C(A)=r$, $\dim N(A)=n-r$, $\dim N(A^T)=m-r$; $C(A^T)\perp N(A)$ di $\mathbb R^n$, $C(A)\perp N(A^T)$ di $\mathbb R^m$.
 <h3>Proyeksi</h3>Garis: $\hat x=\dfrac{a^Tb}{a^Ta}$, $p=\hat xa$, $P=\dfrac{aa^T}{a^Ta}$ (rank 1).<br>Subspace: $\hat x=(A^TA)^{-1}A^Tb$, $p=A\hat x$, $P=A(A^TA)^{-1}A^T$, $P^2=P=P^T$, $e=b-p$, $A^Te=0$.
 <h3>Least squares</h3>$A^TA\hat x=A^Tb$, SSE $=\|b-A\hat x\|^2$. Baris $A$: $[1\ x_i]$ (linear) atau $[1\ x_i\ x_i^2]$ (kuadratik).
@@ -153,7 +153,7 @@ cL.c.onpointermove=e=>{if(drag>=0){pts[drag]=W2(e);draw()}};cL.c.onpointerup=()=
 (function(){var secs=[].slice.call(document.querySelectorAll('main>section')),nav=document.getElementById('navList'),side=document.getElementById('side'),sc=document.getElementById('scrim'),bt=document.getElementById('menuBtn'),first=true;
 function close(){side.classList.remove('open');sc.hidden=true;bt.setAttribute('aria-expanded','false')}
 bt.onclick=function(){var o=side.classList.toggle('open');sc.hidden=!o;bt.setAttribute('aria-expanded',o)};sc.onclick=close;
-function route(){var el=document.getElementById(location.hash.slice(1)),tg=secs.indexOf(el)>-1?el:secs[0];secs.forEach(function(x){x.classList.toggle('on',x===tg)});
+function route(){var el=document.getElementById(location.hash.slice(1)),tg=secs.indexOf(el)>-1?el:secs[0];secs.forEach(function(x){x.classList.toggle('on',x===tg);x.hidden=x!==tg});
  nav.querySelectorAll('a').forEach(function(a){if(a.dataset.id===tg.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});close();if(!first)scrollTo(0,0);first=false}
 document.getElementById('navSearch').oninput=function(e){var q=e.target.value.toLowerCase();nav.querySelectorAll('a').forEach(function(a){a.hidden=q&&a.textContent.toLowerCase().indexOf(q)<0})};
 addEventListener('hashchange',route);route()})();
@@ -169,8 +169,8 @@ const QZ=[["$A$ berukuran $3\\times5$, rank 2. $\\dim N(A)=$?",["2","3","1"],1,"
 ["Rank matriks $P=\\dfrac{aa^T}{a^Ta}$ adalah",["1","2","n"],0,"Semua kolomnya kelipatan $a$, jadi rank 1."],
 ["Jika $Q$ orthonormal persegi, $Q^{-1}=$?",["$Q$","$Q^T$","$-Q$"],1,"$Q^TQ=I$ sehingga $Q^{-1}=Q^T$."]];
 const KO={delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],output:'mathml',throwOnError:false};let sc0=0,done=new Set();
-$('qz').innerHTML=QZ.map((q,i)=>`<div class=card><b>${i+1}.</b> ${q[0]}<div class=opts>${q[1].map((o,j)=>`<button class=btn onclick="ans(${i},${j},this)">${o}</button>`).join('')}</div><div id=qe${i}></div></div>`).join('');
-function ans(i,j,b){const q=QZ[i],ok=j==q[2];b.classList.add(ok?'okb':'nob');if(!done.has(i)){done.add(i);ok&&sc0++}$('score').textContent=`Skor: ${sc0} / ${done.size} dijawab (dari ${QZ.length})`;$('qe'+i).innerHTML=sp(ok?[1,'Benar! ']:[0,'Belum tepat. '])+q[3];window.renderMathInElement&&renderMathInElement($('qe'+i),KO)}
+$('qz').innerHTML=QZ.map((q,i)=>`<div class="q" id="q${i}"><p class="q-t"><span>${i+1}.</span><span>${q[0]}</span></p><div class="q-o">${q[1].map((o,j)=>`<button type="button" class="opt" onclick="ans(${i},${j},this)"><span class="k">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}</div><div id="qe${i}"></div></div>`).join('');
+function ans(i,j,b){const q=QZ[i],ok=j==q[2],o=document.querySelectorAll('#q'+i+' .opt');if(done.has(i))return;done.add(i);ok&&sc0++;o.forEach((x,k)=>{x.disabled=true;if(k==q[2])x.classList.add('ok')});if(!ok)b.classList.add('no');$('score').textContent=`Skor: ${sc0} / ${done.size} dijawab (dari ${QZ.length})`;$('qe'+i).innerHTML=`<p class="q-w ${ok?'good':'bad'}"><strong>${ok?'Benar.':'Belum tepat.'}</strong> ${q[3]}</p>`;window.renderMathInElement&&renderMathInElement($('qe'+i),KO)}
 window.renderMathInElement&&renderMathInElement(document.body,KO);draw();
 </script><script>
 (function(){var r=document.documentElement;try{var t=localStorage.getItem('pd-tema');if(t)r.setAttribute('data-theme',t)}catch(e){}
