@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Teknik Digital · Belajar UAS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Ringkasan Teknik Digital sekuensial untuk UAS: latch, flip-flop, counter, register, RAM, dan FSM Mealy/Moore dengan mind map interaktif dan gambar rangkaian.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="digital">
+<header class="top">
+  <div class="top-in gutter">
+    <button class="icon-btn menu" id="menuBtn" type="button" aria-label="Buka daftar bab" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html"><span class="brand-mark">UAS</span><span class="brand-t">Belajar UAS</span></a>
+    <nav class="subj" aria-label="Mata kuliah"><a href="index.html">Beranda</a><a href="progdas.html" >Progdas</a><a href="fisika.html">Fisika</a><a href="aljabar.html">Aljabar</a><a href="teknik-digital.html" aria-current="true">Digital</a></nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell gutter">
+<nav class="side" id="side" aria-label="Daftar bab">
+  <input type="search" id="navSearch" placeholder="Cari bab" aria-label="Cari bab">
+  <div id="navList"><div class="ng"><p class="nav-g">Teknik Digital</p><a href="#peta" data-id="peta"><span class="num">⌂</span><span>Peta materi</span></a><a href="#ff" data-id="ff"><span class="num">01</span><span>Latch & Flip-flop</span></a><a href="#cnt" data-id="cnt"><span class="num">02</span><span>Counter</span></a><a href="#reg" data-id="reg"><span class="num">03</span><span>Register</span></a><a href="#ram" data-id="ram"><span class="num">04</span><span>RAM</span></a><a href="#fsm" data-id="fsm"><span class="num">05</span><span>FSM</span></a></div></div>
+</nav>
+<main>
+
+<section id="peta" style="--h:230">
+<h1>Teknik Digital – Ringkasan Sekuensial</h1>
+<p class="lead">Klik node di mind map untuk buka/tutup cabang. Urutan belajar mengikuti ketergantungan materi: Latch → FF → Counter/Register → RAM → FSM.</p>
+<span class="tag">Peta materi</span>
+<div class="card">
+<div class="flow"><span>Latch (SR, D)</span><i>→</i><span>Flip-flop (SR, D, JK, T)</span><i>→</i><span>Counter</span><i>→</i><span>Register &amp; Shift Reg.</span><i>→</i><span>RAM</span></div>
+<div class="flow"><span>Flip-flop</span><i>+</i><span>Logika kombinasional</span><i>=</i><span>FSM (Mealy / Moore)</span><i>→</i><span>Desain: diagram → tabel → persamaan → rangkaian</span></div>
+</div>
+</section>
+
+<section id="ff" style="--h:200">
+<span class="tag">1 · Kuliah 09</span><h2>Latch &amp; Flip-flop</h2>
+<p class="lead">Elemen memori: mengingat 1 bit sampai diperintah berubah.</p>
+<div class="tr" id="t-ff"></div>
+<div class="card"><h3>Tabel karakteristik &amp; eksitasi</h3>
+<table><tr><th>FF</th><th>Persamaan Q⁺</th><th>Perilaku</th><th>Eksitasi (Q→Q⁺)</th></tr>
+<tr><td>SR</td><td><code>S + R′Q</code></td><td>00 tetap · 01 reset · 10 set · 11 invalid</td><td>–</td></tr>
+<tr><td>D</td><td><code>D</code></td><td>Q mengikuti D</td><td>D = Q⁺</td></tr>
+<tr><td>JK</td><td><code>JQ′ + K′Q</code></td><td>00 tetap · 01 reset · 10 set · 11 toggle</td><td>0→0: 0X · 0→1: 1X · 1→0: X1 · 1→1: X0</td></tr>
+<tr><td>T</td><td><code>T⊕Q</code></td><td>T=0 tetap · T=1 toggle</td><td>T = Q⊕Q⁺</td></tr></table>
+<div class="tip">Aplikasi: D-FF → transfer data paralel · T-FF/JK(J=K=1) → pembagi frekuensi ÷2, ÷4 → dasar <b>counter</b>.</div></div>
+</section>
+
+<section id="cnt" style="--h:25">
+<span class="tag">2 · Kuliah 12–13</span><h2>Counter</h2>
+<p class="lead">Rangkaian yang berputar melewati sejumlah state tertentu.</p>
+<div class="tr" id="t-cnt"></div>
+<div class="grid">
+<div class="card"><h3>Persamaan T-FF (sinkron)</h3>
+<p><code>T<sub>n</sub> = X<sub>n-1</sub>·…·X<sub>1</sub>·X<sub>0</sub></code> (bit ke-n flip jika semua bit di bawahnya 1)</p>
+<p>4-bit: <code>T0=1</code> <code>T1=A0</code> <code>T2=A1A0</code> <code>T3=A2A1A0</code></p>
+<p>BCD: <code>T1=Q3′Q0</code> <code>T2=Q1Q0</code> <code>T3=Q2Q1Q0+Q3Q0</code></p>
+<p>Up/Down: <code>T1=Q0·Up+Q0′·Up′</code></p></div>
+<div class="card"><h3>Gray 3-bit (JK)</h3>
+<p><code>JQ2=Q1Q0′</code> <code>KQ2=Q1′Q0′</code></p><p><code>JQ1=Q2′Q0</code> <code>KQ1=Q2Q0</code></p><p><code>JQ0=(Q2⊕Q1)′</code> <code>KQ0=Q2⊕Q1</code></p></div>
+<div class="card"><h3>Parallel load</h3>
+<table><tr><th>Clear</th><th>Load</th><th>Count</th><th>Fungsi</th></tr><tr><td>0</td><td>X</td><td>X</td><td>Clear 0</td></tr><tr><td>1</td><td>1</td><td>X</td><td>Load input</td></tr><tr><td>1</td><td>0</td><td>1</td><td>Next state</td></tr><tr><td>1</td><td>0</td><td>0</td><td>Tetap</td></tr></table></div>
+</div>
+<div class="card"><h3>4 cara membuat MOD-6 dengan parallel load</h3>
+<div class="flow"><span>(a) Load 0000 → state 0–5</span><span>(b) Clear → state 0–5</span><span>(c) Load 1010 saat carry-out → 10–15</span><span>(d) Load 0011 → 3–8</span></div></div>
+<div class="card"><h3>Simulator counter</h3>
+<select id="cs"><option value="up">Biner naik 3-bit</option><option value="down">Biner turun 3-bit</option><option value="bcd">BCD / decade</option><option value="gray">Gray 3-bit</option><option value="ring">Ring 4-bit</option><option value="john">Johnson 4-bit</option></select>
+<button class="go" id="cb">CLK ↑</button> <button id="cr">Reset</button>
+<div class="lamps" id="cl"></div><div class="chips" id="cd"></div><div id="cm" class="lead"></div></div>
+</section>
+
+<section id="reg" style="--h:150">
+<span class="tag">3 · Kuliah 13</span><h2>Register &amp; Shift Register</h2>
+<p class="lead">Kumpulan FF untuk menyimpan, memuat, dan menggeser data.</p>
+<div class="tr" id="t-reg"></div>
+<div class="grid">
+<div class="card"><h3>Johnson 4-bit (MOD-8)</h3>
+<table><tr><th>CLK</th><th>ABCD</th><th>Decode</th></tr><tr><td>0</td><td>0000</td><td>A′D′</td></tr><tr><td>1</td><td>1000</td><td>AB′</td></tr><tr><td>2</td><td>1100</td><td>BC′</td></tr><tr><td>3</td><td>1110</td><td>CD′</td></tr><tr><td>4</td><td>1111</td><td>AD</td></tr><tr><td>5</td><td>0111</td><td>A′B</td></tr><tr><td>6</td><td>0011</td><td>B′C</td></tr><tr><td>7</td><td>0001</td><td>C′D</td></tr></table></div>
+<div class="card"><h3>Serial adder: A=0100 + B=0111</h3>
+<table><tr><th>Langkah</th><th>x+y+Q</th><th>S</th><th>C</th></tr><tr><td>1</td><td>0+1+0</td><td>1</td><td>0</td></tr><tr><td>2</td><td>0+1+0</td><td>1</td><td>0</td></tr><tr><td>3</td><td>1+1+0</td><td>0</td><td>1</td></tr><tr><td>4</td><td>0+0+1</td><td>1</td><td>0</td></tr></table>
+<p>Hasil di A = <code>1011</code> setelah 4 clock.</p></div>
+</div>
+</section>
+
+<section id="ram" style="--h:280">
+<span class="tag">4 · Memori</span><h2>RAM</h2>
+<p class="lead">Memori yang menyimpan data dalam word, diakses lewat alamat.</p>
+<div class="tr" id="t-ram"></div>
+<div class="card"><h3>4K × 8 dari 4 chip 1K × 8</h3>
+<table><tr><th>Bit alamat 11–10</th><th>Chip</th><th>Rentang</th></tr><tr><td>00</td><td>1</td><td>0–1023</td></tr><tr><td>01</td><td>2</td><td>1024–2047</td></tr><tr><td>10</td><td>3</td><td>2048–3071</td></tr><tr><td>11</td><td>4</td><td>3072–4095</td></tr></table>
+<div class="tip">Decoder 2×4 memilih chip lewat <b>CS</b>; 10 bit alamat bawah (0–9) ke semua chip. Contoh 1024×16: alamat 10 bit, data 16 bit.</div></div>
+</section>
+
+<section id="fsm" style="--h:340">
+<span class="tag">5 · Synchronous State Machines</span><h2>FSM (Mealy &amp; Moore)</h2>
+<p class="lead">Rangkaian sekuensial dengan jumlah state terbatas, berubah state di tepi clock.</p>
+<div class="tr" id="t-fsm"></div>
+<div class="grid">
+<div class="card"><h3>Detektor urutan 101 (Mealy)</h3>
+<table><tr><th>State</th><th>X=0</th><th>X=1</th><th>Z (0/1)</th></tr><tr><td>S0=00</td><td>S0</td><td>S1</td><td>0 / 0</td></tr><tr><td>S1=01</td><td>S2</td><td>S1</td><td>0 / 0</td></tr><tr><td>S2=10</td><td>S0</td><td>S1</td><td>0 / 1</td></tr></table>
+<p>D-FF: <code>D<sub>A</sub>=X′B</code> <code>D<sub>B</sub>=X</code> <code>Z=XA</code></p>
+<p>T-FF (turunan dari tabel): <code>T<sub>A</sub>=A+BX′</code> <code>T<sub>B</sub>=B⊕X</code></p>
+<p class="lead">Versi Moore memakai 4 state (S0–S3), output 1 hanya di S3.</p></div>
+<div class="card"><h3>Eksitasi FF</h3>
+<table><tr><th>Q</th><th>Q⁺</th><th>D</th><th>T</th><th>J K</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0 –</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1 –</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>– 1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>– 0</td></tr></table></div>
+<div class="card"><h3>Contoh analisis: edge detector</h3>
+<p>Versi Moore: <code>q0*=din</code> <code>q1*=q0</code> <code>dout=q0·q1′</code></p>
+<p>State: zero=00, rise=01, fall=10, one=11 → dout=1 hanya di <b>rise</b>.</p>
+<p>Versi Mealy: <code>pout=din·q0′</code> (output lebih cepat 1 clock).</p></div>
+</div>
+<div class="card"><h3>Tester detektor 101</h3>
+<button class="go" id="f0">Input 0</button> <button class="go" id="f1">Input 1</button> <button id="fr">Reset</button>
+<div class="chips" id="fd"></div><div class="lead" id="fl"></div></div>
+<div class="tip"><b>PR dosen:</b> buat tabel transisi &amp; output → fungsi next state &amp; output → rangkaian. NIU genap pakai <b>D-FF</b>, NIU ganjil pakai <b>T-FF</b>.</div>
+</section>
+<section id="rgk" style="--h:50"><span class="tag">Galeri</span><h2>Galeri Rangkaian</h2><p class="lead">Gambar skema (simbol IEC: <b>&amp;</b> = AND, <b>≥1</b> = OR, bulatan = inversi). Garis yang bersilangan tanpa titik = tidak tersambung; nama sinyal yang sama = tersambung.</p><div class="grid" id="gal"></div></section>
+
+<footer>Ringkasan dari slide Teknik Digital (Dr. Risanuri Hidayat).</footer></main>
+</div>
+<script>
+const N=(t,...c)=>[t,c];
+function R(n){const[l,c]=n;let h="<li"+(c.length?"":" class=lf")+"><span class=\"n"+(c.length?" p":"")+"\">"+l+"</span>";if(c.length)h+="<ul>"+c.map(R).join("")+"</ul>";return h+"</li>"}
+function M(id,n,h){const e=document.getElementById(id);e.style.setProperty("--h",h);e.innerHTML="<ul>"+R(n)+"</ul>";e.onclick=ev=>{const s=ev.target.closest(".p");if(s)s.parentNode.classList.toggle("c")}}
+M("t-ff",N("Elemen memori",
+N("Sekuensial = kombinasional + memori",N("Sinkron: output berubah di waktu tertentu"),N("Asinkron: berubah kapan saja")),
+N("Multivibrator",N("Bistable (2 state stabil) → latch &amp; FF"),N("Monostable (1 stabil)"),N("Astable (tanpa stabil)")),
+N("Pulse-triggered → LATCH (aktif saat EN=1)",
+N("SR latch",N("NOR (aktif-HIGH): S=1 set · R=1 reset · 00 tetap · <b>11 invalid</b> (Q=Q′=0)"),N("NAND (aktif-LOW): S′=0 set · R′=0 reset · 11 tetap · <b>00 invalid</b>")),
+N("Gated SR: <code>Q⁺=S+R′Q</code>, syarat S·R=0"),
+N("Gated D: R=S′ → saat EN=1 Q mengikuti D, tanpa invalid"),
+N("Masalah: input langsung tembus ke Q selama EN aktif → tidak cocok untuk rangkaian sinkron")),
+N("Edge-triggered → FLIP-FLOP (tepi clock ↑ atau ↓)",
+N("SR FF: tersusun dari NAND latch + pulse steering + edge detector"),N("D FF: Q⁺=D, SR + inverter"),N("JK FF: tanpa invalid, 11 = toggle"),N("T FF: JK dengan J=K=T")),
+N("Input asinkron: PRE=1 → Q=1 · CLR=1 → Q=0, tanpa clock"),
+N("Master–Slave",N("Master menangkap D saat CLK rendah"),N("Slave mengubah Q saat CLK naik"),N("Transistor: latch 6–8T, master-slave 16T, C2MOS 8T")),
+N("Dari D-latch: JK (11 toggle), T (T=1 toggle)")),200);
+M("t-cnt",N("Counter",
+N("Asinkron (ripple)",N("Clock FF berikutnya = output FF sebelumnya"),N("n FF → MOD 2ⁿ"),N("MSB = pembagi frekuensi ÷ MOD"),N("Kelemahan: delay kumulatif → state bisa salah"),
+N("MOD &lt; 2ⁿ (terpotong)",N("NAND mendeteksi state lalu CLR"),N("Contoh MOD-6: reset saat 110 (state sementara)")),
+N("Down counter",N("Clock dari Q′ FF sebelumnya"),N("7→6→…→0"))),
+N("Sinkron (paralel)",N("Satu clock bersama"),N("Desain dengan T-FF (lihat persamaan)"),N("BCD/decade 0–9"),N("Up/Down (Up/Down=1 naik)"),N("Gray: 1 bit berubah tiap langkah")),
+N("Decoding",N("Active-HIGH: output 1 jika di state itu"),N("Active-LOW: output 0 jika di state itu")),
+N("Parallel load",N("Mulai dari state lain"),N("Urutan hitung lain"),N("Register + naik/turun"))),25);
+M("t-reg",N("Register",
+N("n FF menyimpan n bit",N("Fungsi: baca, isi (serial/paralel), geser")),
+N("Register biasa: D-FF, isi baru tiap clock"),
+N("Parallel load: <code>D=Load′·A+Load·I</code>"),
+N("Register + kombinasional = sekuensial",N("Contoh: A1⁺=A1·x′ · A2⁺=A2⊕x · y=A2·x"),N("Kombinasional bisa diganti ROM 8×3")),
+N("Shift register",N("SISO: masuk &amp; keluar serial"),N("SIPO: keluar semua stage sekaligus"),N("PISO: <code>D=SHIFT·Q+SHIFT′·D</code>"),N("PIPO: masuk &amp; keluar paralel"),
+N("Bidirectional (s1 s0)",N("00 tetap"),N("01 geser kanan"),N("10 geser kiri"),N("11 load paralel")),
+N("Aplikasi",N("Transfer serial A → B"),N("Serial adder: 1 FA + 1 FF carry"))),
+N("Shift register counter (output serial → input serial)",
+N("Ring: n FF → n state, tanpa decoder",N("Q terakhir → D pertama")),
+N("Johnson (twisted ring): n FF → 2n state",N("Q′ terakhir → D pertama"),N("Decoding 2-input gate")))),150);
+M("t-ram",N("RAM",
+N("Word n bit",N("n garis data in/out"),N("k garis alamat → 2ᵏ word"),N("Read/Write: 0 tulis · 1 baca")),
+N("Tulis",N("Alamat → data → R/W=0")),N("Baca",N("Alamat → R/W=1")),
+N("Jenis",N("SRAM: sel dari FF"),N("DRAM: muatan kapasitor, lebih sederhana tapi harus di-refresh")),
+N("Sel memori SRAM: Select, Input, R/W, Output"),
+N("Contoh 4×3: decoder + gerbang OR"),
+N("Gabung chip: 1K×8 → 4K×8 (decoder + CS)")),280);
+M("t-fsm",N("FSM",
+N("Clocked, synchronous, finite",N("Semua penyimpan = FF"),N("Satu clock, state berubah di tepi clock"),N("Jumlah state terbatas")),
+N("Struktur: logika kombinasional + memori state + clock"),
+N("Tipe",N("Mealy: output = G(state, input)"),N("Moore: output = G(state)")),
+N("Analisis (rangkaian → diagram)",N("1. Cari F (next state) &amp; G (output)"),N("2. Tabel state"),N("3. Tabel output"),N("4. Diagram state")),
+N("Desain (spesifikasi → rangkaian)",N("1. Diagram state (minimalkan)"),N("2. Tabel transisi &amp; output"),N("3. Persamaan next state/output",N("State assignment"),N("Pilih FF (biasanya D)"),N("Tabel eksitasi / K-map")),N("4. Gambar rangkaian")),
+N("Tips state assignment",N("Initial state mudah di-reset (semua 0/1)"),N("State dengan next state sama → bersebelahan"),N("State dengan output sama → bersebelahan")),
+N("Optimasi",N("Lebih sedikit state → lebih sedikit FF"),N("One-hot: lebih banyak bit, persamaan lebih sederhana"))),340);
+const S={up:[[0,1,2,3,4,5,6,7],3],down:[[7,6,5,4,3,2,1,0],3],bcd:[[0,1,2,3,4,5,6,7,8,9],4],gray:[[0,1,3,2,6,7,5,4],3],ring:[[8,4,2,1],4],john:[[0,8,12,14,15,7,3,1],4]};
+let ci=0;const $=i=>document.getElementById(i);
+function cs(){const[q,w]=S[$("cs").value],v=q[ci],b=v.toString(2).padStart(w,"0");$("cl").innerHTML=[...b].map(x=>"<b class=\""+(x=="1"?"on":"")+"\">"+x+"</b>").join("");$("cd").innerHTML=q.map((x,i)=>"<span class=\""+(i==ci?"on":"")+"\">"+x.toString(2).padStart(w,"0")+"</span>").join("");$("cm").textContent="MOD-"+q.length+" · "+q.length+" state"}
+$("cb").onclick=()=>{ci=(ci+1)%S[$("cs").value][0].length;cs()};$("cr").onclick=()=>{ci=0;cs()};$("cs").onchange=()=>{ci=0;cs()};cs();
+const T={S0:["S0","S1",0,0],S1:["S2","S1",0,0],S2:["S0","S1",0,1]};let fs="S0",fx=[],fz=[];
+function fv(){$("fd").innerHTML=["S0","S1","S2"].map(s=>"<span class=\""+(s==fs?"on":"")+"\">"+s+"</span>").join("");$("fl").textContent="X: "+(fx.join(" ")||"–")+"  →  Z: "+(fz.join(" ")||"–")+(fz[fz.length-1]==1?"  101 terdeteksi!":"")}
+function ff(x){const t=T[fs];fz.push(t[2+x]);fs=t[x];fx.push(x);fv()}
+$("f0").onclick=()=>ff(0);$("f1").onclick=()=>ff(1);$("fr").onclick=()=>{fs="S0";fx=[];fz=[];fv()};fv();
+const sv=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">${b}</svg>`;
+const L=(...p)=>`<polyline points="${p.join(" ")}" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
+const X=(x,y,t,a="middle",s=12)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${s}" fill="currentColor">${t}</text>`;
+const DT=(x,y)=>`<circle cx="${x}" cy="${y}" r="3" fill="currentColor"/>`;
+const B=(x,y,w,h,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/>`+X(x+w/2,y+h/2+4,t,"middle",13);
+const NOR=(x,y)=>B(x,y,44,40,"≥1")+`<circle cx="${x+48}" cy="${y+20}" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
+const FF=(x,y,n,a,b)=>B(x,y,60,70,"")+X(x+30,y-5,n,"middle",11)+X(x+5,y+22,a,"start")+(b?X(x+5,y+56,b,"start"):"")+L(x,y+29,x+8,y+35,x,y+41)+X(x+55,y+22,"Q","end")+X(x+55,y+56,"Q′","end");
+const srl=sv(230,125,NOR(80,10)+NOR(80,80)+X(8,18,"R","start")+L(10,22,80,22)+X(8,104,"S","start")+L(10,108,80,108)+L(132,30,200,30)+L(132,100,200,100)+DT(150,30)+DT(170,100)+L(150,30,150,62,62,62,62,92,80,92)+L(170,100,170,72,48,72,48,38,80,38)+X(205,34,"Q","start")+X(205,104,"Q′","start"));
+const sym=sv(440,110,FF(10,20,"SR FF","S","R")+FF(120,20,"D FF","D","")+FF(230,20,"JK FF","J","K")+FF(340,20,"T FF","T",""));
+const rip=d=>{let s=X(8,50,"CLK","start")+L(8,55,50,55);for(let i=0;i<3;i++){const x=50+110*i;s+=FF(x,20,"FF"+i,"J","K")+X(x-4,42,"1","end")+X(x-4,76,"1","end")+X(x+64,32,"Q"+i,"start");if(i<2)s+=(d?L(x+60,38,x+75,38)+L(x+60,72,x+85,72,x+85,55,x+110,55):L(x+60,38,x+85,38,x+85,55,x+110,55));else s+=L(x+60,38,x+95,38)}return sv(400,110,s)};
+const syn=(()=>{let s=X(8,125,"CLK","start")+L(8,130,440,130);[30,170,330].forEach((x,i)=>{s+=FF(x,20,"FF"+i,"T","")+L(x-16,130,x-16,55,x,55)+DT(x-16,130)});return sv(460,150,s+X(26,42,"1","end")+L(90,38,170,38)+DT(120,38)+X(95,32,"A0","start")+L(120,38,120,10,250,10,250,54,262,54)+L(230,38,262,38)+X(236,32,"A1","start")+B(262,28,34,36,"&")+L(296,46,312,46,312,38,330,38)+L(390,38,430,38)+X(433,42,"Q2","start"))})();
+const sh=m=>{let s=X(8,125,"CLK","start")+L(8,130,440,130);for(let i=0;i<4;i++){const x=40+90*i;s+=FF(x,30,"FF"+i,"D","")+L(x-16,130,x-16,65,x,65)+DT(x-16,130);if(i<3)s+=L(x+60,48,x+90,48)+X(x+64,42,"Q"+i,"start")}if(m=="siso")s+=X(8,43,"Din","start")+L(8,48,40,48)+L(370,48,410,48)+X(412,52,"Dout","start");else if(m=="ring")s+=L(370,48,385,48,385,10,18,10,18,48,40,48);else s+=L(370,82,392,82,392,10,18,10,18,48,40,48);return sv(460,150,s)};
+const det=sv(420,190,FF(260,20,"FF A","D","")+FF(260,110,"FF B","D","")+B(150,20,34,36,"&")+L(134,30,150,30)+L(134,46,150,46)+X(130,34,"X′","end")+X(130,50,"B","end")+L(184,38,260,38)+L(104,128,260,128)+X(98,132,"X","end")+B(150,60,34,36,"&")+L(134,70,150,70)+L(134,86,150,86)+X(130,74,"X","end")+X(130,90,"A","end")+L(184,78,214,78)+X(218,82,"Z","start")+X(198,104,"CLK","end")+L(200,100,235,100)+L(235,55,235,145)+L(235,55,260,55)+L(235,145,260,145)+DT(235,100)+L(320,38,350,38)+X(354,42,"A","start")+L(320,128,350,128)+X(354,132,"B","start"));
+[["SR latch (2 gerbang NOR)",srl,"Q = NOR(R, Q′), Q′ = NOR(S, Q). S=R=1 → invalid."],["Simbol flip-flop (SR, D, JK, T)",sym,"Segitiga di pin clock = edge-triggered."],["Counter ripple naik 3-bit (MOD-8)",rip(0),"J=K=1 (toggle). Clock FF berikutnya dari Q FF sebelumnya."],["Counter ripple turun 3-bit",rip(1),"Sama, tapi clock FF berikutnya dari Q′ FF sebelumnya."],["Counter sinkron 3-bit (T-FF)",syn,"T0=1, T1=A0, T2=A1·A0. Semua FF memakai clock yang sama."],["Shift register 4-bit SISO (D-FF)",sh("siso"),"Q tiap FF masuk ke D FF berikutnya; data geser 1 stage per clock."],["Ring counter 4-bit",sh("ring"),"Q terakhir → D pertama. n FF → n state, tanpa decoder."],["Johnson counter 4-bit (MOD-8)",sh("john"),"Q′ terakhir → D pertama. n FF → 2n state."],["Detektor urutan 101 (Mealy, D-FF)",det,"D_A = X′·B, D_B = X, Z = X·A."]].forEach(([t,s,c])=>{$("gal").insertAdjacentHTML("beforeend",`<div class="card fig"><h3>${t}</h3>${s}<p>${c}</p></div>`)});
+const IN=(x,y,t)=>L(x-14,y,x,y)+X(x-17,y+4,t,"end");
+const OUT=(x,y,t)=>L(x,y,x+14,y)+X(x+17,y+4,t,"start");
+const GT=(x,cy,sym,ins,bub,xd,py)=>{const h=ins.length*16+4,y=cy-h/2,ox=x+40+(bub?8:0),mid=Math.max(ox,xd-30);let s=B(x,y,40,h,sym);ins.forEach((t,i)=>s+=IN(x,y+10+16*i,t));if(bub)s+=`<circle cx="${x+44}" cy="${cy}" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/>`;return s+L(ox,cy,mid,cy,mid,py,xd,py)};
+const tfs=sv(480,240,FF(330,20,"FF A","T","")+FF(330,120,"FF B","T","")+GT(110,46,"&",["B","X′"],0,186,46)+GT(200,38,"≥1",["A",""],0,330,38)+GT(200,138,"=1",["B","X"],0,330,138)+GT(200,200,"&",["X","A"],0,254,200)+X(257,204,"Z","start")+L(300,55,300,155)+L(300,55,330,55)+L(300,155,330,155)+DT(300,105)+IN(300,105,"CLK")+OUT(390,38,"A")+OUT(390,138,"B"));
+const piso=(()=>{let s=X(8,166,"SHIFT/LOAD (1 = geser, 0 = load)","start",11)+L(8,150,409,150)+X(8,206,"CLK","start")+L(8,190,488,190);for(let i=0;i<4;i++){const x=80+140*i;s+=FF(x,60,"FF"+i,"D","")+B(x-46,56,30,44,"")+X(x-43,72,"1","start",10)+X(x-43,92,"0","start",10)+L(x-16,78,x,78)+IN(x-46,88,"D"+i)+L(x-31,100,x-31,150)+DT(x-31,150)+L(x-12,190,x-12,95,x,95)+DT(x-12,190);s+=i?L(x-80,78,x-63,78,x-63,68,x-46,68):IN(x-46,68,"Sin")}return sv(640,215,s+OUT(500,78,"Sout"))})();
+const bid=sv(360,175,B(170,20,34,72,"")+["Ak  (tahan)","Ak+1  (geser kanan)","Ak−1  (geser kiri)","Ik  (load)"].map((t,i)=>IN(170,32+18*i,t)+X(173,36+18*i,i,"start",10)).join("")+L(204,56,230,56)+FF(230,38,"FF Ak","D","")+OUT(290,56,"Ak")+L(216,150,216,73,230,73)+X(216,163,"CLK")+L(187,92,187,118)+X(187,131,"s1 s0"));
+const bcd=(()=>{let s="";[10,95,180,265].forEach((y,i)=>{s+=FF(300,y,"FF"+i,"T","")+OUT(360,y+18,"Q"+i)+L(282,y+35,300,y+35)+DT(282,y+35)});return sv(480,360,s+L(282,45,282,330)+X(282,346,"CLK")+IN(300,28,"1")+GT(190,113,"&",["Q3′","Q0"],0,300,113)+GT(190,198,"&",["Q1","Q0"],0,300,198)+GT(100,275,"&",["Q2","Q1","Q0"],0,191,275)+GT(100,340,"&",["Q3","Q0"],0,191,291)+GT(205,283,"≥1",["",""],0,300,283))})();
+const gry=(()=>{let s="";[20,125,230].forEach((y,i)=>{const q=2-i,p=y+18,k=y+52,G=[[["Q1","Q0′"],["Q1′","Q0′"],"&","&",0],[["Q2′","Q0"],["Q2","Q0"],"&","&",0],[["Q2","Q1"],["Q2","Q1"],"=1","=1",1]][i];s+=FF(330,y,"FF Q"+q,"J","K")+OUT(390,p,"Q"+q)+L(314,y+35,330,y+35)+DT(314,y+35)+GT(200,p-12,G[2],G[0],i==2,330,p)+GT(200,k+12,G[3],G[1],0,330,k)});return sv(480,300,s+L(314,55,314,265)+X(314,282,"CLK"))})();
+const m6=(()=>{let s=X(8,50,"CLK","start")+L(8,55,50,55);for(let i=0;i<3;i++){const x=50+110*i;s+=FF(x,20,"FF "+"ABC"[i],"J","K")+X(x-4,42,"1","end")+X(x-4,76,"1","end")+X(x+64,32,"ABC"[i],"start")+L(x+30,90,x+30,105);s+=i<2?L(x+60,38,x+85,38,x+85,55,x+110,55):L(x+60,38,x+95,38)}return sv(400,190,s+L(80,105,270,105)+DT(230,105)+X(80,99,"CLR (aktif-LOW)","start",11)+GT(170,150,"&",["B","C"],1,230,105))})();
+const sa=sv(520,215,B(20,20,180,50,"Shift register A")+X(26,64,"SI","start",10)+X(194,64,"SO","end",10)+B(20,130,180,50,"Shift register B")+X(26,174,"SI","start",10)+X(194,174,"SO","end",10)+IN(20,155,"input luar")+B(270,70,70,80,"FA")+X(276,92,"x","start")+X(276,114,"y","start")+X(276,136,"z","start")+X(334,99,"S","end")+X(334,129,"C","end")+L(200,45,235,45,235,88,270,88)+L(200,155,235,155,235,110,270,110)+L(340,95,380,95,380,8,10,8,10,45,20,45)+FF(390,107,"FF carry","D","")+L(340,125,390,125)+IN(390,142,"CP")+L(450,125,470,125,470,200,255,200,255,132,270,132));
+[["FSM detektor 101 – versi T-FF",tfs,"T_A = A + B·X′, T_B = B⊕X, Z = X·A (diturunkan dari tabel eksitasi T)."],["PISO 4-bit",piso,"D = SHIFT·Q(sebelumnya) + SHIFT′·Di. SHIFT/LOAD=0 → load paralel D0–D3; =1 → geser, data keluar serial di Sout."],["Shift register dua arah + load (1 slice)",bid,"Ulangi 4× (A4…A1). Input geser-kanan A4 = SRin, geser-kiri A1 = SLin. s1s0: 00 tahan, 01 kanan, 10 kiri, 11 load."],["Counter BCD sinkron (T-FF)",bcd,"T0=1, T1=Q3′Q0, T2=Q1Q0, T3=Q2Q1Q0+Q3Q0. Berhenti di 1001 lalu kembali ke 0000."],["Counter Gray 3-bit (JK)",gry,"JQ2=Q1Q0′, KQ2=Q1′Q0′ · JQ1=Q2′Q0, KQ1=Q2Q0 · JQ0=(Q2⊕Q1)′, KQ0=Q2⊕Q1."],["MOD-6 dengan NAND",m6,"NAND(B,C) → CLR aktif-LOW: saat hitungan 110 (6) semua FF di-clear. State 110 hanya sementara."],["Serial adder (A ← A + B)",sa,"Tiap clock: x+y+z → S masuk ke A, C disimpan di FF carry. 4 clock untuk 4 bit; carry di-clear di awal."]].forEach(([t,s,c])=>{$("gal").insertAdjacentHTML("beforeend",`<div class="card fig"><h3>${t}</h3>${s}<p>${c}</p></div>`)});
+</script>
+<script>
+const F=[...$("gal").children];$("rgk").remove();
+const CH={ff:[0,1],cnt:[2,3,4,12,13,14],reg:[5,10,11,6,7,15],fsm:[8,9]},TB=[["konsep","① Konsep"],["rng","② Rangkaian"],["rum","③ Rumus & tabel"],["coba","④ Coba & latihan"]];
+const show=(sec,k)=>{sec.querySelectorAll(":scope>.pn").forEach(p=>p.hidden=p.dataset.p!=k);sec.querySelectorAll(":scope>.tabs>button").forEach(b=>b.classList.toggle("on",b.dataset.k==k))};
+["ff","cnt","reg","ram","fsm"].forEach(id=>{const sec=$(id),P={konsep:[],rng:[],rum:[],coba:[]};
+[...sec.children].forEach(e=>{if(e.matches(".tag,h2,.lead"))return;P[e.classList.contains("tr")?"konsep":(/^(Simulator|Tester)/.test((e.querySelector("h3")||{}).textContent||"")||e.classList.contains("tip"))?"coba":"rum"].push(e)});
+(CH[id]||[]).forEach(i=>{const f=F[i];f.id="f"+i;f.insertAdjacentHTML("beforeend",`<p><a href="#" class="bk" data-s="${id}">↩ kembali ke mind map</a></p>`);P.rng.push(f)});
+const bar=document.createElement("div");bar.className="tabs";
+TB.forEach(([k,t])=>{const a=P[k];if(!a.length)return;const p=document.createElement("div");p.className="pn"+(k=="rng"?" grid":"");p.dataset.p=k;a.forEach(e=>p.append(e));sec.append(p);const b=document.createElement("button");b.dataset.k=k;b.textContent=t+(k=="rng"?" ("+a.length+")":"");b.onclick=()=>show(sec,k);bar.append(b)});
+sec.querySelector(".lead").after(bar);show(sec,"konsep")});
+const LK={ff:[["SR latch",0],["Edge-triggered",1]],cnt:[["Asinkron (ripple)",2],["Down counter",3],["Sinkron (paralel)",4],["Desain dengan T-FF",4],["BCD",12],["Gray",13],["MOD <",14]],reg:[["SISO",5],["PISO",10],["Bidirectional",11],["Ring",6],["Johnson",7],["Serial adder",15]],fsm:[["Pilih FF",8],["Tabel eksitasi",9]]};
+Object.entries(LK).forEach(([id,l])=>l.forEach(([p,i])=>{const s=[...$(id).querySelectorAll(".n")].find(n=>n.textContent.startsWith(p));if(s)s.insertAdjacentHTML("beforeend",` <a class="fl" href="#" data-f="${i}" data-s="${id}" title="Lihat rangkaian">rangkaian</a>`)}));
+document.addEventListener("click",e=>{const a=e.target.closest(".fl,.bk");if(!a)return;e.preventDefault();e.stopPropagation();const sec=$(a.dataset.s);if(a.classList.contains("fl")){show(sec,"rng");const f=$("f"+a.dataset.f);f.scrollIntoView({block:"center"});f.classList.add("hl");setTimeout(()=>f.classList.remove("hl"),1800)}else{show(sec,"konsep");sec.scrollIntoView()}},true);
+$("peta").insertAdjacentHTML("beforeend",`<div class="card"><h3>Cara belajar tiap bab</h3><div class="flow"><span>① Konsep: baca mind map (klik node = buka/tutup)</span><i>→</i><span>klik tautan "rangkaian" di node = lompat ke gambar rangkaiannya</span><i>→</i><span>② Rangkaian: lihat skemanya</span><i>→</i><span>③ Rumus &amp; tabel</span><i>→</i><span>④ Coba &amp; latihan</span></div><h3>Cara membaca gambar rangkaian</h3><p>Sinyal mengalir <b>kiri → kanan</b>. Segitiga kecil di kotak FF = pin clock. Bulatan kecil = inversi. <b>&amp;</b> = AND, <b>≥1</b> = OR, <b>=1</b> = XOR. Garis bersilangan tanpa titik = tidak tersambung; titik = tersambung. Nama sinyal yang sama (misal A, B, Q0) = tersambung walau tidak ditarik garis.</p></div>`);
+</script>
+<script>
+(function(){var secs=[].slice.call(document.querySelectorAll('main>section')),nav=document.getElementById('navList'),side=document.getElementById('side'),sc=document.getElementById('scrim'),bt=document.getElementById('menuBtn'),first=true;
+function close(){side.classList.remove('open');sc.hidden=true;bt.setAttribute('aria-expanded','false')}
+bt.onclick=function(){var o=side.classList.toggle('open');sc.hidden=!o;bt.setAttribute('aria-expanded',o)};sc.onclick=close;
+function route(){var el=document.getElementById(location.hash.slice(1)),tg=secs.indexOf(el)>-1?el:secs[0];secs.forEach(function(x){x.classList.toggle('on',x===tg);x.hidden=x!==tg});
+ nav.querySelectorAll('a').forEach(function(a){if(a.dataset.id===tg.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});close();if(!first)scrollTo(0,0);first=false}
+document.getElementById('navSearch').oninput=function(e){var q=e.target.value.toLowerCase();nav.querySelectorAll('a').forEach(function(a){a.hidden=q&&a.textContent.toLowerCase().indexOf(q)<0})};
+addEventListener('hashchange',route);route()})();
+</script>
+<script>
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('pd-tema');if(t)r.setAttribute('data-theme',t)}catch(e){}
+function re(){}
+document.getElementById('themeBtn').onclick=function(){var c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),x=c==='dark'?'light':'dark';r.setAttribute('data-theme',x);try{localStorage.setItem('pd-tema',x)}catch(e){}re()}})();
+</script>
+</body>
+</html>

@@ -23,7 +23,8 @@
 var SUBJ=[
  {nama:'Pemrograman Dasar (C++)',href:'progdas.html',key:'pd-skor',isi:'Materi, kuis, paket UAS, isian, dan latihan kode.'},
  {nama:'Fisika',href:'fisika.html',key:'fs-skor',isi:'Optik, perpindahan kalor, termodinamika, gas nyata, mesin dan AC.'},
- {nama:'Aljabar Linear (Vektor & Matriks)',href:'aljabar.html',key:'al-skor',isi:'Ruang vektor, rank, span, basis, empat subspace, proyeksi, dan visual interaktif.'}];
+ {nama:'Aljabar Linear (Vektor & Matriks)',href:'aljabar.html',key:'al-skor',isi:'Ruang vektor, rank, span, basis, empat subspace, proyeksi, dan visual interaktif.'},
+ {nama:'Teknik Digital',href:'teknik-digital.html',key:'td-skor',isi:'Latch, flip-flop, counter, register, RAM, dan FSM dengan mind map interaktif.'}];
 function load(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}}
 document.getElementById('hub').innerHTML=SUBJ.map(function(m){var d=load(m.key),n=0,ok=0,t=0;
  Object.keys(d).forEach(function(k){if(d[k]&&d[k].t){n++;ok+=d[k].s;t+=d[k].t}});
