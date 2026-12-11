@@ -229,3 +229,15 @@ img{max-width:100%}
 
 .hub-page{max-width:56rem;margin:0 auto;padding-block:2.5rem}
 .top-in>.brand+#themeBtn{margin-left:auto}
+
+/* ---------- Aljabar Linear (aljabar.html, di-scope agar halaman lain aman) ---------- */
+.aljabar main>section{display:none}.aljabar main>section.on{display:block}
+.aljabar .card{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:.9rem;margin:.75rem 0}
+.aljabar .row{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}.aljabar .row>div{flex:1 1 18rem;min-width:0}
+.aljabar canvas{width:100%;max-width:22.5rem;border:1px solid var(--line);border-radius:.5rem;touch-action:none;background:var(--bg)}
+.aljabar label{display:block;font-size:.85rem;color:var(--muted);margin-top:.4rem}.aljabar input[type=range]{width:100%;max-width:16rem}
+.aljabar .st{margin-top:.5rem}.aljabar .ok{color:#16a34a;font-weight:600}.aljabar .no{color:#e4572e;font-weight:600}
+.aljabar .bp{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.aljabar .bp div{border:2px solid;border-radius:.6rem;padding:.6rem;text-align:center}
+.aljabar .opts button{display:block;margin:.4rem 0}.aljabar .okb{border-color:#16a34a!important;background:rgba(22,163,74,.15)!important}.aljabar .nob{border-color:#e4572e!important;background:rgba(228,87,46,.15)!important}
+.aljabar .mx{overflow-x:auto}.aljabar small{color:var(--muted)}
+@media (max-width:34rem){.top-in{gap:.35rem}.top-in .brand{flex:none}.subj{flex:1;min-width:0;overflow-x:auto;margin-left:0;justify-content:flex-start;scrollbar-width:none}.subj a{padding:.3rem .3rem;font-size:.75rem;white-space:nowrap}.top-in .icon-btn{flex:none}}

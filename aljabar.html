@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aljabar Linear · Belajar UAS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Modul belajar Aljabar Linear interaktif untuk persiapan UAS: ruang vektor, subspace, column space, rank, nullspace, span, basis, empat subspace fundamental, proyeksi, least squares dan Gram-Schmidt. Berisi visualisasi 2D dan 3D yang bisa digeser dan diputar, cheat sheet rumus, dan mini kuis. Mirip catatan kuliah Linear Algebra Gilbert Strang.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="aljabar">
+<header class="top">
+  <div class="top-in gutter">
+    <button class="icon-btn menu" id="menuBtn" type="button" aria-label="Buka daftar bab" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html"><span class="brand-mark">UAS</span><span class="brand-t">Belajar UAS</span></a>
+    <nav class="subj" aria-label="Mata kuliah"><a href="index.html">Beranda</a><a href="progdas.html" >Progdas</a><a href="fisika.html">Fisika</a><a href="aljabar.html" aria-current="true">Aljabar</a></nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="shell gutter">
+<nav class="side" id="side" aria-label="Daftar bab">
+  <input type="search" id="navSearch" placeholder="Cari bab" aria-label="Cari bab">
+  <div id="navList"><div class="ng"><p class="nav-g">Aljabar Linear</p><a href="#s1" data-id="s1"><span class="num">01</span><span>Ruang Vektor</span></a><a href="#s2" data-id="s2"><span class="num">02</span><span>Rank & Nullspace</span></a><a href="#s3" data-id="s3"><span class="num">03</span><span>Span & Basis</span></a><a href="#s4" data-id="s4"><span class="num">04</span><span>4 Subspace</span></a><a href="#s5" data-id="s5"><span class="num">05</span><span>Proyeksi</span></a><a href="#s6" data-id="s6"><span class="num">06</span><span>Least Squares & GS</span></a><a href="#cs" data-id="cs"><span class="num">✎</span><span>Cheat Sheet Rumus</span></a><a href="#qzs" data-id="qzs"><span class="num">✎</span><span>Mini Quiz</span></a></div></div>
+</nav>
+<main>
+<section id="s1" class="on"><h2>Vector Spaces, Subspaces & Column Space</h2>
+<div class="card mx">Ruang vektor harus tertutup terhadap penjumlahan dan perkalian skalar, jadi subspace <b>wajib memuat 0</b>. Subspace di $\mathbb R^2$: $\{0\}$, garis lewat $(0,0)$, seluruh $\mathbb R^2$. Di $\mathbb R^3$ ditambah bidang lewat $(0,0,0)$. Column space $C(A)$ = semua kombinasi linear kolom $A$; $Ax=b$ solvable $\iff b\in C(A)$.</div>
+<div class="row"><div class="card"><h3>2D Subspace Tester</h3><canvas id="m1a" width="340" height="300"></canvas>
+<label>Skalar c: <span id="cv"></span><input type="range" id="c" min="-2.5" max="2.5" step=".1" value="1"></label><div class="st" id="s1o"></div></div>
+<div class="card"><h3>Column Space Checker</h3><canvas id="m1b" width="340" height="300"></canvas>
+<label><input type="checkbox" id="dep" checked> Kolom dependen: $v_2=[-1,-2]^T$ (lepas centang: $v_2=[2,-1]^T$)</label>
+<label>b₁<input type="range" id="bx" min="-4" max="4" step=".5" value="1"></label><label>b₂<input type="range" id="by" min="-4" max="4" step=".5" value="2"></label><div class="st" id="s2o"></div></div></div></section>
+
+<section id="s2"><h2>Rank, Nullspace & Complete Solution</h2>
+<div class="card mx">Rank $r$ = jumlah pivot di RREF. Pivot columns vs free columns ($n-r$ free variables). Full rank $r=m=n$; full column rank $r=n<m$ (0 atau 1 solusi); full row rank $r=m<n$ (selalu ada solusi, tak hingga). $N(A)$ dibentuk special solutions (free variable = 1, lainnya 0). Complete solution: $x=x_p+x_n$.</div>
+<div class="card"><h3>Geometri $x=x_p+x_n$ untuk $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$, $b=(k,2k)$</h3><div class="row"><div><canvas id="m2" width="340" height="300"></canvas></div><div>
+<label>k (geser b, maka xₚ=(k,0))<input type="range" id="k" min="-3" max="3" step=".5" value="2"></label><label>t (x_n = t·(−2,1))<input type="range" id="t" min="-2" max="2" step=".1" value=".6"></label>
+<p><span style="color:#2e86de">Biru</span>: $N(A)$ lewat 0. <span style="color:#e4572e">Merah putus</span>: semua solusi, sejajar $N(A)$ tapi digeser $x_p$.</p><div class="st" id="s3o"></div></div></div></div></section>
+
+<section id="s3"><h2>Independence, Span, Basis & Dimension</h2>
+<div class="card mx">Independen $\iff Ax=0$ hanya punya $x=0$ $\iff r=n$. Span = semua tempat yang bisa dijangkau kombinasi linear (pemain bola 1 arah = garis, 2 arah independen = seluruh lapangan). Basis = independen <b>dan</b> span. Basis tidak unik, tapi jumlah vektornya (dimensi) selalu $r$.</div>
+<div class="card"><h3>3D Span Explorer <small>(seret untuk memutar)</small></h3><div class="row"><div><canvas id="m3" width="340" height="320"></canvas></div><div>
+<label>Pilih vektor<select id="s3sel" class="btn"><option value="1">1 vektor</option><option value="2">2 vektor independen</option><option value="3">3 vektor dependen</option><option value="4" selected>3 vektor independen</option></select></label><div class="st" id="s3x"></div></div></div></div></section>
+
+<section id="s4"><h2>The Four Fundamental Subspaces</h2>
+<div class="card mx">$A$ berukuran $m\times n$, rank $r$. Di $\mathbb R^n$: $C(A^T)$ (dim $r$) $\perp$ $N(A)$ (dim $n-r$). Di $\mathbb R^m$: $C(A)$ (dim $r$) $\perp$ $N(A^T)$ (dim $m-r$). RREF: $C(A^T)=C(R^T)$, $N(A)=N(R)$, tapi $C(A)\ne C(R)$, $N(A^T)\ne N(R^T)$.</div>
+<div class="card"><h3>Big Picture interaktif</h3><div class="row"><div><label>m<input type="range" id="mm" min="1" max="6" value="3"></label><label>n<input type="range" id="nn" min="1" max="6" value="4"></label><label>r<input type="range" id="rr" min="0" max="6" value="2"></label><p id="bpn" class="st"></p></div><div class="bp" id="bp"></div></div></div>
+<div class="card"><h3>Dual-space 2D: $A=\begin{bmatrix}1&2\\3&6\end{bmatrix}$</h3><div class="row"><div><b>Input ℝ²</b><br><canvas id="m4a" width="340" height="300"></canvas></div><div><b>Output ℝ²</b><br><canvas id="m4b" width="340" height="300"></canvas></div></div></div>
+<div class="card"><h3>3D: $A=\begin{bmatrix}1&0&1\\0&1&1\\1&1&2\end{bmatrix}$ (rank 2, simetris jadi $C(A)=C(A^T)$, $N(A)=N(A^T)$)</h3><canvas id="m4c" width="340" height="320"></canvas><p>Bidang biru = row space, garis merah = $N(A)=\text{span}(-1,-1,1)$, tegak lurus bidang. Seret untuk memutar.</p></div></section>
+
+<section id="s5"><h2>Orthogonality & Projections</h2>
+<div class="card mx">$v\perp w \iff v^Tw=0$. Subspace $V\perp W$ hanya mungkin jika $\dim V+\dim W\le$ dimensi total (2 bidang di $\mathbb R^3$ tidak bisa ortogonal, di $\mathbb R^4$ bisa). Proyeksi: $p=A\hat x$, $e=b-p\perp C(A)$, sehingga $A^Te=0$, $e\in N(A^T)$.</div>
+<div class="row"><div class="card"><h3>Proyeksi ke garis a=(2,1)</h3><canvas id="m5a" width="340" height="300"></canvas><label>b₁<input type="range" id="p1" min="-4" max="4" step=".1" value="1"></label><label>b₂<input type="range" id="p2" min="-4" max="4" step=".1" value="3"></label><div class="st" id="s5a"></div></div>
+<div class="card"><h3>Proyeksi ke bidang $C(A)$, $a_1=(1,0,0)$, $a_2=(0,1,.5)$</h3><canvas id="m5b" width="340" height="300"></canvas><label>b₁<input type="range" id="q1" min="-2.5" max="2.5" step=".1" value="1"></label><label>b₂<input type="range" id="q2" min="-2.5" max="2.5" step=".1" value="1"></label><label>b₃<input type="range" id="q3" min="-2.5" max="2.5" step=".1" value="2"></label><div class="st" id="s5b"></div></div></div></section>
+
+<section id="s6"><h2>Least Squares, Orthonormal Bases & Gram-Schmidt</h2>
+<div class="card mx">Jika $b\notin C(A)$, selesaikan $A^TA\hat x=A^Tb$ untuk meminimalkan SSE $=\|e\|^2$. $Q$ orthonormal: $Q^TQ=I$, $\|Qx\|=\|x\|$, $P=QQ^T$, $\hat x=Q^Tb$. Gram-Schmidt menghasilkan $A=QR$.</div>
+<div class="row"><div class="card"><h3>Least-Square Curve Fitter</h3><canvas id="ls" width="340" height="300"></canvas><small>Klik untuk menambah titik, seret titik untuk menggeser.</small>
+<label>Mode<select id="mode" class="btn"><option value="l">Linear y = c + mx</option><option value="q">Kuadratik y = a + bx + cx²</option></select></label>
+<p><button class="btn" id="undo">Hapus titik terakhir</button> <button class="btn" id="rst">Reset titik</button></p><div class="st" id="sL"></div></div>
+<div class="card"><h3>Gram-Schmidt step by step</h3><canvas id="gs" width="340" height="300"></canvas><p><button class="btn" id="gsn">Langkah berikutnya</button> <button class="btn" id="gsr">Ulangi</button></p><div class="st" id="sG"></div></div></div></section>
+
+<section id="cs"><h2>Cheat Sheet Rumus (Lecture 8–14)</h2><div class="card mx">
+<h3>Ruang & solusi</h3>$C(A)=\{Ax\}$; $Ax=b$ solvable $\iff b\in C(A)$; $x=x_p+x_n$; jumlah free variables $=n-r$.
+<h3>Jenis matriks</h3>$r=m=n$: tepat 1 solusi. $r=n<m$: 0/1 solusi. $r=m<n$: $\infty$ solusi. $r<m,r<n$: 0/$\infty$.
+<h3>4 subspace</h3>$\dim C(A^T)=\dim C(A)=r$, $\dim N(A)=n-r$, $\dim N(A^T)=m-r$; $C(A^T)\perp N(A)$ di $\mathbb R^n$, $C(A)\perp N(A^T)$ di $\mathbb R^m$.
+<h3>Proyeksi</h3>Garis: $\hat x=\dfrac{a^Tb}{a^Ta}$, $p=\hat xa$, $P=\dfrac{aa^T}{a^Ta}$ (rank 1).<br>Subspace: $\hat x=(A^TA)^{-1}A^Tb$, $p=A\hat x$, $P=A(A^TA)^{-1}A^T$, $P^2=P=P^T$, $e=b-p$, $A^Te=0$.
+<h3>Least squares</h3>$A^TA\hat x=A^Tb$, SSE $=\|b-A\hat x\|^2$. Baris $A$: $[1\ x_i]$ (linear) atau $[1\ x_i\ x_i^2]$ (kuadratik).
+<h3>Orthonormal & Gram-Schmidt</h3>$Q^TQ=I$, persegi: $Q^{-1}=Q^T$. $P=QQ^T$, $\hat x=Q^Tb$.<br>$q_1=\dfrac{a_1}{\|a_1\|}$, $A_2=a_2-(q_1^Ta_2)q_1$, $A_3=a_3-(q_1^Ta_3)q_1-(q_2^Ta_3)q_2$, $q_i=\dfrac{A_i}{\|A_i\|}$, $A=QR$, $R=Q^TA$ segitiga atas.</div></section>
+
+<section id="qzs"><h2>Mini Quiz</h2><p class="st" id="score"></p><div id="qz"></div></section>
+</main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+const $=i=>document.getElementById(i),V=i=>+$(i).value,f=x=>String(+x.toFixed(2));
+const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),sc=(a,k)=>a.map(x=>x*k),dt=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),nr=a=>Math.hypot(...a),un=a=>sc(a,1/nr(a)),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const R='#e4572e',B='#2e86de',G='#16a34a',P='#a855f7',O='#f59e0b';let FG,MU;
+const rd=()=>{const s=getComputedStyle(document.documentElement);FG=s.getPropertyValue('--fg');MU=s.getPropertyValue('--muted')};rd();
+function mk(id,S=30){const c=$(id),g=c.getContext('2d'),W=c.width,H=c.height,T=(x,y)=>[W/2+x*S,H/2-y*S];const o={c,g,T,S,W,H,
+ln(a,b,x,y,col,w=1,d){g.beginPath();g.setLineDash(d?[6,4]:[]);g.strokeStyle=col||MU;g.lineWidth=w;g.moveTo(...T(a,b));g.lineTo(...T(x,y));g.stroke();g.setLineDash([])},
+tx(x,y,t,col){g.fillStyle=col||FG;g.font='13px system-ui';g.fillText(t,...T(x,y))},
+ar(x,y,col,t,ox=0,oy=0){o.ln(ox,oy,x,y,col,2.5);const p=T(x,y),q=T(ox,oy),a=Math.atan2(p[1]-q[1],p[0]-q[0]);if(Math.hypot(p[0]-q[0],p[1]-q[1])>3){g.fillStyle=col;g.beginPath();g.moveTo(...p);g.lineTo(p[0]-10*Math.cos(a-.4),p[1]-10*Math.sin(a-.4));g.lineTo(p[0]-10*Math.cos(a+.4),p[1]-10*Math.sin(a+.4));g.fill()}t&&o.tx(x+.15,y+.15,t,col)},
+dir(x,y,col,w=2,d){o.ln(-30*x,-30*y,30*x,30*y,col,w,d)},
+dot(x,y,col){g.fillStyle=col;g.beginPath();g.arc(...T(x,y),5,0,7);g.fill()},
+rt(u,w,b=[0,0]){u=sc(un(u),.35);w=sc(un(w),.35);const[x,y]=b;o.ln(x+u[0],y+u[1],x+u[0]+w[0],y+u[1]+w[1],FG);o.ln(x+w[0],y+w[1],x+u[0]+w[0],y+u[1]+w[1],FG)},
+clr(){g.clearRect(0,0,W,H);for(let i=-15;i<=15;i++){o.ln(i,-15,i,15,'rgba(128,128,128,.13)');o.ln(-15,i,15,i,'rgba(128,128,128,.13)')}o.ln(-15,0,15,0);o.ln(0,-15,0,15)}};return o}
+function mk3(id,S=42){const c=$(id),g=c.getContext('2d'),W=c.width,H=c.height,o={c,g,a:.8,b:.45};
+const T=([x,y,z])=>{const ca=Math.cos(o.a),sa=Math.sin(o.a),X=x*ca-y*sa,Y=x*sa+y*ca;return[W/2+X*S,H/2-(z*Math.cos(o.b)-Y*Math.sin(o.b))*S]};
+Object.assign(o,{T,ln(p,q,col,w=1,d){g.beginPath();g.setLineDash(d?[6,4]:[]);g.strokeStyle=col||MU;g.lineWidth=w;g.moveTo(...T(p));g.lineTo(...T(q));g.stroke();g.setLineDash([])},
+tx(p,t,col){g.fillStyle=col||FG;g.font='13px system-ui';g.fillText(t,...T(p))},
+ar(p,col,t,fr=[0,0,0]){o.ln(fr,p,col,2.5);g.fillStyle=col;g.beginPath();g.arc(...T(p),4,0,7);g.fill();t&&o.tx(add(p,[.1,.1,.15]),t,col)},
+dir(u,col,d){o.ln(sc(u,-9),sc(u,9),col,2,d)},
+pl(u,v,col,k=3){u=un(u);v=un(sub(v,sc(u,dt(v,u))));g.beginPath();[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([s,t],i)=>g[i?'lineTo':'moveTo'](...T(add(sc(u,s*k),sc(v,t*k)))));g.closePath();g.fillStyle=col;g.fill()},
+clr(){g.clearRect(0,0,W,H);[[1,0,0],[0,1,0],[0,0,1]].forEach((e,i)=>{o.ln(sc(e,-3),sc(e,3));o.tx(sc(e,3.2),'xyz'[i],MU)})}});
+let d,px,py;c.onpointerdown=e=>{d=1;px=e.clientX;py=e.clientY;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!d)return;o.a-=(e.clientX-px)*.01;o.b+=(e.clientY-py)*.01;px=e.clientX;py=e.clientY;draw()};c.onpointerup=()=>d=0;return o}
+const c1=mk('m1a'),c2=mk('m1b'),c3=mk('m2'),c4=mk3('m3'),c5=mk('m4a'),c6=mk('m4b'),c7=mk3('m4c'),c8=mk('m5a'),c9=mk3('m5b'),cL=mk('ls'),cG=mk3('gs',45);
+const sp=s=>`<span class=${s[0]?'ok':'no'}>${s[1]}</span>`;
+let pts=[[-3,-2],[-1,-1.5],[0,.5],[1,1],[2,2.5],[3.5,2]],drag=-1,gsS=0;const GA=[[2,1,0],[1,2,1],[0,1,2]];
+function sol(M,v){const n=v.length;M=M.map((r,i)=>[...r,v[i]]);for(let i=0;i<n;i++){let m=i;for(let j=i+1;j<n;j++)if(Math.abs(M[j][i])>Math.abs(M[m][i]))m=j;[M[i],M[m]]=[M[m],M[i]];for(let j=0;j<n;j++)if(j!=i){const q=M[j][i]/M[i][i];for(let k=i;k<=n;k++)M[j][k]-=q*M[i][k]}}return M.map((r,i)=>r[n]/r[i])}
+function draw(){
+// M1
+let c=V('c'),v=[-c,2*c],w=[c,c];$('cv').textContent=c;c1.clr();c1.g.fillStyle='rgba(22,163,74,.13)';c1.g.fillRect(0,0,c1.W,c1.H/2);c1.tx(-5.3,5.2,'area y ≥ 0',G);c1.dir(1,1,B,1.5,1);c1.ar(...v,v[1]>=0?G:R,'c·v');c1.ar(...w,B,'c·w');
+$('s1o').innerHTML=`c·v = (${f(v[0])}, ${f(v[1])}): ${sp(v[1]>=0?[1,'masih di area']:[0,'keluar area → y ≥ 0 bukan subspace'])}. c·w selalu di garis y = x (subspace ✓).`;
+let dep=$('dep').checked,a=[1,2],v2=dep?[-1,-2]:[2,-1],bb=[V('bx'),V('by')],det=a[0]*v2[1]-v2[0]*a[1];c2.clr();
+if(dep)c2.dir(1,2,'rgba(46,134,222,.3)',7);else{c2.g.fillStyle='rgba(46,134,222,.1)';c2.g.fillRect(0,0,c2.W,c2.H)}
+c2.ar(...a,B,'v₁');c2.ar(...v2,P,'v₂');let ok=dep?Math.abs(2*bb[0]-bb[1])<1e-9:1;c2.dot(...bb,ok?G:R);c2.tx(bb[0]+.2,bb[1]-.4,'b',ok?G:R);
+$('s2o').innerHTML=dep?sp(ok?[1,'b ∈ C(A): solvable (tak hingga solusi)']:[0,'b ∉ C(A): tidak ada solusi']):sp([1,`C(A) = ℝ², selalu solvable: x₁ = ${f((bb[0]*v2[1]-v2[0]*bb[1])/det)}, x₂ = ${f((a[0]*bb[1]-bb[0]*a[1])/det)}`]);
+// M2
+let k=V('k'),t=V('t'),xp=[k,0],x=add(xp,sc([-2,1],t));c3.clr();c3.dir(-2,1,B);c3.ln(k+40,-20,k-40,20,R,2,1);c3.ar(...xp,O,'xₚ');c3.ar(...x,G,'',...xp);c3.dot(...x,G);c3.tx(x[0]+.2,x[1]+.3,'x = xₚ + xₙ',G);
+$('s3o').innerHTML=`x = (${f(x[0])}, ${f(x[1])}), Ax = (${f(x[0]+2*x[1])}, ${f(2*(x[0]+2*x[1]))}) = b. ${k?sp([0,'Garis solusi tidak lewat 0 → bukan subspace']):sp([1,'b = 0: solusi = N(A), subspace'])}`;
+// M3
+const S3={1:[[[2,1,1]],1],2:[[[2,0,0],[0,1.5,1.5]],2],3:[[[2,0,0],[0,1.5,1.5],[2,1.5,1.5]],2],4:[[[2,0,0],[0,2,0],[1,1,2]],3]};let[vs,r]=S3[$('s3sel').value];c4.clr();
+if(r==1)c4.dir(un(vs[0]),'rgba(46,134,222,.6)');if(r==2)c4.pl(vs[0],vs[1],'rgba(46,134,222,.22)');if(r==3)[[[1,0,0],[0,1,0]],[[1,0,0],[0,0,1]],[[0,1,0],[0,0,1]]].forEach(([u,q])=>c4.pl(u,q,'rgba(46,134,222,.09)'));vs.forEach((q,i)=>c4.ar(q,[R,G,P][i],'v'+(i+1)));
+$('s3x').innerHTML=`${vs.length} vektor, r = ${r} → span = <b>${['','garis (1D)','bidang (2D)','seluruh ℝ³ (3D)'][r]}</b>. `+sp(vs.length>r?[0,'Dependen (v₃ = v₁ + v₂), bukan basis']:[1,'Independen → basis dari span-nya, dimensi '+r]);
+// M4
+let m=V('mm'),n=V('nn'),rr=Math.min(V('rr'),m,n);$('bp').innerHTML=`<div style="border-color:${B}">Row space C(Aᵀ)<br><b>dim ${rr}</b><br><small>di ℝ<sup>${n}</sup></small></div><div style="border-color:${G}">Column space C(A)<br><b>dim ${rr}</b><br><small>di ℝ<sup>${m}</sup></small></div><div style="border-color:${R}">Nullspace N(A)<br><b>dim ${n-rr}</b></div><div style="border-color:${O}">Left nullspace N(Aᵀ)<br><b>dim ${m-rr}</b></div>`;
+$('bpn').innerHTML=`m=${m}, n=${n}, r=${rr}<br>ℝ<sup>${n}</sup>: ${rr} + ${n-rr} = ${n} · ℝ<sup>${m}</sup>: ${rr} + ${m-rr} = ${m}<br><b>${rr==m&&rr==n?'Full rank (invertible)':rr==n?'Full column rank: N(A) = {0}':rr==m?'Full row rank: Ax = b selalu solvable':'Bukan full rank'}</b>`;
+c5.clr();c5.dir(1,2,B);c5.dir(-2,1,R);c5.rt([1,2],[-2,1]);c5.tx(1.3,3.8,'C(Aᵀ) = span(1,2)',B);c5.tx(-5.4,3,'N(A) = span(−2,1)',R);
+c6.clr();c6.dir(1,3,G);c6.dir(-3,1,O);c6.rt([1,3],[-3,1]);c6.tx(1.2,4.6,'C(A) = span(1,3)',G);c6.tx(-5.4,2.2,'N(Aᵀ) = span(−3,1)',O);
+c7.clr();c7.pl([1,0,1],[0,1,1],'rgba(46,134,222,.25)');c7.dir(un([-1,-1,1]),R);c7.ar([1,0,1],B,'r₁');c7.ar([0,1,1],B,'r₂');c7.tx([-1.6,-1.6,1.8],'N(A)',R);
+// M5
+let la=[2,1],b=[V('p1'),V('p2')],xh=dt(la,b)/dt(la,la),p=sc(la,xh),e=sub(b,p);c8.clr();c8.dir(...la,'rgba(128,128,128,.5)',1,1);c8.ar(...la,MU,'a');c8.ar(...b,B,'b');c8.ar(...p,G,'p');c8.ar(...b,R,'e',...p);if(nr(e)>.1&&nr(p)>.1)c8.rt(sc(la,-Math.sign(xh)),e,p);
+$('s5a').innerHTML=`x̂ = aᵀb/aᵀa = ${f(xh)}, p = (${f(p[0])}, ${f(p[1])}), ‖e‖ = ${f(nr(e))} (minimum), aᵀe = ${f(dt(la,e))}`;
+let a1=[1,0,0],a2=[0,1,.5],B3=[V('q1'),V('q2'),V('q3')],nv=cr(a1,a2),P3=sub(B3,sc(nv,dt(B3,nv)/dt(nv,nv))),E3=sub(B3,P3);c9.clr();c9.pl(a1,a2,'rgba(22,163,74,.2)');c9.ar(a1,MU,'a₁');c9.ar(a2,MU,'a₂');c9.ar(B3,B,'b');c9.ar(P3,G,'p');c9.ar(B3,R,'e',P3);
+$('s5b').innerHTML=`x̂ = (${f(P3[0])}, ${f(P3[1])}), p = (${P3.map(f).join(', ')}), ‖e‖ = ${f(nr(E3))}, Aᵀe = (${f(dt(a1,E3))}, ${f(dt(a2,E3))}) → e ∈ N(Aᵀ)`;
+// M6
+let dq=$('mode').value=='q'?3:2;cL.clr();if(pts.length>=dq){const A=pts.map(([x])=>[1,x,x*x].slice(0,dq)),y=pts.map(q=>q[1]),ix=[...Array(dq).keys()],cf=sol(ix.map(i=>ix.map(j=>A.reduce((s,q)=>s+q[i]*q[j],0))),ix.map(i=>A.reduce((s,q,k)=>s+q[i]*y[k],0))),F=x=>cf[0]+cf[1]*x+(cf[2]||0)*x*x;let sse=0;
+pts.forEach(([x,yy])=>{cL.ln(x,yy,x,F(x),R,1.5,1);sse+=(yy-F(x))**2});cL.g.beginPath();for(let i=0;i<=120;i++){const x=-6+i*.1;cL.g[i?'lineTo':'moveTo'](...cL.T(x,F(x)))}cL.g.strokeStyle=B;cL.g.lineWidth=2.5;cL.g.stroke();
+$('sL').innerHTML=`Best fit: y = ${f(cf[0])} + ${f(cf[1])}x${dq==3?` + ${f(cf[2])}x²`:''}<br>SSE = Σεᵢ² = <b>${f(sse)}</b> (${pts.length} titik)`}else $('sL').textContent=`Tambah minimal ${dq} titik.`;pts.forEach(q=>cL.dot(...q,G));
+const q1=un(GA[0]),A2=sub(GA[1],sc(q1,dt(GA[1],q1))),q2=un(A2),A3=sub(sub(GA[2],sc(q1,dt(GA[2],q1))),sc(q2,dt(GA[2],q2))),q3=un(A3);cG.clr();
+GA.forEach((q,i)=>cG.ar(q,'rgba(128,128,128,.7)','a'+(i+1)));if(gsS>=1)cG.ar(q1,R,'q₁');
+if(gsS==2){cG.ln(GA[1],sc(q1,dt(GA[1],q1)),O,1.5,1);cG.ar(A2,O,'A₂')}if(gsS>=2)cG.ar(q2,G,'q₂');
+if(gsS==3){cG.pl(q1,q2,'rgba(46,134,222,.15)');cG.ln(GA[2],sub(GA[2],A3),O,1.5,1);cG.ar(q3,P,'q₃')}
+const Rm=[0,1,2].map(i=>[0,1,2].map(j=>j<i?0:f(dt([q1,q2,q3][i],GA[j]))));
+$('sG').innerHTML=['Mulai: a₁, a₂, a₃ independen tapi tidak saling tegak lurus.','Step 1: q₁ = a₁/‖a₁‖.',`Step 2: A₂ = a₂ − (q₁ᵀa₂)q₁ (garis oranye = proyeksi yang dibuang), q₂ = A₂/‖A₂‖. q₁·q₂ = ${f(dt(q1,q2))}`,`Step 3: A₃ = a₃ − (q₁ᵀa₃)q₁ − (q₂ᵀa₃)q₂, q₃ = A₃/‖A₃‖. q₁·q₃ = ${f(dt(q1,q3))}, q₂·q₃ = ${f(dt(q2,q3))}.<br>A = QR, R = QᵀA = [${Rm.map(r=>r.join(', ')).join(' ; ')}]`][gsS]}
+// events
+document.oninput=draw;$('dep').onchange=$('s3sel').onchange=$('mode').onchange=draw;
+$('gsn').onclick=()=>{gsS=Math.min(3,gsS+1);draw()};$('gsr').onclick=()=>{gsS=0;draw()};
+$('undo').onclick=()=>{pts.pop();draw()};$('rst').onclick=()=>{pts=[[-3,-2],[-1,-1.5],[0,.5],[1,1],[2,2.5],[3.5,2]];draw()};
+const W2=e=>{const r=cL.c.getBoundingClientRect(),k=cL.W/r.width;return[((e.clientX-r.left)*k-cL.W/2)/cL.S,(cL.H/2-(e.clientY-r.top)*k)/cL.S]};
+cL.c.onpointerdown=e=>{const q=W2(e);drag=pts.findIndex(p=>Math.hypot(p[0]-q[0],p[1]-q[1])<.4);if(drag<0){pts.push(q);drag=pts.length-1}cL.c.setPointerCapture(e.pointerId);draw()};
+cL.c.onpointermove=e=>{if(drag>=0){pts[drag]=W2(e);draw()}};cL.c.onpointerup=()=>drag=-1;
+(function(){var secs=[].slice.call(document.querySelectorAll('main>section')),nav=document.getElementById('navList'),side=document.getElementById('side'),sc=document.getElementById('scrim'),bt=document.getElementById('menuBtn'),first=true;
+function close(){side.classList.remove('open');sc.hidden=true;bt.setAttribute('aria-expanded','false')}
+bt.onclick=function(){var o=side.classList.toggle('open');sc.hidden=!o;bt.setAttribute('aria-expanded',o)};sc.onclick=close;
+function route(){var el=document.getElementById(location.hash.slice(1)),tg=secs.indexOf(el)>-1?el:secs[0];secs.forEach(function(x){x.classList.toggle('on',x===tg)});
+ nav.querySelectorAll('a').forEach(function(a){if(a.dataset.id===tg.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});close();if(!first)scrollTo(0,0);first=false}
+document.getElementById('navSearch').oninput=function(e){var q=e.target.value.toLowerCase();nav.querySelectorAll('a').forEach(function(a){a.hidden=q&&a.textContent.toLowerCase().indexOf(q)<0})};
+addEventListener('hashchange',route);route()})();
+matchMedia('(prefers-color-scheme: dark)').onchange=()=>{rd();draw()};
+// quiz
+const QZ=[["$A$ berukuran $3\\times5$, rank 2. $\\dim N(A)=$?",["2","3","1"],1,"$\\dim N(A)=n-r=5-2=3$."],
+["Matriks yang sama: $\\dim N(A^T)=$?",["1","3","2"],0,"$\\dim N(A^T)=m-r=3-2=1$."],
+["Bisakah dua bidang (2D) saling ortogonal di $\\mathbb R^3$?",["Bisa","Tidak"],1,"Butuh $2+2\\le3$, gagal. Di $\\mathbb R^4$ bisa."],
+["Vektor error $e=b-p$ selalu berada di",["$C(A)$","$N(A)$","$N(A^T)$"],2,"$A^Te=0$ sehingga $e\\in N(A^T)$, tegak lurus $C(A)$."],
+["Proyeksi $b=(1,1)$ ke garis $a=(1,0)$ adalah",["$(1,0)$","$(0,1)$","$(1,1)$"],0,"$\\hat x=a^Tb/a^Ta=1$, $p=(1,0)$."],
+["Untuk matriks proyeksi, $P^2=$?",["$I$","$P$","$0$"],1,"Memproyeksikan dua kali tidak mengubah apa pun: $P^2=P$."],
+["Complete solution $x_p+x_n$ dengan $b\\ne0$ adalah subspace?",["Ya","Tidak"],1,"Tidak lewat titik asal, jadi bukan subspace."],
+["Rank matriks $P=\\dfrac{aa^T}{a^Ta}$ adalah",["1","2","n"],0,"Semua kolomnya kelipatan $a$, jadi rank 1."],
+["Jika $Q$ orthonormal persegi, $Q^{-1}=$?",["$Q$","$Q^T$","$-Q$"],1,"$Q^TQ=I$ sehingga $Q^{-1}=Q^T$."]];
+const KO={delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],output:'mathml',throwOnError:false};let sc0=0,done=new Set();
+$('qz').innerHTML=QZ.map((q,i)=>`<div class=card><b>${i+1}.</b> ${q[0]}<div class=opts>${q[1].map((o,j)=>`<button class=btn onclick="ans(${i},${j},this)">${o}</button>`).join('')}</div><div id=qe${i}></div></div>`).join('');
+function ans(i,j,b){const q=QZ[i],ok=j==q[2];b.classList.add(ok?'okb':'nob');if(!done.has(i)){done.add(i);ok&&sc0++}$('score').textContent=`Skor: ${sc0} / ${done.size} dijawab (dari ${QZ.length})`;$('qe'+i).innerHTML=sp(ok?[1,'Benar! ']:[0,'Belum tepat. '])+q[3];window.renderMathInElement&&renderMathInElement($('qe'+i),KO)}
+window.renderMathInElement&&renderMathInElement(document.body,KO);draw();
+</script><script>
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('pd-tema');if(t)r.setAttribute('data-theme',t)}catch(e){}
+function re(){try{rd();draw()}catch(e){}}re();
+document.getElementById('themeBtn').onclick=function(){var c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),x=c==='dark'?'light':'dark';r.setAttribute('data-theme',x);try{localStorage.setItem('pd-tema',x)}catch(e){}re()}})();
+</script>
+</body></html>
