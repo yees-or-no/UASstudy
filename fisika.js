@@ -83,14 +83,23 @@ function quiz(h){var k=h.dataset.k,list=k==='campur'?mix([].concat(S.optik,S.kal
    q.insertAdjacentHTML('beforeend','<p class="q-w '+(good?'good':'bad')+'">'+(good?'Benar. ':'Belum tepat. ')+x[2]+'</p>');
    h.querySelector('.q-sum span').textContent='Skor '+ok+'/'+list.length;if(done===list.length)save(id,ok,list.length)};q.lastChild.appendChild(b)});
   h.firstChild.appendChild(q)})}
-/* Tambah mata kuliah baru: tambahkan satu entri di sini dan awalan id-nya. */
-var SUBJ=[{s:'p',nama:'Pemrograman Dasar (C++)',home:'pd-beranda',key:'pd-skor',isi:'Materi, kuis, paket UAS, dan latihan kode.'},{s:'f',nama:'Fisika',home:'fs-beranda',key:'fs-skor',isi:'Optik, perpindahan kalor, termodinamika, gas nyata, mesin dan AC.'}];
-function hub(){Q('#hub').innerHTML=SUBJ.map(function(m){var d={},n=0,ok=0,tot=0;try{d=JSON.parse(localStorage.getItem(m.key)||'{}')}catch(e){}Object.keys(d).forEach(function(k){n++;ok+=d[k].s;tot+=d[k].t});
- return '<a href="#'+m.home+'"><strong>'+m.nama+'</strong><span>'+m.isi+'</span><small>'+(n?n+' latihan dikerjakan, skor '+ok+'/'+tot+' ('+Math.round(ok/tot*100)+'%)':'Belum ada latihan dikerjakan')+'</small></a>'}).join('')}
-function subject(){var id=Q('section.chapter:not([hidden])').id,s=id==='beranda'?'h':id.indexOf('fs-')===0?'f':'p';document.body.dataset.s=s;
- document.querySelectorAll('.subj a').forEach(function(a,i){if(SUBJ[i].s===s)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});if(s==='h')hub();paint()}
+function engine(){var secs=[].slice.call(main.querySelectorAll('section.chapter')),nav=Q('#navList'),NUM={'fs-optik':1,'fs-kalor':2,'fs-termo':3,'fs-lanjut':4},g='',h='';
+ secs.forEach(function(c,i){var d=c.dataset,pv=secs[i-1],nx=secs[i+1],e=document.createElement('p'),pg=document.createElement('div');
+  e.className='eyebrow';e.textContent=NUM[c.id]?d.group+' · Bab '+NUM[c.id]:d.group;c.insertBefore(e,c.firstChild);
+  pg.className='pager';pg.innerHTML=(pv?'<a href="#'+pv.id+'"><small>← Sebelumnya</small>'+pv.dataset.title+'</a>':'')+(nx?'<a class="nx" href="#'+nx.id+'"><small>Berikutnya →</small>'+nx.dataset.title+'</a>':'');c.appendChild(pg);
+  if(d.group!==g){if(g)h+='</div>';g=d.group;h+='<div class="ng"><p class="nav-g">'+g+'</p>'}
+  h+='<a href="#'+c.id+'" data-id="'+c.id+'"><span class="num">'+(NUM[c.id]?'0'+NUM[c.id]:c.id==='fs-beranda'?'⌂':'✎')+'</span><span>'+d.title+'<span class="tick"></span></span></a>'});
+ nav.innerHTML=h+'</div>';
+ var side=Q('#side'),sc=Q('#scrim'),bt=Q('#menuBtn'),close=function(){side.classList.remove('open');sc.hidden=true;bt.setAttribute('aria-expanded','false')};
+ bt.onclick=function(){var o=side.classList.toggle('open');sc.hidden=!o;bt.setAttribute('aria-expanded',o)};sc.onclick=close;
+ var first=true;function route(){var el=document.getElementById(decodeURIComponent(location.hash.slice(1))),tg=el&&el.classList.contains('chapter')?el:secs[0];
+  secs.forEach(function(c){c.hidden=c!==tg});nav.querySelectorAll('a').forEach(function(a){if(a.dataset.id===tg.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});close();if(!first)scrollTo(0,0);first=false}
+ Q('#navSearch').oninput=function(e){var q=e.target.value.toLowerCase();nav.querySelectorAll('.ng').forEach(function(g){var any=false;g.querySelectorAll('a').forEach(function(a){var s=!q||a.textContent.toLowerCase().indexOf(q)>-1;a.hidden=!s;if(s)any=true});g.hidden=!any})};
+ var root=document.documentElement;try{var th=localStorage.getItem('pd-tema');if(th)root.setAttribute('data-theme',th)}catch(e){}
+ Q('#themeBtn').onclick=function(){var c=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),x=c==='dark'?'light':'dark';root.setAttribute('data-theme',x);try{localStorage.setItem('pd-tema',x)}catch(e){}};
+ addEventListener('hashchange',route);route();paint()}
 document.addEventListener('DOMContentLoaded',function(){
  document.querySelectorAll('.fq').forEach(quiz);math(main);
  Q('#fiCek').onclick=function(){var n=0;document.querySelectorAll('.fi input').forEach(function(e){var k=I[e.dataset.i][1],v=Number(e.value.trim().replace(',','.')),g=e.value.trim()!==''&&Math.abs(v-k)<=Math.abs(k)*0.01;n+=g;e.closest('p').lastChild.textContent=g?'✓ benar':'✗ jawaban: '+String(k).replace('.',',')});save('fs-isian',n,I.length)};
- window.addEventListener('hashchange',subject);subject()});
+ engine()});
 })();
