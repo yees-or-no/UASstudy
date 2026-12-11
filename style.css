@@ -243,3 +243,7 @@ img{max-width:100%}
 .aljabar main>section[hidden]{display:none}.aljabar main>section>h2{margin:0 0 1rem}
 .aljabar .card{line-height:1.75;padding:1.1rem 1.25rem}.aljabar .card p{margin:.5rem 0}.aljabar .card h3{margin:1rem 0 .5rem}.aljabar .card>h3:first-child{margin-top:0}
 .aljabar .katex{font-size:1.05em}.aljabar #qz{max-width:44rem}
+.aljabar label>select,.aljabar label>.btn{margin-left:.75rem;padding:.45rem .9rem}
+.aljabar label>input[type=range]{margin-left:.6rem;vertical-align:middle}
+.aljabar label>input[type=checkbox]{margin-right:.55rem}
+.aljabar p>.btn{margin:.2rem .5rem .2rem 0;padding:.45rem .9rem}
